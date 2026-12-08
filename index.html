@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roberto Layi — Artista-educador · Grabado, docencia e investigación</title>
+<meta name="description" content="Portafolio de Roberto Layi: artista-educador, grabador y docente. Dibujo, Grabado, Tecnología y Taller de Ecología. Investigación en educación artística y diseño de muebles y publicaciones." />
+<style>
+  :root {
+    --paper: #faf6ef;
+    --paper-2: #f2ece1;
+    --ink: #1c1917;
+    --muted: #6f675e;
+    --accent: #a63a2e;
+    --line: #e4dccd;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250,246,239,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: var(--serif); font-size: 1.15em; letter-spacing: 0.02em; color: var(--ink); }
+  nav ul { list-style: none; display: flex; gap: 26px; }
+  nav a { color: var(--muted); font-size: 0.92em; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* hero */
+  header.hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.78em; color: var(--accent); margin-bottom: 18px; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 8vw, 5.4rem); line-height: 1.02; letter-spacing: -0.01em; }
+  .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: var(--muted); margin-top: 16px; }
+  .lede { max-width: 640px; margin-top: 22px; color: var(--ink); }
+  .cta { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 3px;
+    border: 1px solid var(--ink); color: var(--ink); font-size: 0.95em;
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+  .btn.primary:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* sections */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  .kicker { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.75em; color: var(--accent); margin-bottom: 10px; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 2rem; line-height: 1.2; margin-bottom: 24px; }
+  section p, section li { color: var(--ink); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+
+  /* docencia */
+  .course-list { list-style: none; margin-top: 8px; }
+  .course-list li { padding: 14px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .course-list .name { font-weight: 600; }
+  .course-list .level { color: var(--muted); font-size: 0.95em; }
+  .pill { display: inline-block; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 13px; font-size: 0.85em; color: var(--muted); margin: 3px 3px 0 0; }
+
+  /* projects */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card { border: 1px solid var(--line); background: #fffdf9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: 8px; }
+  .card .meta { font-size: 0.82em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .card p { font-size: 0.97em; color: var(--muted); flex: 1; }
+  .card a.arrow { margin-top: 16px; font-size: 0.95em; }
+  .card .img-slot { height: 120px; background: repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 12px, #ece4d6 12px, #ece4d6 24px); border-radius: 3px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.8em; }
+
+  /* footer */
+  footer { padding: 56px 0 72px; }
+  .contact a { font-size: 1.05em; }
+  .contact .big { font-family: var(--serif); font-size: 1.6rem; }
+  footer .fine { margin-top: 28px; color: var(--muted); font-size: 0.82em; }
+
+  @media (max-width: 720px) {
+    nav ul { gap: 16px; }
+    nav li { font-size: 0.85em; }
+    .cols, .grid { grid-template-columns: 1fr; }
+    header.hero { padding: 64px 0 52px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">Roberto Layi</span>
+    <ul>
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#docencia">Docencia</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#investigacion">Investigación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portafolio · 2026</div>
+    <h1>Roberto Layi</h1>
+    <p class="tagline">Artista-educador · Grabado, docencia, investigación y diseño</p>
+    <p class="lede">Enseño Artes Visuales y diseño herramientas para el taller. Investigo educación artística y construyo muebles, publicaciones y piezas gráficas.</p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="kicker">01 · Sobre mí</div>
+    <h2>El taller, el aula y la investigación</h2>
+    <div class="cols">
+      <div>
+        <p>Soy <strong>artista-educador y grabador</strong>. Trabajo en la intersección entre el taller, el aula y la investigación: enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología y Medio Ambiente — en el <strong>Colegio Bicentenario Artístico Salvador</strong>, y acompaño como tutor a estudiantes de práctica profesional en la <strong>Escuela de Pedagogía de la PUCV</strong>.</p>
+      </div>
+      <div>
+        <p>Me interesa la <strong>materialidad de la práctica artística</strong>, las pedagogías críticas y las perspectivas decoloniales. Diseño y construyo muebles, proyecto intervenciones de arquitectura y edito publicaciones, del grabado en metal a la página impresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docencia">
+  <div class="wrap">
+    <div class="kicker">02 · Docencia</div>
+    <h2>Enseñanza de las Artes Visuales</h2>
+    <p style="max-width:640px;">Colegio Bicentenario Artístico Salvador (2026). Evaluación por criterios e indicadores, instrumentos interactivos y aprendizaje por proceso en el taller.</p>
+    <ul class="course-list" style="margin-top:24px;">
+      <li><span class="name">Dibujo</span><span class="level">1° y 2° Medio</span></li>
+      <li><span class="name">Grabado</span><span class="level">3° y 4° Medio</span></li>
+      <li><span class="name">Tecnología</span><span class="level">7° Básico</span></li>
+      <li><span class="name">Taller de Ecología y Medio Ambiente</span><span class="level">7° y 8° Básico</span></li>
+    </ul>
+    <p style="margin-top:24px; color:var(--muted);">Tutor de práctica profesional · Escuela de Pedagogía, PUCV.</p>
+    <div style="margin-top:12px;">
+      <span class="pill">Evaluación por criterios</span>
+      <span class="pill">Instrumentos interactivos</span>
+      <span class="pill">Taller y proceso</span>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="kicker">03 · Proyectos y obra</div>
+    <h2>Selección de trabajo</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div class="img-slot">[ imagen de tu obra ]</div>
+        <div class="meta">Grabado y serigrafía</div>
+        <h3>Obra personal</h3>
+        <p>Grabado en metal, linograbado y serigrafía. Tirajes, matrices y proceso.</p>
+        <a class="arrow" href="#contacto">Solicitar portafolio →</a>
+      </div>
+
+      <div class="card">
+        <div class="img-slot">[ captura de pantalla ]</div>
+        <div class="meta">Herramienta digital · En línea</div>
+        <h3>sonrie — separador de tintas</h3>
+        <p>Convierte una imagen en fotolitos por color, listos para imprimir. Gratuito para serigrafía y grabado.</p>
+        <a class="arrow" href="https://rlayi.github.io/sonrie/">Ver herramienta →</a>
+      </div>
+
+      <div class="card">
+        <div class="img-slot">[ captura de pantalla ]</div>
+        <div class="meta">Material pedagógico · En línea</div>
+        <h3>salidamug — bitácoras MUG</h3>
+        <p>Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).</p>
+        <a class="arrow" href="https://rlayi.github.io/salidamug/">Ver bitácoras →</a>
+      </div>
+
+      <div class="card">
+        <div class="img-slot">[ portada del libro ]</div>
+        <div class="meta">Edición · Portugal</div>
+        <h3>Edición y corrección editorial</h3>
+        <p>Edición y corrección del libro <em>Coming Back to the Scene of the Crime</em> (Carol Cosentino).</p>
+        <a class="arrow" href="#contacto">Consultar →</a>
+      </div>
+
+      <div class="card">
+        <div class="img-slot">[ fotografía del proyecto ]</div>
+        <div class="meta">Diseño y arquitectura</div>
+        <h3>Mobiliario y remodelación</h3>
+        <p>Diseño y construcción de muebles e intervenciones de arquitectura (Casa Layi).</p>
+        <a class="arrow" href="#contacto">Ver proyecto →</a>
+      </div>
+
+      <div class="card">
+        <div class="img-slot">[ material docente ]</div>
+        <div class="meta">Recursos</div>
+        <h3>Material docente</h3>
+        <p>Planificaciones, pautas y evaluaciones por criterios e indicadores. Próximamente en línea.</p>
+        <a class="arrow" href="#contacto">Solicitar →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="investigacion">
+  <div class="wrap">
+    <div class="kicker">04 · Investigación</div>
+    <h2>Líneas de trabajo</h2>
+    <div class="cols">
+      <div>
+        <p><strong>Educación artística y políticas educativas.</strong> Análisis de la política de educación artística en Chile y sus condiciones materiales.</p>
+      </div>
+      <div>
+        <p><strong>Materialidad y práctica artística.</strong> El taller, la matriz y la producción como formas de conocimiento.</p>
+        <p style="margin-top:16px;"><strong>Perspectivas decoloniales.</strong> Crítica a la creatividad, el currículum y las pedagogías del arte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap contact">
+    <div class="kicker">05 · Contacto</div>
+    <h2>Hablemos</h2>
+    <p class="big"><a href="mailto:roberto.layi@gmail.com">roberto.layi@gmail.com</a></p>
+    <p style="margin-top:10px;"><a href="https://github.com/rlayi">github.com/rlayi</a></p>
+    <p class="fine">© 2026 Roberto Layi · Chile. Sitio hecho a mano y en código — primera versión, en construcción.</p>
+  </div>
+</footer>
+
+</body>
+</html>
