@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ECEP 2026 · Artes Visuales Media — Resumen y Flashcards</title>
+<meta name="description" content="Resumen interactivo del temario ECEP 2026 de Artes Visuales (Enseñanza Media) con flashcards de repaso. Tres dominios: lenguajes artísticos, historia del arte y enseñanza-aprendizaje.">
+<meta name="theme-color" content="#2a2450">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ECEP Artes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  :root{
+    --bg:#f3efe7;
+    --paper:#ffffff;
+    --ink:#211e1a;
+    --muted:#6f6860;
+    --line:#e4dccd;
+    --brand:#2a2450;
+    --brand-2:#4a3f8f;
+    --d1:#4b3fd0;   /* lenguajes */
+    --d2:#c23b31;   /* historia */
+    --d3:#18845a;   /* enseñanza */
+    --gold:#a97412;
+    --ok:#157a4b;
+    --bad:#bf3b2f;
+    --shadow:0 10px 30px -12px rgba(40,30,10,.25);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+    min-height:100vh;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  a{color:var(--brand-2)}
+
+  /* ---------- top bar & header ---------- */
+  .gradbar{height:5px;background:linear-gradient(90deg,#e13d3d,#f0a13c,#e8c94a,#3fa66a,#3b82c4,#5b4bd1,#b04bd1);position:fixed;top:0;left:0;right:0;z-index:60}
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,239,231,.92);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  }
+  .head-inner{max-width:860px;margin:0 auto}
+  .head-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .head-title{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.2}
+  .head-title .tag{display:inline-block;background:var(--brand);color:#fff;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:6px;vertical-align:middle;margin-right:6px}
+  .head-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  nav.tabs{display:flex;gap:8px;margin-top:10px}
+  nav.tabs button{
+    flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:14px;font-weight:600;padding:9px 8px;border-radius:12px;cursor:pointer;
+    transition:transform .12s ease, background .15s ease;
+  }
+  nav.tabs button:active{transform:scale(.97)}
+  nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  main{max-width:860px;margin:0 auto;padding:18px 16px 0}
+  .view{display:none}
+  .view.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- flashcards ---------- */
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .chip.on .dot{background:#fff}
+  .dot.d1{background:var(--d1)} .dot.d2{background:var(--d2)} .dot.d3{background:var(--d3)}
+
+  .progress{margin:4px 0 16px}
+  .progress .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .progress .bar{height:9px;border-radius:99px;background:#e3dccd;overflow:hidden}
+  .progress .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--d3),#3fa66a);border-radius:99px;transition:width .3s ease}
+
+  .stage{position:relative}
+  .scene{perspective:1200px}
+  .card{
+    position:relative;width:100%;height:360px;margin:0 auto;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.3,1);
+  }
+  .card.flip{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:22px;padding:26px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--line);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .face.back{transform:rotateY(180deg)}
+  .face .dom{
+    align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;color:#fff;margin-bottom:14px;
+  }
+  .dom.d1{background:var(--d1)} .dom.d2{background:var(--d2)} .dom.d3{background:var(--d3)}
+  .face .q{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.25;flex:1;overflow-y:auto}
+  .face .a{font-size:16.5px;line-height:1.5;flex:1;overflow-y:auto}
+  .face .hint{align-self:flex-start;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .face.front .hint{margin-top:10px}
+  .face.back .hint{color:#fff;background:var(--d3);padding:3px 10px;border-radius:999px;margin-top:10px}
+  .tap-note{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted)}
+
+  .controls{display:flex;gap:8px;margin-top:40px;flex-wrap:wrap}
+  .controls button{
+    font-family:var(--sans);font-size:14px;font-weight:600;padding:11px 12px;border-radius:12px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .1s ease, opacity .15s ease;
+  }
+  .controls button:active{transform:scale(.96)}
+  .controls button:disabled{opacity:.4}
+  .controls .know{background:var(--ok);border-color:var(--ok);color:#fff}
+  .controls .again{background:var(--bad);border-color:var(--bad);color:#fff}
+  .controls .know.on{background:#0d5a38}
+  .controls .again.on{background:#8d2b22}
+  .controls .nav{padding-left:14px;padding-right:14px;font-size:18px}
+  .controls .spacer{flex:1}
+  .counter{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+  .tools{display:flex;gap:8px;justify-content:center;margin-top:6px}
+  .tools button{font-size:12px;font-weight:600;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:9px;padding:6px 10px;cursor:pointer}
+
+  .hint-line{background:#efe9db;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .hint-line b{color:var(--ink)}
+
+  /* ---------- resumen ---------- */
+  .sec-head{font-family:var(--serif);font-size:20px;font-weight:700;margin:26px 0 6px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  details.acc{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:0 2px 8px -6px rgba(40,30,10,.2);overflow:hidden}
+  details.acc>summary{
+    list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:15px;
+    display:flex;align-items:center;gap:10px;user-select:none;
+  }
+  details.acc>summary::-webkit-details-marker{display:none}
+  details.acc>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--muted);font-weight:400;transition:transform .2s ease}
+  details.acc[open]>summary::after{transform:rotate(45deg)}
+  .acc-ico{width:26px;height:26px;border-radius:8px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .acc-ico.d1{background:var(--d1)} .acc-ico.d2{background:var(--d2)} .acc-ico.d3{background:var(--d3)} .acc-ico.alt{background:var(--brand)}
+  .acc-body{padding:2px 16px 16px;border-top:1px solid var(--line)}
+  .acc-body h3{font-size:15px;margin:18px 0 6px;color:var(--brand)}
+  .acc-body h4{font-size:14px;margin:16px 0 4px}
+  .acc-body p{font-size:14.5px;margin:8px 0}
+  .acc-body ul,.acc-body ol{margin:8px 0;padding-left:20px}
+  .acc-body li{font-size:14.5px;margin:5px 0}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f0eade;font-weight:700;font-size:12.5px;color:var(--ink);position:sticky;top:0}
+  tr:last-child td{border-bottom:none}
+  td b,li b,p b{color:#8a4a06}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+  .pill.hi{background:var(--d3)} .pill.med{background:var(--gold)} .pill.low{background:var(--bad)} .pill.na{background:#888}
+  .note{background:#fff8e8;border:1px solid #ecdcae;border-radius:12px;padding:11px 13px;font-size:13px;color:#6b5413;margin:12px 0}
+  .note b{color:#8a4a06}
+
+  footer.site{max-width:860px;margin:26px auto 0;padding:14px 16px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="gradbar"></div>
+
+<header class="site">
+  <div class="head-inner">
+    <div class="head-top">
+      <div class="head-title"><span class="tag">ECEP 2026</span>Artes Visuales · Enseñanza Media</div>
+      <div class="head-sub">Resumen del dossier · prueba 18 dic 2026 · 60 preguntas</div>
+    </div>
+    <nav class="tabs">
+      <button id="tab-cards" class="on" data-view="flashcards">🃏 Flashcards</button>
+      <button id="tab-resumen" data-view="resumen">📚 Resumen</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ FLASHCARDS ============ -->
+  <section id="view-flashcards" class="view on">
+    <div class="hint-line">👆 <b>Toca la tarjeta</b> para ver la respuesta. Con <b>«Lo sé»</b> y <b>«Repasar»</b> se guarda tu avance en este dispositivo. <b>Añade esta página a la pantalla de inicio</b> para estudiar sin conexión.</div>
+
+    <div class="chips" id="chips">
+      <button class="chip on" data-d="all"><span class="dot" style="background:#2a2450"></span>Todos</button>
+      <button class="chip" data-d="1"><span class="dot d1"></span>D1 · Lenguajes</button>
+      <button class="chip" data-d="2"><span class="dot d2"></span>D2 · Historia</button>
+      <button class="chip" data-d="3"><span class="dot d3"></span>D3 · Enseñanza</button>
+    </div>
+
+    <div class="progress">
+      <div class="lbl"><span id="prog-text">Cargando…</span><span id="prog-count"></span></div>
+      <div class="bar"><i id="prog-bar" style="width:0%"></i></div>
+    </div>
+
+    <div class="stage">
+      <div class="scene">
+        <div class="card" id="card">
+          <div class="face front">
+            <span class="dom d1" id="f-dom">Dominio</span>
+            <div class="q" id="f-q">…</div>
+            <span class="hint">↻ Toca para voltear</span>
+          </div>
+          <div class="face back">
+            <span class="dom d1" id="b-dom">Dominio</span>
+            <div class="a" id="f-a">…</div>
+            <span class="hint">✓ Respuesta</span>
+          </div>
+        </div>
+      </div>
+      <div class="tap-note" id="tap-note"></div>
+    </div>
+
+    <div class="controls">
+      <button class="again" id="btn-again">✕ Repasar</button>
+      <button class="nav" id="btn-prev" aria-label="Anterior">‹</button>
+      <button class="know" id="btn-know">✓ Lo sé</button>
+      <button class="nav" id="btn-next" aria-label="Siguiente">›</button>
+      <span class="spacer"></span>
+      <button id="btn-shuffle" title="Barajar">🔀 Barajar</button>
+    </div>
+    <div class="counter" id="counter"></div>
+    <div class="tools">
+      <button id="btn-reset">Reiniciar progreso</button>
+      <button id="btn-only-pending">Solo «por repasar»</button>
+    </div>
+  </section>
+
+  <!-- ============ RESUMEN ============ -->
+  <section id="view-resumen" class="view">
+    <p class="lead" style="margin-top:6px">Síntesis corregida del dossier (11 cuadernillos y 2 facsímiles), ordenada según el temario oficial. Lo que está en <b>negrita</b> es lo que el facsímil pregunta directa o casi directamente. La clave del facsímil es una propuesta razonada con su nivel de confianza.</p>
+
+    <details class="acc" open>
+      <summary><span class="acc-ico alt">ℹ️</span> Cómo es la prueba</summary>
+      <div class="acc-body">
+        <p>60 preguntas de selección múltiple con 4 opciones, en 2 horas y 30 minutos, <b>sin descuento por error</b>. Casi la mitad de las preguntas muestran una <b>obra</b> y piden reconocer un rasgo visual, una técnica o un movimiento; el resto son <b>casos de aula</b> donde se elige la decisión docente más pertinente.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Dominio</th><th>Qué evalúa</th><th>Preguntas del facsímil</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. Lenguajes y medios</b></td><td>Elementos visuales, color, técnicas, grabado, mural, cómic, fotografía, cine, diseño, arquitectura</td><td>14, 18–24, 26, 28, 32, 36, 40, 41, 49</td></tr>
+            <tr><td><b>2. Historia del arte</b></td><td>Patrimonio, naturaleza, muralismo, vanguardias, arte chileno, cuerpo, arquitectura del siglo XX</td><td>25, 27, 29–31, 33–35, 37–39, 42–48, 50–58</td></tr>
+            <tr><td><b>3. Enseñanza y aprendizaje</b></td><td>Estrategias, proceso creativo, conocimientos previos, errores frecuentes, evaluación</td><td>1–13, 15–17, 59, 60</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-ico d1">1</span> Dominio 1 · Lenguajes artísticos y medios de expresión</summary>
+      <div class="acc-body">
+        <p>Este dominio pregunta por <b>cómo está hecha una imagen</b>: qué elemento, técnica o recurso produce el efecto que se ve.</p>
+
+        <h3>1.1 Elementos del lenguaje visual y color</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Elemento</th><th>Definición para la prueba</th></tr></thead>
+          <tbody>
+            <tr><td><b>Punto</b></td><td>Unidad mínima; base del puntillismo (Seurat).</td></tr>
+            <tr><td><b>Línea</b></td><td>Más larga que ancha; real o implícita. Da dirección, movimiento y energía. <b>Línea valorada</b>: cambia de grosor e intensidad y genera profundidad (Schiele, Kollwitz).</td></tr>
+            <tr><td><b>Valor</b></td><td>Escala de claro a oscuro; da volumen y profundidad.</td></tr>
+            <tr><td><b>Textura</b></td><td>Real (táctil) o visual (ilusión).</td></tr>
+            <tr><td><b>Figura / forma</b></td><td>Figura = 2D (orgánica o geométrica); forma = 3D o volumen.</td></tr>
+            <tr><td><b>Espacio</b></td><td>Ilusión de profundidad: superposición, tamaño, perspectiva.</td></tr>
+            <tr><td><b>Luz</b></td><td>Hace visibles formas y colores. <b>Claroscuro</b>: contraste luz-sombra que modela volumen. <b>Sfumato</b> (Leonardo): difuminado de contornos.</td></tr>
+            <tr><td><b>Materialidad</b></td><td>La calidad física del material.</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Color.</b> Matiz (el color en sí), valor o luminosidad (claro u oscuro) y saturación o intensidad (pureza). Un color se <b>neutraliza con su complementario</b>. Armonías: <b>monocromáticas</b> (un solo matiz) o <b>análogas</b> (matices vecinos). Contrastes: de complementarios, claro-oscuro, cálido-frío o simultáneo.</p>
+        <ul>
+          <li><b>Error típico en la pintura impresionista: oscurecer con negro.</b> Los impresionistas hacían las sombras con color, a menudo con el complementario.</li>
+        </ul>
+
+        <h3>1.2 Medios de expresión y procedimientos</h3>
+        <p><b>Técnicas secas:</b> grafito, carboncillo, lápiz de color, pastel, ceras. <b>Técnicas húmedas:</b> tinta china, acuarela (transparente, usa el blanco del papel), gouache, óleo (veladuras y empaste, secado lento), acrílico (al agua, secado rápido).</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Sistema de grabado</th><th>Cómo funciona</th><th>Técnicas</th></tr></thead>
+          <tbody>
+            <tr><td><b>Relieve</b></td><td>Se imprime lo que queda en alto</td><td>Xilografía, linograbado</td></tr>
+            <tr><td><b>Hueco (huecograbado, intaglio)</b></td><td>La tinta queda en los surcos de la plancha de metal</td><td><b>Aguafuerte</b>: barniz + punta + ácido = línea. <b>Aguatinta</b>: resina en polvo calentada = puntos que forman manchas y tonos. <b>Punta seca</b>: incisión directa sin ácido, con rebaba. Buril, mezzotinta</td></tr>
+            <tr><td><b>Plano</b></td><td>Repulsión entre grasa y agua</td><td>Litografía</td></tr>
+            <tr><td><b>Permeográfico</b></td><td>La tinta pasa por una malla</td><td>Serigrafía</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Escultura:</b> aditiva (modelado), sustractiva (talla en piedra o madera), constructiva (ensamblaje, <b>soldadura</b>), por vaciado (molde: bronce, <b>hormigón</b>). Relieve: bajo, alto y hueco.</p>
+        <p><b>Mural y grafiti.</b> Mural: fresco (pigmento sobre enlucido húmedo), temple, mosaico, esgrafiado. Grafiti: tag, throw-up, pieza o wildstyle, esténcil.</p>
+        <p><b>Cómic.</b> Viñeta, globo o bocadillo (contorno de nube = pensamiento; dentado = grito), cartucho o cartela (texto del narrador que enlaza viñetas), onomatopeyas, líneas cinéticas y elipsis. Usa los mismos planos y ángulos que el cine.</p>
+        <p><b>Fotografía.</b> Encuadre, plano, ángulo, composición (regla de tercios), luz, color o blanco y negro, profundidad de campo (apertura del diafragma), velocidad de obturación e ISO.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Cine</th><th>Lo esencial</th></tr></thead>
+          <tbody>
+            <tr><td>Planos</td><td>Gran plano general, general, americano, medio, primer plano, primerísimo, detalle</td></tr>
+            <tr><td>Ángulos</td><td>Normal; <b>picado</b> (desde arriba, empequeñece); <b>contrapicado</b> (desde abajo, engrandece: poder o superioridad, como en <i>El ciudadano Kane</i>); cenital; nadir; holandés (inclinado, inestabilidad)</td></tr>
+            <tr><td>Movimientos</td><td>Panorámico, travelling, zoom, grúa, cámara en mano</td></tr>
+            <tr><td>Proceso</td><td>Guion, escaleta (lista de escenas), storyboard, rodaje, <b>montaje (ordena planos y secuencias)</b></td></tr>
+            <tr><td>Montaje</td><td>Narrativo (cuenta los hechos), ideológico o de ideas (yuxtapone imágenes para crear sentido), expresivo, rítmico</td></tr>
+            <tr><td>Sonido</td><td>Diégetico (está en la escena) o extradiégetico (música de fondo, voz en off)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>1.3 El diseño en la vida cotidiana</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Movimiento</th><th>Fechas</th><th>Rasgos y nombres</th></tr></thead>
+          <tbody>
+            <tr><td>Arts &amp; Crafts</td><td>1850–1914</td><td>Artesanía frente a la industria; William Morris</td></tr>
+            <tr><td>Art Nouveau</td><td>1880–1910</td><td>Curvas orgánicas, asimetría, motivos vegetales; Gaudí, Horta, Tiffany</td></tr>
+            <tr><td>Deutscher Werkbund</td><td>1907</td><td>Une industria y calidad de diseño</td></tr>
+            <tr><td>Constructivismo ruso</td><td>1917–1935</td><td>Geometría al servicio de la revolución</td></tr>
+            <tr><td>De Stijl</td><td>1917</td><td>Línea recta y colores primarios; silla roja y azul de Rietveld</td></tr>
+            <tr><td>Bauhaus</td><td>1919–1933</td><td>Weimar, Dessau y Berlín; Gropius; arte, artesanía e industria; silla Wassily de Breuer</td></tr>
+            <tr><td>Art Déco</td><td>1920–1939</td><td>Geometría decorativa y lujo</td></tr>
+            <tr><td>Estilo Internacional</td><td>1920–1980</td><td>Funcional, sin ornamento</td></tr>
+            <tr><td>Pop</td><td>1958–1972</td><td>Plástico, color, consumo</td></tr>
+            <tr><td>Memphis</td><td>1981</td><td>Posmoderno, colorido, irónico; Sottsass</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Diseño urbano.</b> Sus elementos son el espacio público, las calles, las <b>edificaciones (los elementos más prominentes, porque forman los muros de las calles y articulan el espacio)</b>, el equipamiento y mobiliario urbano, las áreas verdes y los hitos.</p>
+        <p><b>Representación arquitectónica:</b> planta (corte horizontal visto desde arriba), corte o sección (vertical), elevación (fachada), isométrica o axonometría, perspectiva, croquis y maqueta.</p>
+        <p><b>Patrimonio:</b> tangible mueble (<b>objetos que se pueden trasladar: vasijas, pinturas, textiles</b>), tangible inmueble (edificios, sitios), intangible (fiestas y tradición oral) y natural.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-ico d2">2</span> Dominio 2 · Historia del arte y apreciación estética</summary>
+      <div class="acc-body">
+        <p>Este dominio pregunta por <b>quién, cuándo y por qué</b>: reconocer movimientos y artistas por sus rasgos visuales y su propósito.</p>
+
+        <h3>2.1 Arte patrimonial chileno y americano</h3>
+        <ul>
+          <li><b>Precolombino:</b> Chinchorro (momificación artificial, unos 5.000 años a.C.), diaguita (cerámica con grecas, jarro pato), atacameño (cerámica, tabletas para alucinógenos), mapuche (platería, textilería; <b>trarüwe: faja de lana con un patrón que se repite a lo largo de la prenda</b>), rapa nui (moai, rongo rongo).</li>
+          <li><b>Colonial:</b> <b>Barroco americano o mestizo</b>: decoración abundante (horror vacui) y dorados, organizados según las líneas arquitectónicas (Compañía de Jesús de Quito). Escuela cuzqueña: pintura con brocateado (pan de oro sobre las vestimentas). Escuela quiteña: escultura policromada. Imaginería colonial de vírgenes y cristos.</li>
+          <li><b>Neoclásico en Chile:</b> Joaquín Toesca (La Moneda). Siglo XIX: Academia de Pintura de 1849 (Ciccarelli), Monvoisin, Rugendas, Pedro Lira, Valenzuela Puelma (academicismo) y Juan Francisco González (pincelada suelta, abre la modernidad).</li>
+          <li><b>Fiestas como patrimonio intangible:</b> La Tirana (julio), Andacollo (diciembre), Lo Vásquez (8 de diciembre), Cuasimodo, San Pedro (29 de junio).</li>
+        </ul>
+
+        <h3>2.2 La naturaleza en el arte</h3>
+        <ul>
+          <li><b>Paisaje:</b> Turner (atmósfera y luz), Monet e impresionismo (luz al aire libre, pincelada suelta, sombras de color), Seurat (puntillismo), Van Gogh (pincelada expresiva), Gauguin (color plano y simbólico).</li>
+          <li><b>Naturaleza muerta:</b> bodegón español (Sánchez Cotán), vanitas holandesa. <b>Cézanne es rupturista: la pintura deja de ilustrar y explora el lenguaje visual, con organización geométrica del espacio, forma y color.</b> Es un puente al cubismo. En Chile: Claudio Bravo (hiperrealismo, paquetes) y Roser Bru (neofiguración, memoria).</li>
+          <li><b>Land art:</b> <b>la naturaleza es el material y el soporte de la obra</b>, que es efímera y cuestiona la perdurabilidad y el museo. Robert Smithson (<i>Spiral Jetty</i>, 1970), Andy Goldsworthy, Christo y Jeanne-Claude.</li>
+          <li><b>Arte povera:</b> materiales pobres y orgánicos; Germano Celant (1967), Kounellis, Pistoletto, Merz.</li>
+        </ul>
+
+        <h3>2.3 Medios de expresión en la historia</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Tema</th><th>Lo que hay que saber</th></tr></thead>
+          <tbody>
+            <tr><td><b>Muralismo mexicano</b></td><td>Rivera, Orozco y Siqueiros, desde 1922 con Vasconcelos. <b>Propósito didáctico y de propaganda política.</b> Temas: pasado prehispánico, historia de México, progreso. Antecedente: Dr. Atl</td></tr>
+            <tr><td>Muralismo chileno</td><td>Siqueiros en Chillán (Escuela México, 1941–1942); Gregorio de la Fuente; Brigadas Ramona Parra, Inti Peredo y Elmo Catalán (1969–1973)</td></tr>
+            <tr><td>Grafiti</td><td>Taki 183 y la old school de Nueva York. <b>Basquiat: dibujo infantil, abstracción, automatismo gestual y cultura marginal que critica el sistema</b></td></tr>
+            <tr><td>Cómic</td><td>Pepo (Condorito), Themo Lobos (Mampato), Quino (Mafalda), Liniers, Watterson (Calvin y Hobbes), Moebius</td></tr>
+            <tr><td>Cine chileno</td><td>Aldo Francia, <b><i>Valparaíso mi amor</i> (1969, drama)</b>; Miguel Littín, <i>El chacal de Nahueltoro</i> (1969); Raúl Ruiz; Patricio Guzmán; Andrés Wood, <i>Machuca</i></td></tr>
+            <tr><td>Videoarte</td><td>Nam June Paik y Wolf Vostell (años 60). En Chile: <b>Juan Downey</b>, Eugenio Dittborn, Gonzalo Mezza, Carlos Flores; Festival Franco-Chileno de Videoarte (1981). Bill Viola</td></tr>
+            <tr><td>Fotografía chilena</td><td>Antonio Quintana, Sergio Larraín (Magnum), <b>Paz Errázuriz (blanco y negro, retrato de la marginalidad; <i>El infarto del alma</i>)</b>, Luis Poirot</td></tr>
+            <tr><td>Expresionismo en el cine</td><td><b><i>El gabinete del Dr. Caligari</i> (Wiene, 1920): decorados y formas distorsionadas que expresan estados de ánimo</b></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>2.4 Movimientos de los siglos XIX, XX y contemporáneo</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Movimiento</th><th>Rasgo clave</th><th>Nombres</th></tr></thead>
+          <tbody>
+            <tr><td>Fauvismo (1905)</td><td>Color puro y arbitrario</td><td>Matisse, Derain</td></tr>
+            <tr><td>Expresionismo (1905–1911)</td><td>Distorsión y color emocional, angustia</td><td>Munch (precursor), Die Brücke, Der Blaue Reiter, Schiele, Kollwitz</td></tr>
+            <tr><td>Cubismo (1907)</td><td><b>Múltiples puntos de vista; rompe la perspectiva renacentista</b>; collage</td><td>Picasso, Braque (<i>Guernica</i>: grisalla)</td></tr>
+            <tr><td>Futurismo (1909)</td><td>Velocidad y movimiento</td><td>Boccioni, Carrà, Sant'Elia</td></tr>
+            <tr><td>Dadaísmo (1916)</td><td>Antiarte, azar, <b>ready-made</b> (objeto tal cual)</td><td>Duchamp</td></tr>
+            <tr><td>Surrealismo (1924)</td><td>Sueño, inconsciente, automatismo</td><td>Dalí, Magritte, Roberto Matta</td></tr>
+            <tr><td>Suprematismo / constructivismo</td><td>Geometría pura / arte al servicio social</td><td>Malevich / Tatlin, Rodchenko</td></tr>
+            <tr><td><b>Neoplasticismo</b> (De Stijl)</td><td><b>Línea recta, colores primarios planos</b> (vestido Mondrian de YSL)</td><td>Mondrian</td></tr>
+            <tr><td>Expresionismo abstracto</td><td>Gesto, chorreo, action painting</td><td>Pollock, De Kooning</td></tr>
+            <tr><td>Informalismo</td><td>Materia y textura</td><td>Tàpies, Fautrier; Grupo Signo en Chile</td></tr>
+            <tr><td>Arte óptico y cinético</td><td>Ilusión de movimiento</td><td>Vasarely, Cruz-Diez; Matilde Pérez, Martha Boto</td></tr>
+            <tr><td><b>Pop art</b></td><td><b>Objetos cotidianos y cultura de masas</b></td><td>Hamilton, Warhol, Oldenburg (esculturas blandas)</td></tr>
+            <tr><td>Minimalismo</td><td>Síntesis, repetición</td><td>Judd, Carl Andre</td></tr>
+            <tr><td>Conceptual</td><td>La idea por sobre el objeto</td><td>Kosuth, <i>Una y tres sillas</i></td></tr>
+            <tr><td>Hiperrealismo</td><td>Mimesis extrema</td><td>Duane Hanson, John de Andrea, Claudio Bravo</td></tr>
+            <tr><td>Transvanguardia (1979)</td><td>Vuelta a la pintura figurativa</td><td>Chia, Clemente, Cucchi</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Técnicas de objeto:</b> collage (2D pegado), <b>assemblage (fragmentos de objetos sin utilidad que forman un objeto 3D)</b>, ready-made, découpage.</p>
+
+        <h4>Hitos del arte chileno</h4>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Grupo o hito</th><th>Fecha</th><th>Rasgos</th><th>Nombres</th></tr></thead>
+          <tbody>
+            <tr><td><b>Grupo Montparnasse</b></td><td>1922–1923</td><td><b>Viaje a París y Salón de Otoño; fauvismo, expresionismo y cubismo</b></td><td>Vargas Rosas, Mori, Ortiz de Zárate, Petit</td></tr>
+            <tr><td><b>Generación del 40</b></td><td>1940</td><td>Influencia del <b>expresionismo</b>; intimismo</td><td>Israel Roa, Pedraza, Montecino, Ximena Cristi</td></tr>
+            <tr><td>Grupo Rectángulo</td><td>1955</td><td>Abstracción geométrica</td><td>Ramón Vergara Grez</td></tr>
+            <tr><td>Taller 99</td><td>1956</td><td>Grabado</td><td>Nemesio Antúnez</td></tr>
+            <tr><td>Grupo Signo</td><td>1959–1962</td><td>Informalismo</td><td>Balmes, Gracia Barrios, Bonati, Pérez</td></tr>
+            <tr><td>Escena de Avanzada</td><td>1975–1985</td><td>Conceptual, crítica a la dictadura; CADA</td><td>Dittborn, Leppe, Rosenfeld, Zurita</td></tr>
+            <tr><td><b>Promoción del 80</b></td><td>1980</td><td><b>Solo pintura, subjetividad y biografía, sin marco teórico</b> (transvanguardia)</td><td>Benmayor, Frigerio, Bororo, Pinto D'Aguiar, Tacla</td></tr>
+            <tr><td>Enrique Zamudio</td><td>1980s–</td><td><b>Fotopictografía: emulsión fotográfica y óleo sobre tela</b>; memoria urbana</td><td><i>Estación Central</i></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>2.5 El cuerpo humano</h3>
+        <p>Miguel Ángel (<i>David</i>, idealización y contrapposto), Rodin (<i>El pensador</i>), Schiele y Kollwitz (dibujo expresivo), <b>Tamara de Lempicka (Art Déco; la mujer moderna de los años 20, independiente y glamorosa)</b>.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Escultor chileno</th><th>Material o rasgo</th></tr></thead>
+          <tbody>
+            <tr><td>Rebeca Matte</td><td>Mármol y bronce académico; <i>Unidos en la gloria y en la muerte</i> (1922)</td></tr>
+            <tr><td>Tótila Albert</td><td>Figura expresiva</td></tr>
+            <tr><td>Lily Garafulic, Marta Colvin</td><td>Abstracción y síntesis</td></tr>
+            <tr><td>Samuel Román</td><td>Escultura monumental</td></tr>
+            <tr><td>Mario Irarrázabal</td><td>Figura humana fragmentada; <i>Mano del desierto</i></td></tr>
+            <tr><td><b>Federico Assler</b></td><td><b>Vaciado de hormigón</b></td></tr>
+            <tr><td>Sergio Castillo</td><td>Hierro soldado</td></tr>
+            <tr><td>Juan Egenau, Marcela Romagnoli</td><td>Metal y objeto</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>2.6 Arquitectura del siglo XX</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Movimiento</th><th>Rasgos</th><th>Nombres</th></tr></thead>
+          <tbody>
+            <tr><td>Escuela de Chicago</td><td>Rascacielos; «la forma sigue a la función»</td><td>Sullivan</td></tr>
+            <tr><td><b>Art Nouveau</b></td><td><b>Líneas curvas, asimetría</b>, hierro y vidrio</td><td>Gaudí, Horta; en Chile, Kulczewski</td></tr>
+            <tr><td>Expresionismo</td><td>Formas escultóricas</td><td>Mendelsohn</td></tr>
+            <tr><td>Neoplasticismo</td><td>Planos y colores primarios</td><td>Rietveld, Casa Schröder</td></tr>
+            <tr><td>Racionalismo / Movimiento moderno</td><td><b>Cinco puntos (1926): pilotes, planta libre, fachada libre, ventana longitudinal, terraza-jardín</b></td><td><b>Le Corbusier</b>, Mies («menos es más»), Gropius</td></tr>
+            <tr><td><b>Estilo Internacional</b></td><td><b>Hormigón armado: ortogonalidad y superficies sin ornamento</b></td><td>Mies, Le Corbusier</td></tr>
+            <tr><td>Orgánica</td><td>Integración con el sitio</td><td>Wright (Casa de la Cascada), Utzon (Ópera de Sídney)</td></tr>
+            <tr><td>Brutalismo</td><td>Hormigón visto</td><td>Le Corbusier tardío</td></tr>
+            <tr><td><b>Posmoderno</b></td><td><b>Ornamento, mezcla de estilos, ironía</b>; <i>Aprendiendo de Las Vegas</i></td><td>Venturi, Graves</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-ico d3">3</span> Dominio 3 · Enseñanza y aprendizaje en Artes Visuales</summary>
+      <div class="acc-body">
+        <p>Las preguntas de este dominio son <b>casos de aula</b>: hay que elegir la opción más coherente con el objetivo, el enfoque o el instrumento, no la que suena mejor.</p>
+
+        <h3>3.1 Los seis enfoques de enseñanza del dossier</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Enfoque</th><th>Idea central</th><th>Rol docente</th><th>Actividad típica</th></tr></thead>
+          <tbody>
+            <tr><td>1. Taller maestro-aprendiz</td><td>Tradición y oficio</td><td>Maestro que modela</td><td>Imitar y repetir procedimientos</td></tr>
+            <tr><td>2. Arte en la academia</td><td>Canon, reglas formales, mimesis (siglos XVII–XIX)</td><td>Supervisa normas</td><td>Dibujo del natural, perspectiva, anatomía, secuencia ordenada</td></tr>
+            <tr><td>3. Arte y diseño (Bauhaus)</td><td>Lenguaje visual y resolución de problemas funcionales</td><td>Plantea un problema</td><td>Proyectos colaborativos con solución visual o funcional</td></tr>
+            <tr><td>4. Expresión y creación personal</td><td>Creatividad individual (Lowenfeld, años 50)</td><td>Estimula y acompaña</td><td><b>Partir de los intereses y motivaciones del estudiante</b></td></tr>
+            <tr><td>5. Arte y cognición / integración curricular</td><td>Arte como forma de pensamiento; DBAE (Eisner)</td><td>Integra disciplinas</td><td>Investigar una idea a través de obras de distintas áreas</td></tr>
+            <tr><td>6. Educación artística posmoderna</td><td>Cultura visual crítica, identidades y diferencia (Efland, Acaso)</td><td>Mediador crítico</td><td>Analizar imágenes de la cultura visual y sus significados</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">El título del enfoque 5 se perdió en el escaneo; el nombre se reconstruyó a partir de su contenido.</p>
+
+        <h3>3.2 Proceso creativo flexible (programas Mineduc)</h3>
+        <p><b>No es lineal</b>: el estudiante puede volver a etapas anteriores.</p>
+        <ol>
+          <li><b>Imaginar y generar ideas:</b> bocetos y lluvia de ideas.</li>
+          <li><b>Experimentar:</b> probar materiales y concretar ideas de distintas maneras.</li>
+          <li><b>Revisar y pulir:</b> ajustar a partir de la retroalimentación.</li>
+          <li><b>Presentar y compartir:</b> exhibir y comunicar.</li>
+          <li><b>Reflexionar y evaluar.</b></li>
+        </ol>
+
+        <h3>3.3 Aprendizaje: conocimientos previos y obstáculos</h3>
+        <ul>
+          <li><b>Conocimientos previos:</b> antes del cubismo, la perspectiva renacentista que rompe; antes del retrato, el contorno y las proporciones del rostro; antes de la perspectiva de dos puntos, la línea de horizonte y el punto de fuga.</li>
+          <li><b>Obstáculos para apreciar:</b> las <b>teorías implícitas acerca del arte</b> («esto no es arte, es ropa tendida»), el gusto personal y la falta de contexto.</li>
+          <li><b>Dificultades frecuentes en el taller:</b> tardar en empezar, composiciones pobres, no mostrar avances, copiar de fuentes externas, presentaciones descuidadas.</li>
+          <li><b>Recurso pertinente:</b> uno que muestre la característica que se quiere enseñar. Por ejemplo, para el videoarte, una obra de videoarte (Juan Downey), no un documental biográfico ni un registro de land art.</li>
+          <li><b>Para iniciar un proyecto de land art:</b> trabajar en el exterior natural e incorporar los cambios climáticos a la obra.</li>
+        </ul>
+
+        <h3>3.4 Evaluación</h3>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Instrumento</th><th>Cuándo usarlo</th></tr></thead>
+          <tbody>
+            <tr><td>Lista de cotejo</td><td>Presencia o ausencia de rasgos observables (sí o no)</td></tr>
+            <tr><td>Escala de apreciación</td><td>Grado o frecuencia de un desempeño</td></tr>
+            <tr><td><b>Rúbrica</b></td><td><b>Desempeños complejos con varias dimensiones que conviene distinguir para retroalimentar</b></td></tr>
+            <tr><td>Portafolio y bitácora</td><td>Proceso a lo largo del tiempo</td></tr>
+            <tr><td>Auto y coevaluación</td><td>Metacognición y mirada de pares</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li><b>Un buen indicador</b> es observable y coherente con el encargo, e incluye el propósito. Por ejemplo: «Aplican variados ángulos y planos <b>en relación con sus propósitos expresivos</b>». Con un referente (Munch), el indicador nombra el rasgo del estilo: «colores fuertes y puros para distorsionar las formas».</li>
+          <li><b>Retroalimentación, de menor a mayor valor formativo:</b> explicar o aclarar; identificar el error y dar la respuesta correcta; identificar el error y pedir que el estudiante lo explique o razone.</li>
+          <li><b>Guía de apreciación:</b> pregunta por las <b>características visuales y su relación con el propósito expresivo</b>, no por la biografía del autor ni por el gusto.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-ico alt">🗝️</span> Facsímil resuelto (propuesta de clave)</summary>
+      <div class="acc-body">
+        <p>La hoja de clave conserva los números pero no las letras, así que estas respuestas son razonadas a partir del contenido. Confianza <b>alta</b> = la respuesta se deduce del concepto; <b>media</b> = hay dos opciones defendibles; sin respuesta = imagen o texto ilegible.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>N°</th><th>Resp.</th><th>Confianza</th><th>Por qué</th></tr></thead>
+          <tbody id="clave-body"></tbody>
+        </table></div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-ico alt">✏️</span> Erratas del escaneo corregidas</summary>
+      <div class="acc-body">
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Dice el escaneo</th><th>Es</th></tr></thead>
+          <tbody>
+            <tr><td>Grupo Montpamasse</td><td>Grupo Montparnasse</td></tr>
+            <tr><td>Kpdalter Grorjius</td><td>Walter Gropius</td></tr>
+            <tr><td>Ludi'iig f4ies van der Rulie</td><td>Ludwig Mies van der Rohe</td></tr>
+            <tr><td>Kaarina KaLk"onen</td><td>Kaarina Kaikkonen</td></tr>
+            <tr><td>Andy Gulds'ivorthy</td><td>Andy Goldsworthy</td></tr>
+            <tr><td>Lotty Rossenfeld</td><td>Lotty Rosenfeld</td></tr>
+            <tr><td>Philip Jonson</td><td>Philip Johnson</td></tr>
+            <tr><td>Ives Tan(guy)</td><td>Yves Tanguy</td></tr>
+            <tr><td>Kasimir Malevitch</td><td>Kazimír Malevich</td></tr>
+            <tr><td>Laszlo Mohol Na(gy)</td><td>László Moholy-Nagy</td></tr>
+            <tr><td>Silla red-blue</td><td>Silla roja y azul (Rietveld)</td></tr>
+            <tr><td>trarigue</td><td>trarüwe (faja mapuche)</td></tr>
+            <tr><td>Turt.% Clues Oldenhut</td><td>Claes Oldenburg</td></tr>
+            <tr><td>James McNeill Whyller</td><td>James McNeill Whistler</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Páginas del dossier sin texto recuperable: Dossier 3, pág. 15; Dossier 5, págs. 4 y 5; Dossier 10, pág. 17 (el enfoque 5); y varios cuadros girados. Si los tienes en papel, son los únicos vacíos que conviene revisar a mano.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  Resumen ECEP 2026 · Artes Visuales Media — Roberto Layi · Funciona sin conexión tras la primera visita.
+</footer>
+
+<script>
+/* ================= DATOS ================= */
+const CARDS = [
+  /* ---------- Dominio 1 · Lenguajes y medios ---------- */
+  {d:1, q:"¿Qué es el punto y en qué técnica es la base?", a:"Unidad mínima del lenguaje visual; es la base del puntillismo (Seurat)."},
+  {d:1, q:"¿Qué es la línea valorada?", a:"La línea que cambia de grosor e intensidad y genera profundidad (Schiele, Kollwitz)."},
+  {d:1, q:"Valor (en el color / luz)", a:"Escala de claro a oscuro; da volumen y profundidad."},
+  {d:1, q:"Textura real vs. textura visual", a:"Real = táctil; visual = ilusión de textura."},
+  {d:1, q:"Figura vs. forma", a:"Figura = 2D (orgánica o geométrica); forma = 3D o volumen."},
+  {d:1, q:"Claroscuro", a:"Contraste luz-sombra que modela el volumen."},
+  {d:1, q:"Sfumato", a:"Difuminado de los contornos (Leonardo)."},
+  {d:1, q:"Las tres propiedades del color", a:"Matiz (el color en sí), valor o luminosidad (claro/oscuro) y saturación o intensidad (pureza)."},
+  {d:1, q:"¿Cómo se neutraliza un color?", a:"Con su color complementario."},
+  {d:1, q:"Armonía monocromática vs. análoga", a:"Monocromática = un solo matiz; análoga = matices vecinos."},
+  {d:1, q:"Error típico en la pintura impresionista", a:"Oscurecer con negro. Los impresionistas hacían las sombras con color, a menudo el complementario."},
+  {d:1, q:"Técnicas secas", a:"Grafito, carboncillo, lápiz de color, pastel, ceras."},
+  {d:1, q:"Técnicas húmedas", a:"Tinta china, acuarela, gouache, óleo, acrílico."},
+  {d:1, q:"Acuarela: rasgo clave", a:"Transparente: usa el blanco del papel."},
+  {d:1, q:"Óleo: rasgos clave", a:"Veladuras y empaste; secado lento."},
+  {d:1, q:"Acrílico: rasgo clave", a:"Al agua; secado rápido."},
+  {d:1, q:"Grabado en relieve", a:"Se imprime lo que queda en alto (xilografía, linograbado)."},
+  {d:1, q:"Huecograbado / intaglio", a:"La tinta queda en los surcos de la plancha de metal."},
+  {d:1, q:"Aguafuerte (¿cómo se hace la línea?)", a:"Barniz + punta + ácido = línea."},
+  {d:1, q:"Aguatinta (¿cómo se logran manchas y tonos?)", a:"Resina en polvo calentada que protege del ácido = puntos que forman manchas y tonos."},
+  {d:1, q:"Punta seca", a:"Incisión directa sin ácido, con rebaba."},
+  {d:1, q:"Litografía (sistema plano)", a:"Se basa en la repulsión entre grasa y agua."},
+  {d:1, q:"Serigrafía (sistema permeográfico)", a:"La tinta pasa a través de una malla."},
+  {d:1, q:"Escultura aditiva vs. sustractiva", a:"Aditiva = modelado; sustractiva = talla en piedra o madera."},
+  {d:1, q:"Escultura constructiva", a:"Ensamblaje; soldadura."},
+  {d:1, q:"Escultura por vaciado", a:"Se usa un molde (bronce, hormigón)."},
+  {d:1, q:"Técnica del fresco", a:"Pigmento aplicado sobre enlucido húmedo."},
+  {d:1, q:"Tipos de grafiti", a:"Tag, throw-up, pieza o wildstyle, esténcil."},
+  {d:1, q:"Globo/bocadillo en el cómic: nube vs. dentado", a:"Contorno de nube = pensamiento; dentado = grito."},
+  {d:1, q:"Cartucho o cartela en el cómic", a:"Texto del narrador que enlaza las viñetas."},
+  {d:1, q:"Composición fotográfica básica", a:"La regla de tercios."},
+  {d:1, q:"¿De qué depende la profundidad de campo?", a:"De la apertura del diafragma."},
+  {d:1, q:"Ángulo picado", a:"Desde arriba; empequeñece al sujeto."},
+  {d:1, q:"Ángulo contrapicado", a:"Desde abajo; engrandece (poder o superioridad, como en El ciudadano Kane)."},
+  {d:1, q:"¿Qué hace el montaje?", a:"Ordena planos y secuencias."},
+  {d:1, q:"Sonido diegético vs. extradiégetico", a:"Diegético = está en la escena; extradiégetico = música de fondo o voz en off."},
+  {d:1, q:"Arts & Crafts", a:"Artesanía frente a la industria (William Morris, 1850–1914)."},
+  {d:1, q:"Art Nouveau", a:"Curvas orgánicas, asimetría, motivos vegetales (Gaudí, Horta, Tiffany)."},
+  {d:1, q:"Bauhaus", a:"Arte, artesanía e industria unidos (Gropius, 1919–1933); silla Wassily de Breuer."},
+  {d:1, q:"De Stijl", a:"Línea recta y colores primarios (silla roja y azul de Rietveld, 1917)."},
+  {d:1, q:"Memphis", a:"Diseño posmoderno, colorido e irónico (Sottsass, 1981)."},
+  {d:1, q:"Elemento más prominente del diseño urbano", a:"Las edificaciones: forman los muros de las calles y articulan el espacio."},
+  {d:1, q:"Planta (representación arquitectónica)", a:"Corte horizontal visto desde arriba."},
+  {d:1, q:"Corte o sección vs. elevación", a:"Corte/sección = vertical; elevación = fachada."},
+  {d:1, q:"Patrimonio tangible mueble", a:"Objetos que se pueden trasladar: vasijas, pinturas, textiles."},
+  {d:1, q:"Patrimonio intangible", a:"Fiestas y tradición oral."},
+  {d:1, q:"Planos del cine (de más amplio a más cerrado)", a:"Gran plano general, general, americano, medio, primer plano, primerísimo, detalle."},
+
+  /* ---------- Dominio 2 · Historia del arte ---------- */
+  {d:2, q:"Chinchorro", a:"Momificación artificial, unos 5.000 años a.C."},
+  {d:2, q:"Cultura diaguita", a:"Cerámica con grecas; jarro pato."},
+  {d:2, q:"Trarüwe", a:"Faja de lana mapuche con un patrón que se repite a lo largo de la prenda."},
+  {d:2, q:"Rapa nui", a:"Moai y rongo rongo."},
+  {d:2, q:"Barroco americano o mestizo", a:"Decoración abundante (horror vacui) y dorados, organizados según las líneas arquitectónicas."},
+  {d:2, q:"Escuela cuzqueña", a:"Pintura con brocateado (pan de oro sobre las vestimentas)."},
+  {d:2, q:"Neoclásico en Chile", a:"Joaquín Toesca (La Moneda)."},
+  {d:2, q:"Academia de Pintura de 1849", a:"Fundada con Ciccarelli a la cabeza (academicismo chileno)."},
+  {d:2, q:"Juan Francisco González", a:"Pincelada suelta; abre la modernidad en Chile."},
+  {d:2, q:"Fiestas como patrimonio intangible (fechas)", a:"La Tirana (julio), Andacollo (diciembre), Lo Vásquez (8 de diciembre), Cuasimodo, San Pedro (29 de junio)."},
+  {d:2, q:"Turner", a:"Paisaje: atmósfera y luz."},
+  {d:2, q:"Monet y el impresionismo", a:"Luz al aire libre, pincelada suelta, sombras de color."},
+  {d:2, q:"Seurat", a:"Puntillismo."},
+  {d:2, q:"Van Gogh", a:"Pincelada expresiva."},
+  {d:2, q:"Gauguin", a:"Color plano y simbólico."},
+  {d:2, q:"Cézanne (¿por qué es rupturista?)", a:"La pintura deja de ilustrar y explora el lenguaje visual: organización geométrica del espacio, forma y color. Puente al cubismo."},
+  {d:2, q:"Land art", a:"La naturaleza es el material y el soporte de la obra; es efímera y cuestiona la perdurabilidad y el museo. Robert Smithson (Spiral Jetty, 1970)."},
+  {d:2, q:"Arte povera", a:"Materiales pobres y orgánicos; Germano Celant (1967)."},
+  {d:2, q:"Muralismo mexicano", a:"Rivera, Orozco y Siqueiros (desde 1922, con Vasconcelos). Propósito didáctico y de propaganda política."},
+  {d:2, q:"Siqueiros en Chile", a:"Escuela México de Chillán (1941–1942)."},
+  {d:2, q:"Brigadas muralistas chilenas (1969–1973)", a:"Ramona Parra, Inti Peredo y Elmo Catalán."},
+  {d:2, q:"Basquiat", a:"Dibujo infantil, abstracción, automatismo gestual y cultura marginal que critica el sistema."},
+  {d:2, q:"Cómic: autores y personajes", a:"Pepo (Condorito), Themo Lobos (Mampato), Quino (Mafalda)."},
+  {d:2, q:"Valparaíso mi amor", a:"Aldo Francia, 1969; drama."},
+  {d:2, q:"El chacal de Nahueltoro", a:"Miguel Littín, 1969."},
+  {d:2, q:"Videoarte (origen y Chile)", a:"Nam June Paik y Wolf Vostell (años 60); en Chile, Juan Downey."},
+  {d:2, q:"Paz Errázuriz", a:"Blanco y negro, retrato de la marginalidad (El infarto del alma)."},
+  {d:2, q:"El gabinete del Dr. Caligari", a:"Wiene, 1920; decorados y formas distorsionadas que expresan estados de ánimo (expresionismo)."},
+  {d:2, q:"Fauvismo (1905)", a:"Color puro y arbitrario (Matisse, Derain)."},
+  {d:2, q:"Expresionismo (1905–1911)", a:"Distorsión y color emocional, angustia (Munch, Die Brücke, Schiele, Kollwitz)."},
+  {d:2, q:"Cubismo (1907)", a:"Múltiples puntos de vista; rompe la perspectiva renacentista; collage (Picasso, Braque)."},
+  {d:2, q:"Guernica", a:"Picasso; grisalla."},
+  {d:2, q:"Futurismo (1909)", a:"Velocidad y movimiento (Boccioni)."},
+  {d:2, q:"Dadaísmo (1916)", a:"Antiarte, azar, ready-made (objeto tal cual) — Duchamp."},
+  {d:2, q:"Surrealismo (1924)", a:"Sueño, inconsciente, automatismo (Dalí, Magritte, Roberto Matta)."},
+  {d:2, q:"Neoplasticismo (De Stijl)", a:"Línea recta y colores primarios planos (Mondrian; vestido Mondrian de YSL)."},
+  {d:2, q:"Expresionismo abstracto", a:"Gesto, chorreo, action painting (Pollock, De Kooning)."},
+  {d:2, q:"Arte óptico y cinético", a:"Ilusión de movimiento (Vasarely, Cruz-Diez)."},
+  {d:2, q:"Pop art", a:"Objetos cotidianos y cultura de masas (Hamilton, Warhol, Oldenburg)."},
+  {d:2, q:"Minimalismo", a:"Síntesis y repetición (Judd, Carl Andre)."},
+  {d:2, q:"Arte conceptual", a:"La idea por sobre el objeto (Kosuth, Una y tres sillas)."},
+  {d:2, q:"Hiperrealismo", a:"Mimesis extrema (Duane Hanson, John de Andrea, Claudio Bravo)."},
+  {d:2, q:"Assemblage", a:"Fragmentos de objetos sin utilidad que forman un objeto 3D."},
+  {d:2, q:"Ready-made vs. collage vs. assemblage", a:"Ready-made = objeto tal cual; collage = 2D pegado; assemblage = fragmentos de objetos formando un 3D."},
+  {d:2, q:"Grupo Montparnasse (1922–1923)", a:"Viaje a París y Salón de Otoño; fauvismo, expresionismo y cubismo."},
+  {d:2, q:"Generación del 40 (1940)", a:"Influencia del expresionismo; intimismo."},
+  {d:2, q:"Grupo Rectángulo (1955)", a:"Abstracción geométrica (Ramón Vergara Grez)."},
+  {d:2, q:"Taller 99 (1956)", a:"Grabado (Nemesio Antúnez)."},
+  {d:2, q:"Grupo Signo (1959–1962)", a:"Informalismo."},
+  {d:2, q:"Escena de Avanzada (1975–1985)", a:"Conceptual, crítica a la dictadura; CADA."},
+  {d:2, q:"Promoción del 80 (1980)", a:"Solo pintura, subjetividad y biografía, sin marco teórico (transvanguardia)."},
+  {d:2, q:"Enrique Zamudio", a:"Fotopictografía: emulsión fotográfica y óleo sobre tela; memoria urbana (Estación Central)."},
+  {d:2, q:"Miguel Ángel, David", a:"Idealización y contrapposto."},
+  {d:2, q:"Rodin", a:"El pensador (escultura)."},
+  {d:2, q:"Tamara de Lempicka", a:"Art Déco; la mujer moderna de los años 20, independiente y glamorosa."},
+  {d:2, q:"Rebeca Matte", a:"Mármol y bronce académico (Unidos en la gloria y en la muerte, 1922)."},
+  {d:2, q:"Mario Irarrázabal", a:"Figura humana fragmentada; Mano del desierto."},
+  {d:2, q:"Federico Assler", a:"Vaciado de hormigón."},
+  {d:2, q:"Sergio Castillo", a:"Hierro soldado."},
+  {d:2, q:"Escuela de Chicago", a:"Rascacielos; «la forma sigue a la función» (Sullivan)."},
+  {d:2, q:"Los cinco puntos de Le Corbusier (1926)", a:"Pilotes, planta libre, fachada libre, ventana longitudinal, terraza-jardín."},
+  {d:2, q:"Estilo Internacional", a:"Hormigón armado: ortogonalidad y superficies sin ornamento."},
+  {d:2, q:"Arquitectura posmoderna", a:"Ornamento, mezcla de estilos, ironía (Venturi, Graves; Aprendiendo de Las Vegas)."},
+  {d:2, q:"Arquitectura orgánica", a:"Integración con el sitio (Wright, Casa de la Cascada; Utzon, Ópera de Sídney)."},
+  {d:2, q:"Brutalismo", a:"Hormigón visto (Le Corbusier tardío)."},
+
+  /* ---------- Dominio 3 · Enseñanza y aprendizaje ---------- */
+  {d:3, q:"Enfoque: Taller maestro-aprendiz", a:"Tradición y oficio; el maestro modela y el estudiante imita y repite procedimientos."},
+  {d:3, q:"Enfoque: Arte en la academia", a:"Canon, reglas formales y mimesis (siglos XVII–XIX); dibujo del natural, perspectiva, anatomía."},
+  {d:3, q:"Enfoque: Arte y diseño (Bauhaus)", a:"Lenguaje visual y resolución de problemas funcionales; proyectos colaborativos."},
+  {d:3, q:"Enfoque: Expresión y creación personal", a:"Creatividad individual (Lowenfeld); partir de los intereses y motivaciones del estudiante."},
+  {d:3, q:"Enfoque: Arte y cognición / integración curricular", a:"Arte como forma de pensamiento; DBAE (Eisner); integrar disciplinas."},
+  {d:3, q:"Enfoque: Educación artística posmoderna", a:"Cultura visual crítica, identidades y diferencia (Efland, Acaso); analizar imágenes y sus significados."},
+  {d:3, q:"¿Es lineal el proceso creativo?", a:"No: el estudiante puede volver a etapas anteriores."},
+  {d:3, q:"Etapas del proceso creativo (Mineduc)", a:"1) Imaginar y generar ideas; 2) Experimentar; 3) Revisar y pulir; 4) Presentar y compartir; 5) Reflexionar y evaluar."},
+  {d:3, q:"Conocimiento previo necesario para el cubismo", a:"La perspectiva renacentista (que el cubismo rompe)."},
+  {d:3, q:"Conocimiento previo para el retrato", a:"El contorno y las proporciones del rostro."},
+  {d:3, q:"«Esto no es arte, es ropa tendida»", a:"Es una teoría implícita acerca del arte (obstáculo para apreciar)."},
+  {d:3, q:"¿Qué hace pertinente a un recurso didáctico?", a:"Que muestre la característica que se quiere enseñar (p. ej. una obra de videoarte para el videoarte)."},
+  {d:3, q:"¿Cómo iniciar un proyecto de land art?", a:"Trabajar en el exterior natural e incorporar los cambios climáticos a la obra."},
+  {d:3, q:"Lista de cotejo", a:"Presencia o ausencia de rasgos observables (sí o no)."},
+  {d:3, q:"Escala de apreciación", a:"Grado o frecuencia de un desempeño."},
+  {d:3, q:"Rúbrica (¿cuándo?)", a:"Desempeños complejos con varias dimensiones que conviene distinguir para retroalimentar."},
+  {d:3, q:"Portafolio y bitácora", a:"Registrar el proceso a lo largo del tiempo."},
+  {d:3, q:"Auto y coevaluación", a:"Metacognición y mirada de pares."},
+  {d:3, q:"¿Qué hace bueno a un indicador?", a:"Ser observable y coherente con el encargo, e incluir el propósito."},
+  {d:3, q:"Retroalimentación de menor a mayor valor formativo", a:"1) Explicar o aclarar; 2) identificar el error y dar la respuesta correcta; 3) identificar el error y pedir que el estudiante lo explique o razone."},
+  {d:3, q:"¿Qué pregunta la guía de apreciación?", a:"Por las características visuales y su relación con el propósito expresivo (no la biografía ni el gusto)."}
+];
+
+const CLAVE = [
+  [1,"D","Alta","Antes de retratar: contorno y proporciones del rostro"],
+  [2,"A","Alta","El cubismo rompe con la perspectiva renacentista"],
+  [3,"A","Alta","«No es arte, es ropa tendida» = teoría implícita del arte"],
+  [4,"A","Alta","El impresionismo evita el negro"],
+  [5,"C","Alta","Las vasijas son patrimonio tangible mueble"],
+  [6,"A","Alta","El enfoque expresionista parte de los intereses del estudiante"],
+  [7,"C","Media","La síntesis implica simplificar las formas con la línea"],
+  [8,"—","—","Ilegible"],
+  [9,"C","Alta","Una obra de videoarte (Downey) muestra sus características"],
+  [10,"B","Alta","El libro como soporte de la obra"],
+  [11,"D","Alta","El land art es efímero: cuestiona la perdurabilidad"],
+  [12,"A","Alta","Probar materiales para concretar ideas = experimentar"],
+  [13,"—","—","Ilegible"],
+  [14,"C","Alta","Aguafuerte y aguatinta son huecograbado"],
+  [15,"A","Alta","La rúbrica distingue dimensiones para retroalimentar"],
+  [16,"A","Alta","El indicador une la técnica con el propósito expresivo"],
+  [17,"B","Media","Munch: color y distorsión expresiva"],
+  [18,"A","Media","El trarüwe repite un patrón a lo largo de la faja"],
+  [19,"B","Alta","Los edificios forman los muros de las calles"],
+  [20,"C","Alta","Aguatinta: resina en polvo que deja puntos y manchas"],
+  [21,"D","Media","Leonardo: volumen por claroscuro (A, difuminado, es la otra opción posible)"],
+  [22,"D","Media","Mario Carreño: perspectiva y formas geométricas"],
+  [23,"B","Alta","Assemblage"],
+  [24,"D","Media","Schiele y Kollwitz: línea valorada"],
+  [25,"A","Media","Guernica: la grisalla expresa brutalidad (C también es defendible)"],
+  [26,"D","Media","Perspectiva con función expresiva, de lo naturalista a lo ilusorio"],
+  [27,"A","Alta","Muralismo: didáctico y político"],
+  [28,"—","—","Imagen ilegible"],
+  [29,"C","Media","Kosuth: objeto, foto y definición (varios lenguajes)"],
+  [30,"—","—","Imagen ilegible"],
+  [31,"C","Alta","Vestido Mondrian: neoplasticismo"],
+  [32,"—","—","Imagen ilegible"],
+  [33,"B","Media","Barroco americano: decoración organizada según la arquitectura"],
+  [34,"C","Media","Whistler: equilibrio y tonalidades moduladas"],
+  [35,"B","Media","Pop: objetos cotidianos (Oldenburg)"],
+  [36,"B","Alta","Aguatinta"],
+  [37,"C","Alta","Cézanne: lenguaje visual y geometría"],
+  [38,"—","—","Imágenes ilegibles"],
+  [39,"A","Alta","Assler: vaciado de hormigón"],
+  [40,"C","Alta","Montaje"],
+  [41,"B","Alta","Contrapicado: superioridad"],
+  [42,"C","Media","Generación del 40: expresionismo"],
+  [43,"C","Alta","Grupo Montparnasse"],
+  [44,"B","Alta","Promoción del 80: pintura y subjetividad"],
+  [45,"B","Alta","Basquiat"],
+  [46,"B","Alta","Estilo Internacional: ortogonal y sin ornamento"],
+  [47,"B","Alta","Posmoderno: ornamento y mezcla de estilos"],
+  [48,"C","Alta","Valparaíso mi amor: drama"],
+  [49,"A","Media","Paz Errázuriz: plano y blanco y negro"],
+  [50,"A","Media","Caligari: formas distorsionadas (B es cercana)"],
+  [51,"C","Baja","Roser Bru: manos, mesas y fruta. Verificar"],
+  [52,"—","—","Ilegible"],
+  [53,"D","Alta","Le Corbusier, cinco puntos (1926)"],
+  [54,"C","Alta","Art Nouveau: curvas y asimetría"],
+  [55,"A","Alta","Land art: la naturaleza es material y soporte"],
+  [56,"—","—","Enunciado ilegible"],
+  [57,"C","Baja","Lempicka: mujer moderna independiente (A es posible)"],
+  [58,"A","Alta","Zamudio: fotopictografía"],
+  [59,"D","Alta","Características visuales y propósito expresivo"],
+  [60,"A","Alta","Land art: exterior natural y cambios climáticos"]
+];
+
+/* ================= LÓGICA ================= */
+const STORE_KEY = "ecep2026_progress_v1";
+const DOM_LABEL = {1:"Dominio 1 · Lenguajes", 2:"Dominio 2 · Historia", 3:"Dominio 3 · Enseñanza"};
+const keyOf = c => c.d + "::" + c.q;
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } },
+  set(m){ try { localStorage.setItem(STORE_KEY, JSON.stringify(m)); } catch(e){} }
+};
+let mastered = store.get();
+let filter = "all";       // "all" | "1" | "2" | "3"
+let onlyPending = false;
+let order = [];
+let pos = 0;
+
+const $ = id => document.getElementById(id);
+const card = $("card");
+
+function deck(){
+  return CARDS.filter(c => (filter==="all" || String(c.d)===filter) && (!onlyPending || !mastered[keyOf(c)]));
+}
+function rebuild(){
+  order = deck().map((_,i)=>i);
+  pos = 0;
+  render();
+}
+function shuffle(){
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  pos = 0;
+  render();
+}
+function current(){
+  const d = deck();
+  if(d.length===0) return null;
+  return d[order[pos % order.length]];
+}
+function setDom(face, d){
+  const el = face==="f" ? $("f-dom") : $("b-dom");
+  el.textContent = DOM_LABEL[d];
+  el.className = "dom d" + d;
+}
+function render(){
+  const d = deck();
+  if(d.length===0){
+    $("f-q").textContent = "No hay tarjetas en esta selección.";
+    $("f-a").textContent = "";
+    $("f-dom").textContent = "—";
+    $("b-dom").textContent = "—";
+    $("counter").textContent = "";
+    $("prog-text").textContent = "Sin tarjetas";
+    $("prog-count").textContent = "";
+    $("prog-bar").style.width = "0%";
+    $("btn-prev").disabled = $("btn-next").disabled = $("btn-know").disabled = $("btn-again").disabled = true;
+    return;
+  }
+  $("btn-prev").disabled = $("btn-next").disabled = $("btn-know").disabled = $("btn-again").disabled = false;
+  const c = current();
+  card.classList.remove("flip");
+  setDom("f", c.d);
+  setDom("b", c.d);
+  $("f-q").textContent = c.q;
+  $("f-a").textContent = c.a;
+  const m = !!mastered[keyOf(c)];
+  $("btn-know").classList.toggle("on", m);
+  $("btn-again").classList.toggle("on", !m);
+  $("counter").textContent = (pos+1) + " / " + d.length;
+  updateProgress(d);
+}
+function updateProgress(d){
+  d = d || deck();
+  const done = d.filter(c => mastered[keyOf(c)]).length;
+  const pct = d.length ? Math.round(done/d.length*100) : 0;
+  $("prog-text").textContent = (onlyPending ? "Por repasar · " : "Dominadas · ") + done + " de " + d.length;
+  $("prog-count").textContent = pct + "%";
+  $("prog-bar").style.width = pct + "%";
+}
+function flip(){ card.classList.toggle("flip"); }
+function move(step){
+  const d = deck();
+  if(d.length===0) return;
+  pos = (pos + step + d.length) % d.length;
+  render();
+}
+function mark(val){
+  const c = current();
+  if(!c) return;
+  const k = keyOf(c);
+  if(val) mastered[k] = true; else delete mastered[k];
+  store.set(mastered);
+  const d = deck();
+  // si está "solo pendientes" y lo marcamos como sabido, sale de la lista
+  if(onlyPending && val){ rebuild(); return; }
+  render();
+  updateProgress(d);
+}
+
+/* clave facsímil */
+(function(){
+  const tb = $("clave-body");
+  const cls = {Alta:"hi", Media:"med", Baja:"low", "—":"na"};
+  tb.innerHTML = CLAVE.map(r => {
+    const conf = r[2];
+    const pc = cls[conf] || "na";
+    const val = r[1]==="—" ? "—" : r[1];
+    return `<tr><td>${r[0]}</td><td><b>${val}</b></td><td><span class="pill ${pc}">${conf}</span></td><td>${r[3]}</td></tr>`;
+  }).join("");
+})();
+
+/* tab switching */
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("on"));
+    $("view-"+btn.dataset.view).classList.add("on");
+    window.scrollTo({top:0});
+  });
+});
+
+/* chips */
+document.querySelectorAll("#chips .chip").forEach(ch => {
+  ch.addEventListener("click", () => {
+    document.querySelectorAll("#chips .chip").forEach(c => c.classList.remove("on"));
+    ch.classList.add("on");
+    filter = ch.dataset.d;
+    rebuild();
+  });
+});
+
+/* card + controls */
+card.addEventListener("click", flip);
+$("btn-prev").addEventListener("click", ()=>move(-1));
+$("btn-next").addEventListener("click", ()=>move(1));
+$("btn-know").addEventListener("click", ()=>mark(true));
+$("btn-again").addEventListener("click", ()=>mark(false));
+$("btn-shuffle").addEventListener("click", shuffle);
+$("btn-reset").addEventListener("click", ()=>{
+  if(confirm("¿Reiniciar todo el progreso de las flashcards?")){ mastered = {}; store.set(mastered); render(); }
+});
+$("btn-only-pending").addEventListener("click", function(){
+  onlyPending = !onlyPending;
+  this.style.fontWeight = onlyPending ? "700" : "600";
+  this.style.borderStyle = onlyPending ? "solid" : "dashed";
+  this.style.color = onlyPending ? "var(--bad)" : "var(--muted)";
+  rebuild();
+});
+
+/* teclado */
+document.addEventListener("keydown", e => {
+  if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.key===" " || e.key==="Enter"){ e.preventDefault(); flip(); }
+  else if(e.key==="ArrowLeft") move(-1);
+  else if(e.key==="ArrowRight") move(1);
+});
+
+/* swipe en la tarjeta */
+let tx=0, ty=0;
+card.addEventListener("touchstart", e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+card.addEventListener("touchend", e=>{
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ move(dx<0?1:-1); }
+}, {passive:true});
+
+/* service worker (PWA offline) */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+rebuild();
+</script>
+</body>
+</html>
