@@ -3,335 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Roberto Layi — fichero</title>
-<meta name="description" content="Portafolio de Roberto Layi — artista-educador, grabador y docente. Dibujo, Grabado, Tecnología y Taller de Ecología. Investigación en educación artística, diseño y publicaciones.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<title>Roberto Layi — artista-educador · grabador · docente</title>
+<meta name="description" content="Roberto Layi — artista-educador, grabador y docente. Dibujo, Grabado, Tecnología y Taller de Ecología. Investigación en educación artística, diseño y publicaciones.">
+<meta name="theme-color" content="#d61c1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#000;
+    --red:#d61c1c;
+    --ink:#0e0e0e;
     --paper:#fff;
-    --ink:#111;
-    --red:#e3341f;
-    --gray:#5d6466;
-    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --muted:rgba(255,255,255,.6);
+    --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.25);
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --mono:"Space Mono","SFMono-Regular",Consolas,"Courier New",monospace;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  .folder .hit,.close,.open-link{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   body{
-    background:var(--bg);color:var(--paper);
-    font-family:var(--sans);
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--mono);
     min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;
-    padding:56px 16px 72px;
+    min-height:100dvh;
+    overflow-x:hidden;
   }
-  header{
-    width:100%;max-width:900px;
-    display:flex;justify-content:space-between;align-items:baseline;
-    margin-bottom:40px;font-size:13px;letter-spacing:.02em;color:#bbb;
-    flex-wrap:wrap;gap:8px;
-  }
-  header h1{font-size:15px;font-weight:600;color:#fff;letter-spacing:.01em}
 
-  /* ---------- fichero ---------- */
-  .stack{
-    position:relative;width:100%;max-width:900px;
-    clip-path:inset(-40px -4px 0 -4px round 0 0 14px 14px);
+  /* ---------- fondo ---------- */
+  .bg{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(1200px 800px at 82% 20%, rgba(214,28,28,.28), transparent 55%),
+      radial-gradient(900px 700px at 15% 90%, rgba(90,60,160,.16), transparent 55%),
+      #0e0e0e;
   }
-  .folder{
-    position:absolute;left:0;width:100%;
-    pointer-events:none;
-    transition:transform .35s cubic-bezier(.3,.7,.2,1), opacity .6s ease;
+  .bg::after{
+    content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity:.05;mix-blend-mode:overlay;pointer-events:none;
   }
-  .folder.enter{opacity:0;transform:translateY(40px)}
-  .folder svg{display:block;width:100%;overflow:visible}
-  .folder .edge{fill:none;stroke:#000;stroke-width:1.4}
-  .folder .hit{fill:transparent;pointer-events:all;cursor:pointer}
-  .folder.hover{transform:translateY(-7px)}
-  .folder text{font-family:var(--sans);pointer-events:none}
-  .folder .lbl{font-weight:500;letter-spacing:-.005em}
-  .folder .meta{font-size:10px;letter-spacing:.01em}
-  .folder:focus-visible{outline:none}
-  .folder:focus-visible .edge{stroke:#e3341f;stroke-width:2.4}
 
-  /* ---------- ficha abierta ---------- */
+  /* ---------- panel rojo ---------- */
+  .panel{
+    position:fixed;top:1.2rem;left:1.2rem;bottom:1.2rem;z-index:5;
+    width:min(33.33%, 460px);
+    background:var(--red);
+    border-radius:.8rem;
+    border:.1rem solid rgba(0,0,0,.15);
+    box-shadow:0 -2.2rem 1rem -2.2rem rgba(0,0,0,.15) inset, 0 30px 70px -30px rgba(0,0,0,.8);
+    display:flex;flex-direction:column;
+    padding:1.6rem 1.4rem 1.2rem;
+    overflow-y:auto;
+    scrollbar-width:none;
+  }
+  .panel::-webkit-scrollbar{display:none}
+
+  .panel h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.9rem, 5.2vw, 4.5rem);
+    line-height:.92;letter-spacing:-.012em;
+    color:rgba(255,255,255,.95);
+  }
+  .tagline{font-size:.72rem;color:var(--muted);margin-top:.7rem;letter-spacing:.02em}
+  hr{background:var(--line);border:0;height:1px;margin:.9rem 0}
+  .cta-row{display:flex;gap:.6rem}
+  .btn{
+    font-family:var(--mono);font-size:.8rem;color:rgba(255,255,255,.9);
+    border:.1rem solid var(--line);border-radius:.6rem;
+    padding:.5rem .7rem;text-decoration:none;text-align:center;flex:1;
+    transition:background .15s ease, opacity .15s ease;
+  }
+  .btn:active{opacity:.7}
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn.solid{background:#fff;color:#111;border-color:rgba(0,0,0,.6)}
+
+  .index{margin-top:.2rem}
+  .index .group{font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:1rem 0 .3rem}
+  .row{
+    display:flex;align-items:baseline;gap:.8rem;width:100%;
+    background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);
+    padding:.56rem 0;cursor:pointer;text-align:left;color:inherit;font-family:var(--mono);
+  }
+  .row .meta{font-size:.66rem;color:var(--faint);flex:0 0 auto;white-space:nowrap}
+  .row .lab{font-size:.8rem;color:rgba(255,255,255,.92);flex:1;letter-spacing:0}
+  .row .go{font-size:.72rem;color:var(--faint);opacity:0;transition:opacity .15s ease}
+  .row:hover .go{opacity:1}
+  .row:active{opacity:.7}
+
+  .caption{font-size:.66rem;color:var(--faint);margin-top:auto;padding-top:1rem;line-height:1.5}
+
+  /* ---------- redes (abajo derecha) ---------- */
+  .socials{
+    position:fixed;right:1.1rem;bottom:1.1rem;z-index:6;
+    display:flex;flex-direction:column;gap:.5rem;
+    background:var(--red);border:.1rem solid rgba(0,0,0,.15);border-radius:.6rem;
+    padding:.5rem .42rem;
+  }
+  .socials a{display:flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;color:rgba(255,255,255,.95)}
+  .socials a:active{opacity:.7}
+  .socials svg{width:1.05rem;height:1.05rem}
+
+  /* ---------- overlay (ficha) ---------- */
   .overlay{
-    position:fixed;inset:0;z-index:100;
-    background:rgba(0,0,0,.72);
-    display:flex;align-items:center;justify-content:center;
-    padding:20px;
-    opacity:0;pointer-events:none;transition:opacity .3s;
+    position:fixed;inset:0;z-index:20;display:none;
+    background:rgba(10,10,10,.82);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    padding:1.2rem;
   }
-  .overlay.open{opacity:1;pointer-events:all}
+  .overlay.open{display:flex}
   .sheet{
-    position:relative;width:100%;max-width:760px;
-    transform:translateY(30px) scale(.98);transition:transform .35s cubic-bezier(.3,.7,.2,1);
-    max-height:88vh;display:flex;flex-direction:column;
+    margin:auto;width:min(560px, 100%);
+    background:var(--red);border-radius:.8rem;border:.1rem solid rgba(0,0,0,.15);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.9);
+    padding:1.5rem;position:relative;max-height:82vh;overflow-y:auto;
+    animation:pop .22s ease;
   }
-  .overlay.open .sheet{transform:none}
-  .sheet-tab{
-    align-self:flex-start;margin-left:60px;
-    background:var(--sheet-bg,#fff);color:var(--sheet-fg,#111);
-    padding:9px 18px 8px;border-radius:10px 10px 0 0;
-    display:flex;gap:40px;align-items:baseline;
-    font-size:17px;font-weight:500;
-    position:relative;top:1px;
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+  .sheet .close{
+    position:absolute;top:.7rem;right:.8rem;background:rgba(0,0,0,.12);border:0;color:#fff;
+    width:1.9rem;height:1.9rem;border-radius:.5rem;cursor:pointer;font-size:1rem;font-family:var(--mono);
   }
-  .sheet-tab small{font-size:10px;font-weight:400}
-  .sheet-body{
-    background:var(--sheet-bg,#fff);color:var(--sheet-fg,#111);
-    border-radius:0 14px 14px 14px;
-    padding:36px 40px 40px;overflow:auto;
+  .sheet .close:active{opacity:.7}
+  .sheet .meta{font-size:.68rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+  .sheet h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1;color:rgba(255,255,255,.96);margin:.35rem 0 1rem}
+  .sheet p{font-size:.9rem;color:rgba(255,255,255,.92);line-height:1.5}
+  .sheet .openlink{
+    display:inline-flex;margin-top:1.3rem;font-family:var(--mono);font-size:.8rem;color:#111;
+    background:#fff;border-radius:.6rem;padding:.5rem .9rem;text-decoration:none;
   }
-  .sheet-body h2{font-size:clamp(28px,5vw,46px);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-bottom:8px}
-  .sheet-body .sub{font-size:13px;opacity:.6;margin-bottom:26px}
-  .sheet-body p{font-size:16px;line-height:1.6;max-width:56ch;margin-bottom:28px}
-  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .thumbs div{aspect-ratio:4/5;border-radius:8px;position:relative;overflow:hidden}
-  .thumbs div span{position:absolute;left:10px;bottom:8px;font-size:10px;color:#fff;mix-blend-mode:difference}
-  .open-link{
-    display:inline-block;padding:9px 18px;border:1px solid currentColor;
-    border-radius:999px;font-size:13px;font-weight:500;color:inherit;text-decoration:none;
-    margin:-6px 0 26px;
-  }
-  .open-link:hover{opacity:.65}
-  .close{
-    position:absolute;top:-2px;right:0;
-    background:#fff;color:#111;border:none;cursor:pointer;
-    font:500 13px var(--sans);padding:8px 14px;border-radius:999px;
-  }
-  .hint{margin-top:28px;font-size:12px;color:#777;letter-spacing:.02em}
+  .sheet .openlink:active{opacity:.8}
 
-  @media (max-width:560px){
-    body{padding:32px 10px calc(48px + env(safe-area-inset-bottom,0px))}
-    .sheet-body{padding:26px 22px 28px}
-    .sheet-tab{margin-left:24px;font-size:15px;gap:24px}
-    .thumbs{gap:6px}
+  /* ---------- móvil ---------- */
+  @media (max-width:900px){
+    .panel{position:relative;top:0;left:0;bottom:auto;width:100%;margin:0;border-radius:0;min-height:100vh;min-height:100dvh;padding:calc(1.4rem + env(safe-area-inset-top)) 1.2rem calc(5.4rem + env(safe-area-inset-bottom))}
+    .panel h1{font-size:clamp(2.6rem, 11vw, 4rem)}
+    .socials{right:.9rem;bottom:calc(.9rem + env(safe-area-inset-bottom));flex-direction:row}
+    .sheet{margin-top:env(safe-area-inset-top)}
   }
 </style>
 </head>
 <body>
+<div class="bg"></div>
 
-<header>
-  <h1>Roberto Layi</h1>
-  <span>artista-educador · docente · investigador</span>
-</header>
+<div class="panel">
+  <h1>Roberto<br>Layi</h1>
+  <div class="tagline">Artista-educador · grabador · docente — Santiago, Chile</div>
 
-<div class="stack" id="stack" role="list"></div>
-<p class="hint">clic en una pestaña para abrir la ficha · esc para cerrar</p>
+  <hr>
+  <div class="cta-row">
+    <a class="btn solid" href="https://rlayi.github.io/ecep-2026/" target="_blank" rel="noopener">ECEP 2026 →</a>
+    <a class="btn" href="https://github.com/rlayi" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <hr>
 
-<div class="overlay" id="overlay" aria-hidden="true">
-  <div class="sheet" role="dialog" aria-modal="true">
-    <button class="close" id="close">cerrar ✕</button>
-    <div class="sheet-tab" id="sheetTab"></div>
-    <div class="sheet-body" id="sheetBody"></div>
+  <div class="index" id="index"></div>
+
+  <div class="caption">Trabajo la matriz, la huella y el archivo como formas de memoria.<br>roberto.layi@gmail.com · © 2026</div>
+</div>
+
+<div class="socials" aria-label="Redes">
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a href="https://github.com/rlayi" target="_blank" rel="noopener" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.13 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+  </a>
+  <a href="mailto:roberto.layi@gmail.com" title="Correo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+  </a>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <button class="close" id="close">✕</button>
+    <div class="meta" id="ov-meta"></div>
+    <h2 id="ov-title"></h2>
+    <p id="ov-text"></p>
+    <a class="openlink" id="ov-link" href="#" target="_blank" rel="noopener" style="display:none">Abrir →</a>
   </div>
 </div>
 
 <script>
-/* =========================================================
-   CONTENIDO — cada objeto es una carpeta del fichero.
-   label: nombre de la pestaña · meta: texto pequeño a la derecha
-   style: 'white' | 'red' | 'gray' | 'black' | 'img'
-   art:   (con style 'img') nombre de un degradado de ART, o
-   img:   ruta a una foto real, ej. 'img/xilo-01.jpg'
-   text:  texto de la ficha al abrirla
-   link:  (opcional) enlace "Abrir →" en la ficha
-   ========================================================= */
+/* ==================== contenido ==================== */
 const FOLDERS = [
-  { label:'Sobre mí',          meta:'Bio',                  style:'white', text:'Artista-educador y grabador. Enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología — en el Colegio Bicentenario Artístico Salvador, y soy tutor en la Escuela de Pedagogía de la PUCV. Trabajo la matriz, la huella y el archivo como formas de memoria.' },
-  { label:'Grabado',           meta:'Obra',                 style:'img', art:'grain', text:'Xilografía, linograbado y grabado en metal. La matriz como huella y como archivo.' },
-  { label:'Serigrafía',        meta:'Taller',               style:'white', text:'Impresión por capas de color y separación de tintas.' },
-  { label:'Sonríe',            meta:'App · en línea',       style:'black', text:'Separador de tintas gratuito para serigrafía y grabado: convierte una imagen en fotolitos por color, listos para imprimir.', link:'https://rlayi.github.io/sonrie/' },
-  { label:'salidamug',         meta:'Bitácoras · en línea', style:'img', art:'dusk', text:'Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).', link:'https://rlayi.github.io/salidamug/' },
-  { label:'ECEP 2026',         meta:'App · estudio · en línea', style:'red', text:'Resumen interactivo y flashcards del temario de Artes Visuales (Enseñanza Media). Preparación para la prueba ECEP.', link:'https://rlayi.github.io/ecep-2026/' },
-  { label:'Dibujo',            meta:'Cuadernos',            style:'white', text:'Cuadernos, apuntes y dibujos de observación. El trazo como pensamiento.' },
-  { label:'Docencia',          meta:'CBAS · 2026',          style:'red',   text:'Dibujo (1°–2° Medio), Grabado (3°–4° Medio), Tecnología (7° Básico) y Taller de Ecología (7°–8° Básico). Tutoría de práctica profesional en la PUCV.' },
-  { label:'Investigación',     meta:'Educación artística',  style:'white', text:'Historia de la educación artística leída a contrapelo; materialidad de la práctica artística; perspectivas decoloniales.' },
-  { label:'A contrapelo',      meta:'Investigación',        style:'img', art:'ochre', text:'Lo que el relato oficial de la educación artística dejó fuera.' },
-  { label:'Diseño',            meta:'Muebles · arquitectura', style:'white', text:'Diseño y construcción de mobiliario e intervenciones de arquitectura (Casa Layi).' },
-  { label:'Edición',           meta:'Libro · Portugal',     style:'img', art:'earth', text:'Edición y corrección editorial de «Coming Back to the Scene of the Crime» (Carol Cosentino).' },
-  { label:'Publicaciones',     meta:'Textos',               style:'white', text:'Artículos, ensayos y columnas sobre arte, educación y política.' },
-  { label:'GitHub',            meta:'Código abierto',       style:'black', text:'Herramientas, repositorios y proyectos en código abierto.', link:'https://github.com/rlayi' },
-  { label:'CV',                meta:'PDF',                  style:'gray',  text:'Currículum completo disponible a solicitud.' },
-  { label:'Contacto',          meta:'Escribir',             style:'red',   text:'roberto.layi@gmail.com · Santiago, Chile', link:'mailto:roberto.layi@gmail.com' },
+  { g:'Práctica', label:'Sobre mí',          meta:'Bio',                    text:'Artista-educador y grabador. Enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología — en el Colegio Bicentenario Artístico Salvador, y soy tutor en la Escuela de Pedagogía de la PUCV. Trabajo la matriz, la huella y el archivo como formas de memoria.' },
+  { g:'Práctica', label:'Grabado',           meta:'Obra',                   text:'Xilografía, linograbado y grabado en metal. La matriz como huella y como archivo.' },
+  { g:'Práctica', label:'Serigrafía',        meta:'Taller',                 text:'Impresión por capas de color y separación de tintas.' },
+  { g:'Práctica', label:'Dibujo',            meta:'Cuadernos',              text:'Cuadernos, apuntes y dibujos de observación. El trazo como pensamiento.' },
+  { g:'Práctica', label:'Diseño',            meta:'Muebles · arquitectura', text:'Diseño y construcción de mobiliario e intervenciones de arquitectura (Casa Layi).' },
+  { g:'Práctica', label:'Edición',           meta:'Libro · Portugal',       text:'Edición y corrección editorial de «Coming Back to the Scene of the Crime» (Carol Cosentino).' },
+  { g:'En línea', label:'ECEP 2026',         meta:'App · estudio',          text:'Resumen interactivo y flashcards del temario de Artes Visuales (Enseñanza Media). Preparación para la prueba ECEP.', link:'https://rlayi.github.io/ecep-2026/' },
+  { g:'En línea', label:'Sonríe',            meta:'App · en línea',         text:'Separador de tintas gratuito para serigrafía y grabado: convierte una imagen en fotolitos por color, listos para imprimir.', link:'https://rlayi.github.io/sonrie/' },
+  { g:'En línea', label:'salidamug',         meta:'Bitácoras · en línea',   text:'Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).', link:'https://rlayi.github.io/salidamug/' },
+  { g:'En línea', label:'GitHub',            meta:'Código abierto',         text:'Herramientas, repositorios y proyectos en código abierto.', link:'https://github.com/rlayi' },
+  { g:'Investigación', label:'Investigación', meta:'Educación artística',   text:'Historia de la educación artística leída a contrapelo; materialidad de la práctica artística; perspectivas decoloniales.' },
+  { g:'Investigación', label:'A contrapelo',  meta:'Investigación',         text:'Lo que el relato oficial de la educación artística dejó fuera.' },
+  { g:'Investigación', label:'Publicaciones', meta:'Textos',                text:'Artículos, ensayos y columnas sobre arte, educación y política.' },
+  { g:'Docencia',      label:'Docencia',      meta:'CBAS · 2026',           text:'Dibujo (1°–2° Medio), Grabado (3°–4° Medio), Tecnología (7° Básico) y Taller de Ecología (7°–8° Básico). Tutoría de práctica profesional en la PUCV.' },
+  { g:'Contacto',      label:'CV',            meta:'PDF',                   text:'Currículum completo disponible a solicitud.' },
+  { g:'Contacto',      label:'Contacto',      meta:'Escribir',              text:'roberto.layi@gmail.com · Santiago, Chile', link:'mailto:roberto.layi@gmail.com' }
 ];
 
-/* Degradados que imitan fotos; reemplázalos con imágenes reales (img: ...) */
-const ART = {
-  earth:[['0','#7a3a1c'],['.35','#c4672e'],['.6','#d9c49a'],['1','#6f7d55']],
-  grain:[['0','#121212'],['.45','#5a5a5a'],['.7','#d8d8d8'],['1','#2a2a2a']],
-  sky:  [['0','#f4efe6'],['.4','#cfe0ee'],['.8','#5f8fbf'],['1','#2c4f7a']],
-  ink:  [['0','#050505'],['.5','#2e2e33'],['.8','#8a8a90'],['1','#151515']],
-  dusk: [['0','#e9b46a'],['.4','#9a4a2a'],['.75','#2a1d26'],['1','#0d0d14']],
-  ochre:[['0','#3b2a17'],['.45','#b8862e'],['.75','#e8d3a3'],['1','#5e4a33']],
-};
-const STYLE = {
-  white:{fill:'#fff',fg:'#111'},
-  red:  {fill:'#e3341f',fg:'#fff'},
-  gray: {fill:'#5d6466',fg:'#fff'},
-  black:{fill:'#000',fg:'#fff', stroke:'#fff'},
-  img:  {fg:'#fff'},
-};
+/* ==================== render índice ==================== */
+const idx = document.getElementById('index');
+const groups = [...new Set(FOLDERS.map(f => f.g))];
+idx.innerHTML = groups.map(gr => {
+  const rows = FOLDERS.filter(f => f.g === gr).map(f =>
+    `<button class="row" data-label="${f.label}">
+       <span class="meta">${f.meta}</span>
+       <span class="lab">${f.label}</span>
+       <span class="go">${f.link ? '↗' : '→'}</span>
+     </button>`
+  ).join('');
+  return `<div class="group">${gr}</div>${rows}`;
+}).join('');
 
-/* ---------- geometría ---------- */
-const stack = document.getElementById('stack');
-const els = [];
-let G;
-
-function measure(){
-  const W = stack.clientWidth;
-  const small = W < 560;
-  const s  = small ? 21 : 24;     // separación entre carpetas
-  const th = small ? 32 : 31;     // alto de pestaña (más alto en móvil para mejor toque)
-  const tw = small ? (W-34)/2 : Math.min(230, W*0.25);
-  const tail = small ? 50 : 70;   // cuerpo visible de la última carpeta
-  const n = FOLDERS.length;
-  const H = (n-1)*s + th + tail;
-  return {W,s,th,tw,n,H,small,fs: small?14:17};
-}
-
-// posiciones de pestaña pseudoaleatorias (siempre iguales) sin chocar con la anterior
-function positions(g){
-  let seed = 7;
-  const rnd = ()=>{ seed = (seed*9301+49297)%233280; return seed/233280; };
-  const min = 14, max = g.W - g.tw - 14;
-  const xs = [];
-  FOLDERS.forEach((_,i)=>{
-    if(g.small){ xs.push(i%2 ? g.W-14-g.tw : 14); return; }
-    let x, tries=0;
-    do { x = min + rnd()*(max-min); tries++; }
-    while(i>0 && Math.abs(x - xs[i-1]) < g.tw + 6 && tries<40);
-    xs.push(x);
-  });
-  return xs;
-}
-
-function folderPath(x1,g,h){
-  const {W,th,tw} = g, R=9, J=8, rb=10;
-  const x2 = x1+tw;
-  return [
-    `M0 ${th+rb}`, `Q0 ${th} ${rb} ${th}`,
-    `L${x1-J} ${th}`, `Q${x1} ${th} ${x1} ${th-J}`,
-    `L${x1} ${R}`, `Q${x1} 0 ${x1+R} 0`,
-    `L${x2-R} 0`, `Q${x2} 0 ${x2} ${R}`,
-    `L${x2} ${th-J}`, `Q${x2} ${th} ${x2+J} ${th}`,
-    `L${W-rb} ${th}`, `Q${W} ${th} ${W} ${th+rb}`,
-    `L${W} ${h}`, `L0 ${h}`, 'Z'
-  ].join(' ');
-}
-
-function gradientDef(id,stops){
-  return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".35">${
-    stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-}
-
-function build(first){
-  G = measure();
-  const xs = positions(G);
-  stack.style.height = G.H+'px';
-  stack.innerHTML=''; els.length=0;
-
-  FOLDERS.forEach((f,i)=>{
-    const top = i*G.s, h = G.H - top;
-    const x1 = xs[i], x2 = x1+G.tw;
-    const d = folderPath(x1,G,h);
-    const st = STYLE[f.style]||STYLE.white;
-    const id = 'f'+i;
-    let defs = `<clipPath id="c${id}"><path d="${d}"/></clipPath>`;
-    let fill;
-    if(f.style==='img'){
-      if(f.img){
-        fill = `<image href="${f.img}" x="0" y="0" width="${G.W}" height="${Math.min(h,G.W*0.6)}" preserveAspectRatio="xMidYMid slice"/>`;
-      } else {
-        defs += gradientDef('g'+id, ART[f.art]||ART.grain);
-        fill = `<rect width="${G.W}" height="${h}" fill="url(#g${id})"/>
-                <rect width="${G.W}" height="${h}" filter="url(#grain)" opacity=".35"/>`;
-      }
-    } else {
-      fill = `<rect width="${G.W}" height="${h}" fill="${st.fill}"/>`;
-    }
-    const ty = G.th*0.66;
-    const el = document.createElement('div');
-    el.className='folder'+(first?' enter':'');
-    el.style.top = top+'px';
-    el.style.zIndex = i+1;
-    el.tabIndex = 0;
-    el.setAttribute('role','listitem');
-    el.setAttribute('aria-label',f.label+' — '+f.meta);
-    el.innerHTML = `<svg viewBox="0 0 ${G.W} ${h}" height="${h}">
-      <defs>${defs}</defs>
-      <g clip-path="url(#c${id})">${fill}</g>
-      <path class="edge" d="${d}" ${st.stroke?`style="stroke:${st.stroke}"`:''}/>
-      <text class="lbl" x="${x1+12}" y="${ty}" font-size="${G.fs}" fill="${st.fg}">${f.label}</text>
-      <text class="meta" x="${x2-10}" y="${G.th*0.42}" text-anchor="end" fill="${st.fg}">${G.small && f.label.length>9 ? '' : f.meta}</text>
-      <path class="hit" d="M${x1} ${G.th} L${x1} 0 L${x2} 0 L${x2} ${G.th} Z"/>
-    </svg>`;
-    const hit = el.querySelector('.hit');
-    hit.addEventListener('mouseenter',()=>el.classList.add('hover'));
-    hit.addEventListener('mouseleave',()=>el.classList.remove('hover'));
-    hit.addEventListener('click',()=>open(i));
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);} });
-    stack.appendChild(el); els.push(el);
-    if(first) setTimeout(()=>el.classList.remove('enter'), 40 + i*35);
-  });
-}
-
-/* ---------- ficha ---------- */
+/* ==================== overlay ==================== */
 const overlay = document.getElementById('overlay');
-const sheet = overlay.querySelector('.sheet');
-let lastFocus;
+const byLabel = Object.fromEntries(FOLDERS.map(f => [f.label, f]));
 
-function bgFor(f){
-  if(f.style==='img'){
-    if(f.img) return `url(${f.img}) center/cover`;
-    const s = ART[f.art]||ART.grain;
-    return `linear-gradient(110deg, ${s.map(([o,c])=>`${c} ${o*100}%`).join(',')})`;
-  }
-  return null;
+function open(f){
+  document.getElementById('ov-meta').textContent = f.meta;
+  document.getElementById('ov-title').textContent = f.label;
+  document.getElementById('ov-text').textContent = f.text;
+  const lk = document.getElementById('ov-link');
+  if(f.link){ lk.href = f.link; lk.style.display = 'inline-flex'; }
+  else lk.style.display = 'none';
+  overlay.classList.add('open');
 }
+function close(){ overlay.classList.remove('open'); }
 
-function open(i){
-  const f = FOLDERS[i];
-  const st = STYLE[f.style]||STYLE.white;
-  const dark = f.style!=='white';
-  const sheetBg = f.style==='img' ? '#111' : st.fill;
-  sheet.style.setProperty('--sheet-bg', sheetBg);
-  sheet.style.setProperty('--sheet-fg', dark ? '#fff' : '#111');
-  document.getElementById('sheetTab').innerHTML = `<span>${f.label}</span><small>${f.meta}</small>`;
-  const bg = bgFor(f) || (dark ? 'linear-gradient(135deg,#333,#777)' : 'linear-gradient(135deg,#eee,#cfcfcf)');
-  const link = f.link
-    ? `<a class="open-link" href="${f.link}" ${/^https?:/.test(f.link)?'target="_blank" rel="noopener"':''}>Abrir →</a>`
-    : '';
-  document.getElementById('sheetBody').innerHTML = `
-    <h2>${f.label}</h2>
-    <div class="sub">${String(i+1).padStart(2,'0')} / ${FOLDERS.length} · ${f.meta}</div>
-    <p>${f.text}</p>
-    ${link}
-    <div class="thumbs">
-      ${[0,1,2].map(k=>`<div style="background:${bg};filter:hue-rotate(${k*12}deg) brightness(${1-k*.08})"><span>imagen 0${k+1}</span></div>`).join('')}
-    </div>`;
-  lastFocus = document.activeElement;
-  overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
-  document.getElementById('close').focus();
-}
-function close(){
-  overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
-  if(lastFocus) lastFocus.focus();
-}
-document.getElementById('close').onclick = close;
-overlay.addEventListener('click',e=>{ if(e.target===overlay) close(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
-
-/* filtro de grano compartido */
-document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute">
-  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
-  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.2"/></filter></svg>`);
-
-let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>build(false),120);});
-build(true);
+idx.addEventListener('click', e => {
+  const row = e.target.closest('.row');
+  if(!row) return;
+  const f = byLabel[row.dataset.label];
+  if(f) open(f);
+});
+document.getElementById('close').addEventListener('click', close);
+overlay.addEventListener('click', e => { if(e.target === overlay) close(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
 </script>
 </body>
 </html>
