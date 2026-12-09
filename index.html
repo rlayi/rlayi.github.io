@@ -1,246 +1,334 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Roberto Layi — Artista-educador · Grabado, docencia e investigación</title>
-<meta name="description" content="Portafolio de Roberto Layi: artista-educador, grabador y docente. Dibujo, Grabado, Tecnología y Taller de Ecología. Investigación en educación artística y diseño de muebles y publicaciones." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Layi — fichero</title>
+<meta name="description" content="Portafolio de Roberto Layi — artista-educador, grabador y docente. Dibujo, Grabado, Tecnología y Taller de Ecología. Investigación en educación artística, diseño y publicaciones.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
 <style>
-  :root {
-    --paper: #faf6ef;
-    --paper-2: #f2ece1;
-    --ink: #1c1917;
-    --muted: #6f675e;
-    --accent: #a63a2e;
-    --line: #e4dccd;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  :root{
+    --bg:#000;
+    --paper:#fff;
+    --ink:#111;
+    --red:#e3341f;
+    --gray:#5d6466;
+    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--paper);
+    font-family:var(--sans);
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:56px 16px 72px;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
-
-  /* nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(250,246,239,0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
+  header{
+    width:100%;max-width:900px;
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:40px;font-size:13px;letter-spacing:.02em;color:#bbb;
+    flex-wrap:wrap;gap:8px;
   }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { font-family: var(--serif); font-size: 1.15em; letter-spacing: 0.02em; color: var(--ink); }
-  nav ul { list-style: none; display: flex; gap: 26px; }
-  nav a { color: var(--muted); font-size: 0.92em; }
-  nav a:hover { color: var(--accent); text-decoration: none; }
+  header h1{font-size:15px;font-weight:600;color:#fff;letter-spacing:.01em}
 
-  /* hero */
-  header.hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.78em; color: var(--accent); margin-bottom: 18px; }
-  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 8vw, 5.4rem); line-height: 1.02; letter-spacing: -0.01em; }
-  .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: var(--muted); margin-top: 16px; }
-  .lede { max-width: 640px; margin-top: 22px; color: var(--ink); }
-  .cta { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 11px 22px; border-radius: 3px;
-    border: 1px solid var(--ink); color: var(--ink); font-size: 0.95em;
+  /* ---------- fichero ---------- */
+  .stack{
+    position:relative;width:100%;max-width:900px;
+    clip-path:inset(-40px -4px 0 -4px round 0 0 14px 14px);
   }
-  .btn.primary { background: var(--ink); color: var(--paper); }
-  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
-  .btn.primary:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .folder{
+    position:absolute;left:0;width:100%;
+    pointer-events:none;
+    transition:transform .35s cubic-bezier(.3,.7,.2,1), opacity .6s ease;
+  }
+  .folder.enter{opacity:0;transform:translateY(40px)}
+  .folder svg{display:block;width:100%;overflow:visible}
+  .folder .edge{fill:none;stroke:#000;stroke-width:1.4}
+  .folder .hit{fill:transparent;pointer-events:all;cursor:pointer}
+  .folder.hover{transform:translateY(-7px)}
+  .folder text{font-family:var(--sans);pointer-events:none}
+  .folder .lbl{font-weight:500;letter-spacing:-.005em}
+  .folder .meta{font-size:10px;letter-spacing:.01em}
+  .folder:focus-visible{outline:none}
+  .folder:focus-visible .edge{stroke:#e3341f;stroke-width:2.4}
 
-  /* sections */
-  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
-  .kicker { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.75em; color: var(--accent); margin-bottom: 10px; }
-  h2 { font-family: var(--serif); font-weight: 500; font-size: 2rem; line-height: 1.2; margin-bottom: 24px; }
-  section p, section li { color: var(--ink); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  /* ---------- ficha abierta ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(0,0,0,.72);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .overlay.open{opacity:1;pointer-events:all}
+  .sheet{
+    position:relative;width:100%;max-width:760px;
+    transform:translateY(30px) scale(.98);transition:transform .35s cubic-bezier(.3,.7,.2,1);
+    max-height:88vh;display:flex;flex-direction:column;
+  }
+  .overlay.open .sheet{transform:none}
+  .sheet-tab{
+    align-self:flex-start;margin-left:60px;
+    background:var(--sheet-bg,#fff);color:var(--sheet-fg,#111);
+    padding:9px 18px 8px;border-radius:10px 10px 0 0;
+    display:flex;gap:40px;align-items:baseline;
+    font-size:17px;font-weight:500;
+    position:relative;top:1px;
+  }
+  .sheet-tab small{font-size:10px;font-weight:400}
+  .sheet-body{
+    background:var(--sheet-bg,#fff);color:var(--sheet-fg,#111);
+    border-radius:0 14px 14px 14px;
+    padding:36px 40px 40px;overflow:auto;
+  }
+  .sheet-body h2{font-size:clamp(28px,5vw,46px);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-bottom:8px}
+  .sheet-body .sub{font-size:13px;opacity:.6;margin-bottom:26px}
+  .sheet-body p{font-size:16px;line-height:1.6;max-width:56ch;margin-bottom:28px}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .thumbs div{aspect-ratio:4/5;border-radius:8px;position:relative;overflow:hidden}
+  .thumbs div span{position:absolute;left:10px;bottom:8px;font-size:10px;color:#fff;mix-blend-mode:difference}
+  .open-link{
+    display:inline-block;padding:9px 18px;border:1px solid currentColor;
+    border-radius:999px;font-size:13px;font-weight:500;color:inherit;text-decoration:none;
+    margin:-6px 0 26px;
+  }
+  .open-link:hover{opacity:.65}
+  .close{
+    position:absolute;top:-2px;right:0;
+    background:#fff;color:#111;border:none;cursor:pointer;
+    font:500 13px var(--sans);padding:8px 14px;border-radius:999px;
+  }
+  .hint{margin-top:28px;font-size:12px;color:#777;letter-spacing:.02em}
 
-  /* docencia */
-  .course-list { list-style: none; margin-top: 8px; }
-  .course-list li { padding: 14px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .course-list .name { font-weight: 600; }
-  .course-list .level { color: var(--muted); font-size: 0.95em; }
-  .pill { display: inline-block; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 13px; font-size: 0.85em; color: var(--muted); margin: 3px 3px 0 0; }
-
-  /* projects */
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .card { border: 1px solid var(--line); background: #fffdf9; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; }
-  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: 8px; }
-  .card .meta { font-size: 0.82em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
-  .card p { font-size: 0.97em; color: var(--muted); flex: 1; }
-  .card a.arrow { margin-top: 16px; font-size: 0.95em; }
-  .card .img-slot { height: 120px; background: repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 12px, #ece4d6 12px, #ece4d6 24px); border-radius: 3px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.8em; }
-
-  /* footer */
-  footer { padding: 56px 0 72px; }
-  .contact a { font-size: 1.05em; }
-  .contact .big { font-family: var(--serif); font-size: 1.6rem; }
-  footer .fine { margin-top: 28px; color: var(--muted); font-size: 0.82em; }
-
-  @media (max-width: 720px) {
-    nav ul { gap: 16px; }
-    nav li { font-size: 0.85em; }
-    .cols, .grid { grid-template-columns: 1fr; }
-    header.hero { padding: 64px 0 52px; }
+  @media (max-width:560px){
+    body{padding:32px 10px 48px}
+    .sheet-body{padding:26px 22px 28px}
+    .sheet-tab{margin-left:24px;font-size:15px;gap:24px}
+    .thumbs{gap:6px}
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <span class="brand">Roberto Layi</span>
-    <ul>
-      <li><a href="#sobre">Sobre mí</a></li>
-      <li><a href="#docencia">Docencia</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#investigacion">Investigación</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Portafolio · 2026</div>
-    <h1>Roberto Layi</h1>
-    <p class="tagline">Artista-educador · Grabado, docencia, investigación y diseño</p>
-    <p class="lede">Enseño Artes Visuales y diseño herramientas para el taller. Investigo educación artística y construyo muebles, publicaciones y piezas gráficas.</p>
-    <div class="cta">
-      <a class="btn primary" href="#proyectos">Ver proyectos</a>
-      <a class="btn" href="#contacto">Contacto</a>
-    </div>
-  </div>
+<header>
+  <h1>Roberto Layi</h1>
+  <span>artista-educador · docente · investigador</span>
 </header>
 
-<section id="sobre">
-  <div class="wrap">
-    <div class="kicker">01 · Sobre mí</div>
-    <h2>El taller, el aula y la investigación</h2>
-    <div class="cols">
-      <div>
-        <p>Soy <strong>artista-educador y grabador</strong>. Trabajo en la intersección entre el taller, el aula y la investigación: enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología y Medio Ambiente — en el <strong>Colegio Bicentenario Artístico Salvador</strong>, y acompaño como tutor a estudiantes de práctica profesional en la <strong>Escuela de Pedagogía de la PUCV</strong>.</p>
-      </div>
-      <div>
-        <p>Me interesa la <strong>materialidad de la práctica artística</strong>, las pedagogías críticas y las perspectivas decoloniales. Diseño y construyo muebles, proyecto intervenciones de arquitectura y edito publicaciones, del grabado en metal a la página impresa.</p>
-      </div>
-    </div>
+<div class="stack" id="stack" role="list"></div>
+<p class="hint">clic en una pestaña para abrir la ficha · esc para cerrar</p>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="close" id="close">cerrar ✕</button>
+    <div class="sheet-tab" id="sheetTab"></div>
+    <div class="sheet-body" id="sheetBody"></div>
   </div>
-</section>
+</div>
 
-<section id="docencia">
-  <div class="wrap">
-    <div class="kicker">02 · Docencia</div>
-    <h2>Enseñanza de las Artes Visuales</h2>
-    <p style="max-width:640px;">Colegio Bicentenario Artístico Salvador (2026). Evaluación por criterios e indicadores, instrumentos interactivos y aprendizaje por proceso en el taller.</p>
-    <ul class="course-list" style="margin-top:24px;">
-      <li><span class="name">Dibujo</span><span class="level">1° y 2° Medio</span></li>
-      <li><span class="name">Grabado</span><span class="level">3° y 4° Medio</span></li>
-      <li><span class="name">Tecnología</span><span class="level">7° Básico</span></li>
-      <li><span class="name">Taller de Ecología y Medio Ambiente</span><span class="level">7° y 8° Básico</span></li>
-    </ul>
-    <p style="margin-top:24px; color:var(--muted);">Tutor de práctica profesional · Escuela de Pedagogía, PUCV.</p>
-    <div style="margin-top:12px;">
-      <span class="pill">Evaluación por criterios</span>
-      <span class="pill">Instrumentos interactivos</span>
-      <span class="pill">Taller y proceso</span>
-    </div>
-  </div>
-</section>
+<script>
+/* =========================================================
+   CONTENIDO — cada objeto es una carpeta del fichero.
+   label: nombre de la pestaña · meta: texto pequeño a la derecha
+   style: 'white' | 'red' | 'gray' | 'black' | 'img'
+   art:   (con style 'img') nombre de un degradado de ART, o
+   img:   ruta a una foto real, ej. 'img/xilo-01.jpg'
+   text:  texto de la ficha al abrirla
+   link:  (opcional) enlace "Abrir →" en la ficha
+   ========================================================= */
+const FOLDERS = [
+  { label:'Sobre mí',          meta:'Bio',                  style:'white', text:'Artista-educador y grabador. Enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología — en el Colegio Bicentenario Artístico Salvador, y soy tutor en la Escuela de Pedagogía de la PUCV. Trabajo la matriz, la huella y el archivo como formas de memoria.' },
+  { label:'Grabado',           meta:'Obra',                 style:'img', art:'grain', text:'Xilografía, linograbado y grabado en metal. La matriz como huella y como archivo.' },
+  { label:'Serigrafía',        meta:'Taller',               style:'white', text:'Impresión por capas de color y separación de tintas.' },
+  { label:'Sonríe',            meta:'App · en línea',       style:'black', text:'Separador de tintas gratuito para serigrafía y grabado: convierte una imagen en fotolitos por color, listos para imprimir.', link:'https://rlayi.github.io/sonrie/' },
+  { label:'salidamug',         meta:'Bitácoras · en línea', style:'img', art:'dusk', text:'Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).', link:'https://rlayi.github.io/salidamug/' },
+  { label:'Dibujo',            meta:'Cuadernos',            style:'white', text:'Cuadernos, apuntes y dibujos de observación. El trazo como pensamiento.' },
+  { label:'Docencia',          meta:'CBAS · 2026',          style:'red',   text:'Dibujo (1°–2° Medio), Grabado (3°–4° Medio), Tecnología (7° Básico) y Taller de Ecología (7°–8° Básico). Tutoría de práctica profesional en la PUCV.' },
+  { label:'Investigación',     meta:'Educación artística',  style:'white', text:'Historia de la educación artística leída a contrapelo; materialidad de la práctica artística; perspectivas decoloniales.' },
+  { label:'A contrapelo',      meta:'Investigación',        style:'img', art:'ochre', text:'Lo que el relato oficial de la educación artística dejó fuera.' },
+  { label:'Diseño',            meta:'Muebles · arquitectura', style:'white', text:'Diseño y construcción de mobiliario e intervenciones de arquitectura (Casa Layi).' },
+  { label:'Edición',           meta:'Libro · Portugal',     style:'img', art:'earth', text:'Edición y corrección editorial de «Coming Back to the Scene of the Crime» (Carol Cosentino).' },
+  { label:'Publicaciones',     meta:'Textos',               style:'white', text:'Artículos, ensayos y columnas sobre arte, educación y política.' },
+  { label:'GitHub',            meta:'Código abierto',       style:'black', text:'Herramientas, repositorios y proyectos en código abierto.', link:'https://github.com/rlayi' },
+  { label:'CV',                meta:'PDF',                  style:'gray',  text:'Currículum completo disponible a solicitud.' },
+  { label:'Contacto',          meta:'Escribir',             style:'red',   text:'roberto.layi@gmail.com · Santiago, Chile', link:'mailto:roberto.layi@gmail.com' },
+];
 
-<section id="proyectos">
-  <div class="wrap">
-    <div class="kicker">03 · Proyectos y obra</div>
-    <h2>Selección de trabajo</h2>
-    <div class="grid">
+/* Degradados que imitan fotos; reemplázalos con imágenes reales (img: ...) */
+const ART = {
+  earth:[['0','#7a3a1c'],['.35','#c4672e'],['.6','#d9c49a'],['1','#6f7d55']],
+  grain:[['0','#121212'],['.45','#5a5a5a'],['.7','#d8d8d8'],['1','#2a2a2a']],
+  sky:  [['0','#f4efe6'],['.4','#cfe0ee'],['.8','#5f8fbf'],['1','#2c4f7a']],
+  ink:  [['0','#050505'],['.5','#2e2e33'],['.8','#8a8a90'],['1','#151515']],
+  dusk: [['0','#e9b46a'],['.4','#9a4a2a'],['.75','#2a1d26'],['1','#0d0d14']],
+  ochre:[['0','#3b2a17'],['.45','#b8862e'],['.75','#e8d3a3'],['1','#5e4a33']],
+};
+const STYLE = {
+  white:{fill:'#fff',fg:'#111'},
+  red:  {fill:'#e3341f',fg:'#fff'},
+  gray: {fill:'#5d6466',fg:'#fff'},
+  black:{fill:'#000',fg:'#fff', stroke:'#fff'},
+  img:  {fg:'#fff'},
+};
 
-      <div class="card">
-        <div class="img-slot">[ imagen de tu obra ]</div>
-        <div class="meta">Grabado y serigrafía</div>
-        <h3>Obra personal</h3>
-        <p>Grabado en metal, linograbado y serigrafía. Tirajes, matrices y proceso.</p>
-        <a class="arrow" href="#contacto">Solicitar portafolio →</a>
-      </div>
+/* ---------- geometría ---------- */
+const stack = document.getElementById('stack');
+const els = [];
+let G;
 
-      <div class="card">
-        <div class="img-slot">[ captura de pantalla ]</div>
-        <div class="meta">Herramienta digital · En línea</div>
-        <h3>sonrie — separador de tintas</h3>
-        <p>Convierte una imagen en fotolitos por color, listos para imprimir. Gratuito para serigrafía y grabado.</p>
-        <a class="arrow" href="https://rlayi.github.io/sonrie/">Ver herramienta →</a>
-      </div>
+function measure(){
+  const W = stack.clientWidth;
+  const small = W < 560;
+  const s  = small ? 21 : 24;     // separación entre carpetas
+  const th = small ? 27 : 31;     // alto de pestaña
+  const tw = small ? (W-34)/2 : Math.min(230, W*0.25);
+  const tail = small ? 50 : 70;   // cuerpo visible de la última carpeta
+  const n = FOLDERS.length;
+  const H = (n-1)*s + th + tail;
+  return {W,s,th,tw,n,H,small,fs: small?14:17};
+}
 
-      <div class="card">
-        <div class="img-slot">[ captura de pantalla ]</div>
-        <div class="meta">Material pedagógico · En línea</div>
-        <h3>salidamug — bitácoras MUG</h3>
-        <p>Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).</p>
-        <a class="arrow" href="https://rlayi.github.io/salidamug/">Ver bitácoras →</a>
-      </div>
+// posiciones de pestaña pseudoaleatorias (siempre iguales) sin chocar con la anterior
+function positions(g){
+  let seed = 7;
+  const rnd = ()=>{ seed = (seed*9301+49297)%233280; return seed/233280; };
+  const min = 14, max = g.W - g.tw - 14;
+  const xs = [];
+  FOLDERS.forEach((_,i)=>{
+    if(g.small){ xs.push(i%2 ? g.W-14-g.tw : 14); return; }
+    let x, tries=0;
+    do { x = min + rnd()*(max-min); tries++; }
+    while(i>0 && Math.abs(x - xs[i-1]) < g.tw + 6 && tries<40);
+    xs.push(x);
+  });
+  return xs;
+}
 
-      <div class="card">
-        <div class="img-slot">[ portada del libro ]</div>
-        <div class="meta">Edición · Portugal</div>
-        <h3>Edición y corrección editorial</h3>
-        <p>Edición y corrección del libro <em>Coming Back to the Scene of the Crime</em> (Carol Cosentino).</p>
-        <a class="arrow" href="#contacto">Consultar →</a>
-      </div>
+function folderPath(x1,g,h){
+  const {W,th,tw} = g, R=9, J=8, rb=10;
+  const x2 = x1+tw;
+  return [
+    `M0 ${th+rb}`, `Q0 ${th} ${rb} ${th}`,
+    `L${x1-J} ${th}`, `Q${x1} ${th} ${x1} ${th-J}`,
+    `L${x1} ${R}`, `Q${x1} 0 ${x1+R} 0`,
+    `L${x2-R} 0`, `Q${x2} 0 ${x2} ${R}`,
+    `L${x2} ${th-J}`, `Q${x2} ${th} ${x2+J} ${th}`,
+    `L${W-rb} ${th}`, `Q${W} ${th} ${W} ${th+rb}`,
+    `L${W} ${h}`, `L0 ${h}`, 'Z'
+  ].join(' ');
+}
 
-      <div class="card">
-        <div class="img-slot">[ fotografía del proyecto ]</div>
-        <div class="meta">Diseño y arquitectura</div>
-        <h3>Mobiliario y remodelación</h3>
-        <p>Diseño y construcción de muebles e intervenciones de arquitectura (Casa Layi).</p>
-        <a class="arrow" href="#contacto">Ver proyecto →</a>
-      </div>
+function gradientDef(id,stops){
+  return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".35">${
+    stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+}
 
-      <div class="card">
-        <div class="img-slot">[ material docente ]</div>
-        <div class="meta">Recursos</div>
-        <h3>Material docente</h3>
-        <p>Planificaciones, pautas y evaluaciones por criterios e indicadores. Próximamente en línea.</p>
-        <a class="arrow" href="#contacto">Solicitar →</a>
-      </div>
+function build(first){
+  G = measure();
+  const xs = positions(G);
+  stack.style.height = G.H+'px';
+  stack.innerHTML=''; els.length=0;
 
-    </div>
-  </div>
-</section>
+  FOLDERS.forEach((f,i)=>{
+    const top = i*G.s, h = G.H - top;
+    const x1 = xs[i], x2 = x1+G.tw;
+    const d = folderPath(x1,G,h);
+    const st = STYLE[f.style]||STYLE.white;
+    const id = 'f'+i;
+    let defs = `<clipPath id="c${id}"><path d="${d}"/></clipPath>`;
+    let fill;
+    if(f.style==='img'){
+      if(f.img){
+        fill = `<image href="${f.img}" x="0" y="0" width="${G.W}" height="${Math.min(h,G.W*0.6)}" preserveAspectRatio="xMidYMid slice"/>`;
+      } else {
+        defs += gradientDef('g'+id, ART[f.art]||ART.grain);
+        fill = `<rect width="${G.W}" height="${h}" fill="url(#g${id})"/>
+                <rect width="${G.W}" height="${h}" filter="url(#grain)" opacity=".35"/>`;
+      }
+    } else {
+      fill = `<rect width="${G.W}" height="${h}" fill="${st.fill}"/>`;
+    }
+    const ty = G.th*0.66;
+    const el = document.createElement('div');
+    el.className='folder'+(first?' enter':'');
+    el.style.top = top+'px';
+    el.style.zIndex = i+1;
+    el.tabIndex = 0;
+    el.setAttribute('role','listitem');
+    el.setAttribute('aria-label',f.label+' — '+f.meta);
+    el.innerHTML = `<svg viewBox="0 0 ${G.W} ${h}" height="${h}">
+      <defs>${defs}</defs>
+      <g clip-path="url(#c${id})">${fill}</g>
+      <path class="edge" d="${d}" ${st.stroke?`style="stroke:${st.stroke}"`:''}/>
+      <text class="lbl" x="${x1+12}" y="${ty}" font-size="${G.fs}" fill="${st.fg}">${f.label}</text>
+      <text class="meta" x="${x2-10}" y="${G.th*0.42}" text-anchor="end" fill="${st.fg}">${G.small && f.label.length>9 ? '' : f.meta}</text>
+      <path class="hit" d="M${x1} ${G.th} L${x1} 0 L${x2} 0 L${x2} ${G.th} Z"/>
+    </svg>`;
+    const hit = el.querySelector('.hit');
+    hit.addEventListener('mouseenter',()=>el.classList.add('hover'));
+    hit.addEventListener('mouseleave',()=>el.classList.remove('hover'));
+    hit.addEventListener('click',()=>open(i));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);} });
+    stack.appendChild(el); els.push(el);
+    if(first) setTimeout(()=>el.classList.remove('enter'), 40 + i*35);
+  });
+}
 
-<section id="investigacion">
-  <div class="wrap">
-    <div class="kicker">04 · Investigación</div>
-    <h2>Líneas de trabajo</h2>
-    <div class="cols">
-      <div>
-        <p><strong>Educación artística y políticas educativas.</strong> Análisis de la política de educación artística en Chile y sus condiciones materiales.</p>
-      </div>
-      <div>
-        <p><strong>Materialidad y práctica artística.</strong> El taller, la matriz y la producción como formas de conocimiento.</p>
-        <p style="margin-top:16px;"><strong>Perspectivas decoloniales.</strong> Crítica a la creatividad, el currículum y las pedagogías del arte.</p>
-      </div>
-    </div>
-  </div>
-</section>
+/* ---------- ficha ---------- */
+const overlay = document.getElementById('overlay');
+const sheet = overlay.querySelector('.sheet');
+let lastFocus;
 
-<footer id="contacto">
-  <div class="wrap contact">
-    <div class="kicker">05 · Contacto</div>
-    <h2>Hablemos</h2>
-    <p class="big"><a href="mailto:roberto.layi@gmail.com">roberto.layi@gmail.com</a></p>
-    <p style="margin-top:10px;"><a href="https://github.com/rlayi">github.com/rlayi</a></p>
-    <p class="fine">© 2026 Roberto Layi · Chile. Sitio hecho a mano y en código — primera versión, en construcción.</p>
-  </div>
-</footer>
+function bgFor(f){
+  if(f.style==='img'){
+    if(f.img) return `url(${f.img}) center/cover`;
+    const s = ART[f.art]||ART.grain;
+    return `linear-gradient(110deg, ${s.map(([o,c])=>`${c} ${o*100}%`).join(',')})`;
+  }
+  return null;
+}
 
+function open(i){
+  const f = FOLDERS[i];
+  const st = STYLE[f.style]||STYLE.white;
+  const dark = f.style!=='white';
+  const sheetBg = f.style==='img' ? '#111' : st.fill;
+  sheet.style.setProperty('--sheet-bg', sheetBg);
+  sheet.style.setProperty('--sheet-fg', dark ? '#fff' : '#111');
+  document.getElementById('sheetTab').innerHTML = `<span>${f.label}</span><small>${f.meta}</small>`;
+  const bg = bgFor(f) || (dark ? 'linear-gradient(135deg,#333,#777)' : 'linear-gradient(135deg,#eee,#cfcfcf)');
+  const link = f.link
+    ? `<a class="open-link" href="${f.link}" ${/^https?:/.test(f.link)?'target="_blank" rel="noopener"':''}>Abrir →</a>`
+    : '';
+  document.getElementById('sheetBody').innerHTML = `
+    <h2>${f.label}</h2>
+    <div class="sub">${String(i+1).padStart(2,'0')} / ${FOLDERS.length} · ${f.meta}</div>
+    <p>${f.text}</p>
+    ${link}
+    <div class="thumbs">
+      ${[0,1,2].map(k=>`<div style="background:${bg};filter:hue-rotate(${k*12}deg) brightness(${1-k*.08})"><span>imagen 0${k+1}</span></div>`).join('')}
+    </div>`;
+  lastFocus = document.activeElement;
+  overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+  document.getElementById('close').focus();
+}
+function close(){
+  overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true');
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById('close').onclick = close;
+overlay.addEventListener('click',e=>{ if(e.target===overlay) close(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+
+/* filtro de grano compartido */
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.2"/></filter></svg>`);
+
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>build(false),120);});
+build(true);
+</script>
 </body>
 </html>
