@@ -25,8 +25,7 @@
     background:#141414;
     color:var(--ink);
     font-family:var(--sans);
-    min-height:100vh;
-    min-height:100dvh;
+    min-height:100vh;min-height:100dvh;
     overflow-x:hidden;
   }
 
@@ -34,89 +33,71 @@
   .bg{
     position:fixed;inset:0;z-index:-1;
     background-color:#1a1a1a;
-    background-image:
-      linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)),
-      url("assets/bg.jpg");
-    background-size:cover;
-    background-position:center;
+    background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),url("assets/bg.jpg");
+    background-size:cover;background-position:center;
   }
 
-  /* ---------- panel izquierdo (amarillo) ---------- */
-  .panel{
-    position:fixed;top:1.2rem;left:1.2rem;bottom:1.2rem;z-index:5;
-    width:min(34%, 440px);
-    background:var(--yellow);
-    border-radius:.8rem;
-    border:.1rem solid rgba(0,0,0,.15);
-    box-shadow:0 30px 70px -30px rgba(0,0,0,.6);
-    display:flex;flex-direction:column;
-    padding:1.5rem 1.3rem 1.1rem;
-    overflow-y:auto;
-    scrollbar-width:none;
-  }
-  .panel::-webkit-scrollbar{display:none}
-
-  .panel h1{
-    font-weight:900;font-size:clamp(2.6rem, 5.6vw, 4.4rem);
-    line-height:.9;letter-spacing:-.02em;color:var(--dark);
-  }
+  /* ============ VISTA INICIO ============ */
+  .home{position:fixed;top:1.2rem;left:1.2rem;bottom:1.2rem;z-index:5;
+    width:min(34%,440px);background:var(--yellow);border-radius:.8rem;
+    border:.1rem solid rgba(0,0,0,.15);box-shadow:0 30px 70px -30px rgba(0,0,0,.6);
+    display:flex;flex-direction:column;padding:1.5rem 1.3rem 1.1rem;overflow-y:auto;scrollbar-width:none}
+  .home::-webkit-scrollbar{display:none}
+  .home h1{font-weight:900;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:.9;letter-spacing:-.02em;color:var(--dark)}
   .tagline{font-family:var(--mono);font-size:.7rem;color:var(--faint);margin-top:.7rem}
   hr{background:var(--line);border:0;height:1px;margin:.9rem 0}
   .cta-row{display:flex;gap:.6rem}
-  .btn{
-    font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--dark);
-    border:.12rem solid rgba(0,0,0,.7);border-radius:.6rem;
-    padding:.5rem .7rem;text-decoration:none;text-align:center;flex:1;
-    transition:background .15s ease, color .15s ease;
-  }
+  .btn{font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--dark);
+    border:.12rem solid rgba(0,0,0,.7);border-radius:.6rem;padding:.5rem .7rem;
+    text-decoration:none;text-align:center;flex:1;transition:background .15s ease,color .15s ease}
   .btn:active{opacity:.7}
   .btn.solid{background:#111;color:var(--yellow);border-color:#111}
   .btn.solid:hover{background:#000}
 
-  /* ---------- acordeón ---------- */
   .index{margin-top:.2rem}
-  .index .group{
-    font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--faint);margin:1.05rem 0 .2rem;
-  }
-  .acc{border-bottom:1px solid rgba(0,0,0,.16)}
-  .acc .row{
-    display:flex;align-items:baseline;gap:.8rem;width:100%;
-    background:none;border:0;padding:.62rem 0;cursor:pointer;text-align:left;
-    color:inherit;font-family:var(--sans);
-  }
-  .acc .row:active{opacity:.7}
-  .acc .meta{font-family:var(--mono);font-size:.66rem;color:var(--faint);flex:0 0 auto;white-space:nowrap}
-  .acc .lab{font-size:.86rem;font-weight:700;color:var(--dark);flex:1}
-  .acc .ind{font-family:var(--mono);font-size:1.05rem;color:var(--dark);line-height:1;transition:transform .3s ease;flex:0 0 auto}
-  .acc.open .ind{transform:rotate(45deg)}
-
-  .acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
-  .acc.open .body{grid-template-rows:1fr}
-  .acc .inner{overflow:hidden}
-  .acc .inner p{font-size:.84rem;line-height:1.5;color:rgba(0,0,0,.78);padding:0 0 .55rem}
-  .acc .openlink{
-    display:inline-flex;margin:0 0 .7rem;font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--yellow);
-    background:#111;border-radius:.5rem;padding:.42rem .8rem;text-decoration:none;
-  }
-  .acc .openlink:active{opacity:.8}
-
+  .index .group{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:1.05rem 0 .2rem}
+  .row{display:flex;align-items:baseline;gap:.8rem;width:100%;border-bottom:1px solid rgba(0,0,0,.16);
+    padding:.62rem 0;text-decoration:none;color:inherit;font-family:var(--sans)}
+  .row:active{opacity:.65}
+  .row .meta{font-family:var(--mono);font-size:.66rem;color:var(--faint);flex:0 0 auto;white-space:nowrap}
+  .row .lab{font-size:.86rem;font-weight:700;color:var(--dark);flex:1}
+  .row .go{font-family:var(--mono);font-size:.8rem;color:var(--faint);flex:0 0 auto;transition:transform .15s ease}
+  .row:hover .go{transform:translateX(3px)}
   .caption{font-family:var(--mono);font-size:.66rem;color:var(--faint);margin-top:auto;padding-top:1rem;line-height:1.55}
 
   /* ---------- redes ---------- */
-  .socials{
-    position:fixed;right:1.1rem;bottom:1.1rem;z-index:6;
-    display:flex;flex-direction:column;gap:.45rem;
-    background:var(--yellow);border:.1rem solid rgba(0,0,0,.15);border-radius:.6rem;
-    padding:.5rem .4rem;
-  }
+  .socials{position:fixed;right:1.1rem;bottom:1.1rem;z-index:6;display:flex;flex-direction:column;gap:.45rem;
+    background:var(--yellow);border:.1rem solid rgba(0,0,0,.15);border-radius:.6rem;padding:.5rem .4rem}
   .socials a{display:flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;color:#111}
   .socials a:active{opacity:.7}
   .socials svg{width:1.05rem;height:1.05rem}
 
+  /* ============ VISTA DETALLE (página nueva) ============ */
+  .detail{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;
+    background-image:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.82)),url("assets/bg.jpg");
+    background-size:cover;background-position:center;color:#fff;overflow-y:auto;scrollbar-width:none}
+  .detail::-webkit-scrollbar{display:none}
+  .detail.open{display:flex;animation:pagein .3s ease}
+  @keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .detail .topbar{position:sticky;top:0;z-index:2;padding:calc(1.1rem + env(safe-area-inset-top)) 1.2rem .5rem;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .back{font-family:var(--mono);font-size:.78rem;font-weight:700;color:#111;background:var(--yellow);
+    border:0;border-radius:.55rem;padding:.5rem .85rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+  .back:active{opacity:.8}
+  .detail .meta-d{font-family:var(--mono);font-size:.72rem;color:var(--yellow);letter-spacing:.08em;text-transform:uppercase}
+
+  .detail .body{width:min(720px,100%);margin:0 auto;padding:1.4rem 1.3rem calc(5rem + env(safe-area-inset-bottom));flex:1}
+  .detail h2{font-weight:900;font-size:clamp(2.6rem,8vw,5rem);line-height:.92;letter-spacing:-.02em;margin:.5rem 0 1.4rem}
+  .detail p{font-size:1.05rem;line-height:1.6;color:rgba(255,255,255,.88);max-width:56ch}
+  .detail .openlink{display:inline-flex;margin-top:1.6rem;font-family:var(--mono);font-size:.8rem;font-weight:700;
+    color:#111;background:var(--yellow);border-radius:.6rem;padding:.7rem 1.1rem;text-decoration:none}
+  .detail .openlink:active{opacity:.85}
+
   @media (max-width:900px){
-    .panel{position:relative;top:0;left:0;bottom:auto;width:100%;margin:0;border-radius:0;min-height:100vh;min-height:100dvh;padding:calc(1.4rem + env(safe-area-inset-top)) 1.15rem calc(5.4rem + env(safe-area-inset-bottom))}
-    .panel h1{font-size:clamp(2.5rem, 12vw, 4rem)}
+    .home{position:relative;top:0;left:0;bottom:auto;width:100%;margin:0;border-radius:0;min-height:100vh;min-height:100dvh;
+      padding:calc(1.4rem + env(safe-area-inset-top)) 1.15rem calc(5.4rem + env(safe-area-inset-bottom))}
+    .home h1{font-size:clamp(2.5rem,12vw,4rem)}
     .socials{right:.9rem;bottom:calc(.9rem + env(safe-area-inset-bottom));flex-direction:row}
   }
 </style>
@@ -124,7 +105,8 @@
 <body>
 <div class="bg"></div>
 
-<div class="panel">
+<!-- ===== INICIO ===== -->
+<main class="home">
   <h1>Roberto<br>Layi</h1>
   <div class="tagline">Artista-educador · grabador · docente — Santiago, Chile</div>
 
@@ -135,10 +117,23 @@
   </div>
   <hr>
 
-  <div class="index" id="index"></div>
+  <nav class="index" id="index"></nav>
 
   <div class="caption">Trabajo la matriz, la huella y el archivo como formas de memoria.<br>roberto.layi@gmail.com · © 2026</div>
-</div>
+</main>
+
+<!-- ===== DETALLE (página nueva) ===== -->
+<section class="detail" id="detail" aria-hidden="true">
+  <div class="topbar">
+    <button class="back" id="back">← Volver</button>
+    <span class="meta-d" id="d-meta"></span>
+  </div>
+  <div class="body">
+    <h2 id="d-title"></h2>
+    <p id="d-text"></p>
+    <a class="openlink" id="d-link" href="#" target="_blank" rel="noopener" style="display:none">Abrir →</a>
+  </div>
+</section>
 
 <div class="socials" aria-label="Redes">
   <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
@@ -155,52 +150,74 @@
 <script>
 /* ==================== contenido ==================== */
 const FOLDERS = [
-  { g:'Práctica', label:'Sobre mí',          meta:'Bio',                    text:'Artista-educador y grabador. Enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología — en el Colegio Bicentenario Artístico Salvador, y soy tutor en la Escuela de Pedagogía de la PUCV. Trabajo la matriz, la huella y el archivo como formas de memoria.' },
-  { g:'Práctica', label:'Grabado',           meta:'Obra',                   text:'Xilografía, linograbado y grabado en metal. La matriz como huella y como archivo.' },
-  { g:'Práctica', label:'Serigrafía',        meta:'Taller',                 text:'Impresión por capas de color y separación de tintas.' },
-  { g:'Práctica', label:'Dibujo',            meta:'Cuadernos',              text:'Cuadernos, apuntes y dibujos de observación. El trazo como pensamiento.' },
-  { g:'Práctica', label:'Diseño',            meta:'Muebles · arquitectura', text:'Diseño y construcción de mobiliario e intervenciones de arquitectura (Casa Layi).' },
-  { g:'Práctica', label:'Edición',           meta:'Libro · Portugal',       text:'Edición y corrección editorial de «Coming Back to the Scene of the Crime» (Carol Cosentino).' },
-  { g:'En línea', label:'ECEP 2026',         meta:'App · estudio',          text:'Resumen interactivo y flashcards del temario de Artes Visuales (Enseñanza Media). Preparación para la prueba ECEP.', link:'https://rlayi.github.io/ecep-2026/' },
-  { g:'En línea', label:'Sonríe',            meta:'App · en línea',         text:'Separador de tintas gratuito para serigrafía y grabado: convierte una imagen en fotolitos por color, listos para imprimir.', link:'https://rlayi.github.io/sonrie/' },
-  { g:'En línea', label:'salidamug',         meta:'Bitácoras · en línea',   text:'Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).', link:'https://rlayi.github.io/salidamug/' },
-  { g:'En línea', label:'GitHub',            meta:'Código abierto',         text:'Herramientas, repositorios y proyectos en código abierto.', link:'https://github.com/rlayi' },
-  { g:'Investigación', label:'Investigación', meta:'Educación artística',   text:'Historia de la educación artística leída a contrapelo; materialidad de la práctica artística; perspectivas decoloniales.' },
-  { g:'Investigación', label:'A contrapelo',  meta:'Investigación',         text:'Lo que el relato oficial de la educación artística dejó fuera.' },
-  { g:'Investigación', label:'Publicaciones', meta:'Textos',                text:'Artículos, ensayos y columnas sobre arte, educación y política.' },
-  { g:'Docencia',      label:'Docencia',      meta:'CBAS · 2026',           text:'Dibujo (1°–2° Medio), Grabado (3°–4° Medio), Tecnología (7° Básico) y Taller de Ecología (7°–8° Básico). Tutoría de práctica profesional en la PUCV.' },
-  { g:'Contacto',      label:'CV',            meta:'PDF',                   text:'Currículum completo disponible a solicitud.' },
-  { g:'Contacto',      label:'Contacto',      meta:'Escribir',              text:'roberto.layi@gmail.com · Santiago, Chile', link:'mailto:roberto.layi@gmail.com' }
+  { id:'sobre-mi',      g:'Práctica',     label:'Sobre mí',          meta:'Bio',                    text:'Artista-educador y grabador. Enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología — en el Colegio Bicentenario Artístico Salvador, y soy tutor en la Escuela de Pedagogía de la PUCV. Trabajo la matriz, la huella y el archivo como formas de memoria.' },
+  { id:'grabado',       g:'Práctica',     label:'Grabado',           meta:'Obra',                   text:'Xilografía, linograbado y grabado en metal. La matriz como huella y como archivo.' },
+  { id:'serigrafia',    g:'Práctica',     label:'Serigrafía',        meta:'Taller',                 text:'Impresión por capas de color y separación de tintas.' },
+  { id:'dibujo',        g:'Práctica',     label:'Dibujo',            meta:'Cuadernos',              text:'Cuadernos, apuntes y dibujos de observación. El trazo como pensamiento.' },
+  { id:'diseno',        g:'Práctica',     label:'Diseño',            meta:'Muebles · arquitectura', text:'Diseño y construcción de mobiliario e intervenciones de arquitectura (Casa Layi).' },
+  { id:'edicion',       g:'Práctica',     label:'Edición',           meta:'Libro · Portugal',       text:'Edición y corrección editorial de «Coming Back to the Scene of the Crime» (Carol Cosentino).' },
+  { id:'ecep-2026',     g:'En línea',     label:'ECEP 2026',         meta:'App · estudio',          text:'Resumen interactivo y flashcards del temario de Artes Visuales (Enseñanza Media). Preparación para la prueba ECEP.', link:'https://rlayi.github.io/ecep-2026/' },
+  { id:'sonrie',        g:'En línea',     label:'Sonríe',            meta:'App · en línea',         text:'Separador de tintas gratuito para serigrafía y grabado: convierte una imagen en fotolitos por color, listos para imprimir.', link:'https://rlayi.github.io/sonrie/' },
+  { id:'salidamug',     g:'En línea',     label:'salidamug',         meta:'Bitácoras · en línea',   text:'Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).', link:'https://rlayi.github.io/salidamug/' },
+  { id:'github',        g:'En línea',     label:'GitHub',            meta:'Código abierto',         text:'Herramientas, repositorios y proyectos en código abierto.', link:'https://github.com/rlayi' },
+  { id:'investigacion', g:'Investigación', label:'Investigación',    meta:'Educación artística',   text:'Historia de la educación artística leída a contrapelo; materialidad de la práctica artística; perspectivas decoloniales.' },
+  { id:'a-contrapelo',  g:'Investigación', label:'A contrapelo',     meta:'Investigación',         text:'Lo que el relato oficial de la educación artística dejó fuera.' },
+  { id:'publicaciones', g:'Investigación', label:'Publicaciones',    meta:'Textos',                text:'Artículos, ensayos y columnas sobre arte, educación y política.' },
+  { id:'docencia',      g:'Docencia',      label:'Docencia',         meta:'CBAS · 2026',           text:'Dibujo (1°–2° Medio), Grabado (3°–4° Medio), Tecnología (7° Básico) y Taller de Ecología (7°–8° Básico). Tutoría de práctica profesional en la PUCV.' },
+  { id:'cv',            g:'Contacto',      label:'CV',               meta:'PDF',                   text:'Currículum completo disponible a solicitud.' },
+  { id:'contacto',      g:'Contacto',      label:'Contacto',         meta:'Escribir',              text:'roberto.layi@gmail.com · Santiago, Chile', link:'mailto:roberto.layi@gmail.com' }
 ];
+const byId = Object.fromEntries(FOLDERS.map(f => [f.id, f]));
 
-/* ==================== render acordeón ==================== */
+/* ==================== render índice ==================== */
 const idx = document.getElementById('index');
 const groups = [...new Set(FOLDERS.map(f => f.g))];
 idx.innerHTML = groups.map(gr => {
-  const items = FOLDERS.filter(f => f.g === gr).map(f => `
-    <div class="acc">
-      <button class="row">
-        <span class="meta">${f.meta}</span>
-        <span class="lab">${f.label}</span>
-        <span class="ind">+</span>
-      </button>
-      <div class="body"><div class="inner">
-        <p>${f.text}</p>
-        ${f.link ? `<a class="openlink" href="${f.link}" ${f.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>Abrir →</a>` : ''}
-      </div></div>
-    </div>`).join('');
+  const items = FOLDERS.filter(f => f.g === gr).map(f =>
+    `<a class="row" href="#/${f.id}">
+       <span class="meta">${f.meta}</span>
+       <span class="lab">${f.label}</span>
+       <span class="go">→</span>
+     </a>`).join('');
   return `<div class="group">${gr}</div>${items}`;
 }).join('');
 
-/* ==================== toggle acordeón ==================== */
-idx.addEventListener('click', e => {
-  const row = e.target.closest('.row');
-  if(!row) return;
-  // si el clic fue sobre el enlace "Abrir →", no tocar el acordeón
-  if(e.target.closest('.openlink')) return;
-  const acc = row.closest('.acc');
-  acc.classList.toggle('open');
-});
+/* ==================== enrutado (páginas) ==================== */
+const detail = document.getElementById('detail');
+const dMeta = document.getElementById('d-meta');
+const dTitle = document.getElementById('d-title');
+const dText = document.getElementById('d-text');
+const dLink = document.getElementById('d-link');
+
+function route(){
+  const slug = location.hash.replace(/^#\/?/, '');
+  const f = slug ? byId[slug] : null;
+  if(f){
+    dMeta.textContent = f.meta;
+    dTitle.textContent = f.label;
+    dText.textContent = f.text;
+    if(f.link){
+      dLink.href = f.link;
+      dLink.style.display = 'inline-flex';
+      if(f.link.startsWith('mailto:')) dLink.removeAttribute('target');
+      else dLink.setAttribute('target','_blank');
+    } else {
+      dLink.style.display = 'none';
+    }
+    detail.classList.add('open');
+    detail.setAttribute('aria-hidden','false');
+    document.querySelector('.home').style.display = 'none';
+    detail.scrollTop = 0;
+  } else {
+    detail.classList.remove('open');
+    detail.setAttribute('aria-hidden','true');
+    document.querySelector('.home').style.display = 'flex';
+    window.scrollTo(0,0);
+  }
+}
+window.addEventListener('hashchange', route);
+document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
+route();
 </script>
 </body>
 </html>
