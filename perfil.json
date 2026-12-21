@@ -1,0 +1,106 @@
+{
+  "nombre": "Roberto Layi",
+  "linea": "Educador de artes visuales e investigador en educación artística",
+  "presentacion": "Enseño artes visuales en la escuela, en la universidad y en la formación de profesores. Investigo la educación artística como un sistema: quién la hace posible, en qué condiciones y con qué consecuencias.\n\nTrabajo desde el materialismo histórico y decolonial, la historia del arte crítica y la semiótica de las prácticas. Este sitio es un fichero: cada ficha es un trabajo, una idea o una investigación, y las fichas se conectan entre sí.",
+  "temas": [
+    {
+      "signo": "punto",
+      "tema": "La materialidad del tiempo",
+      "pregunta": "¿Qué queda de una clase de arte cuando termina?"
+    },
+    {
+      "signo": "linea",
+      "tema": "La historia a contrapelo",
+      "pregunta": "¿Quiénes faltan en la historia oficial de la educación artística en Chile?"
+    },
+    {
+      "signo": "plano",
+      "tema": "El trabajo docente en artes",
+      "pregunta": "¿En qué condiciones se enseña arte: con cuántas horas, qué contratos y qué reconocimiento?"
+    },
+    {
+      "signo": "triangulo",
+      "tema": "Quién decide qué arte se enseña",
+      "pregunta": "¿Cómo circulan el dinero, las políticas y las decisiones en la educación artística?"
+    },
+    {
+      "signo": "punto",
+      "tema": "La clase como práctica que produce sentido",
+      "pregunta": "¿Qué dice una clase de arte más allá de lo que se planificó?"
+    }
+  ],
+  "autor_apa": "Layi, R.",
+  "correo": "roberto.layi@gmail.com",
+  "ciudad": "Santiago de Chile",
+  "cv_pdf": "",
+  "formacion": [
+    {
+      "titulo": "Estudios de doctorado en Educación Artística",
+      "institucion": "Universidade do Porto",
+      "anio": ""
+    },
+    {
+      "titulo": "Magíster en Educación Artística",
+      "institucion": "",
+      "anio": ""
+    },
+    {
+      "titulo": "Profesor de Artes Plásticas",
+      "institucion": "Universidad Metropolitana de Ciencias de la Educación",
+      "anio": ""
+    }
+  ],
+  "correo2": "wantansoup@proton.me",
+  "en": {
+    "linea": "Visual arts educator and researcher in arts education",
+    "presentacion": "I teach visual arts in schools, at university and in teacher education. I study arts education as a system: who makes it possible, under what conditions and with what consequences.\n\nI work from historical and decolonial materialism, critical art history and the semiotics of practices. This site is a card index: each card is a piece of work, an idea or a research project, and the cards connect to one another.",
+    "temas": [
+      {
+        "tema": "The materiality of time",
+        "pregunta": "What remains of an art lesson once it is over?"
+      },
+      {
+        "tema": "History against the grain",
+        "pregunta": "Who is missing from the official history of arts education in Chile?"
+      },
+      {
+        "tema": "Arts teachers’ work",
+        "pregunta": "Under what conditions is art taught: how many hours, which contracts, what recognition?"
+      },
+      {
+        "tema": "Who decides which art is taught",
+        "pregunta": "How do money, policies and decisions circulate in arts education?"
+      },
+      {
+        "tema": "The lesson as a practice that produces meaning",
+        "pregunta": "What does an art lesson say beyond what was planned?"
+      }
+    ]
+  },
+  "pt": {
+    "linea": "Educador de artes visuais e pesquisador em educação artística",
+    "presentacion": "Ensino artes visuais na escola, na universidade e na formação de professores. Pesquiso a educação artística como um sistema: quem a torna possível, em que condições e com que consequências.\n\nTrabalho a partir do materialismo histórico e decolonial, da história da arte crítica e da semiótica das práticas. Este site é um fichário: cada ficha é um trabalho, uma ideia ou uma pesquisa, e as fichas se conectam entre si.",
+    "temas": [
+      {
+        "tema": "A materialidade do tempo",
+        "pregunta": "O que resta de uma aula de arte quando ela termina?"
+      },
+      {
+        "tema": "A história a contrapelo",
+        "pregunta": "Quem falta na história oficial da educação artística no Chile?"
+      },
+      {
+        "tema": "O trabalho docente em artes",
+        "pregunta": "Em que condições se ensina arte: com quantas horas, que contratos e que reconhecimento?"
+      },
+      {
+        "tema": "Quem decide que arte se ensina",
+        "pregunta": "Como circulam o dinheiro, as políticas e as decisões na educação artística?"
+      },
+      {
+        "tema": "A aula como prática que produz sentido",
+        "pregunta": "O que diz uma aula de arte além do que foi planejado?"
+      }
+    ]
+  }
+}

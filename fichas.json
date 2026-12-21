@@ -1,0 +1,686 @@
+[
+  {
+    "id": "1",
+    "titulo": "Modelo de Autoanálisis Semiótico de la Práctica Docente en Artes (MASPA)",
+    "tipo": "investigacion",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "",
+    "estado": "en curso",
+    "resumen": "Un modelo para que docentes de artes observen y analicen sus propias clases con herramientas de la semiótica de las prácticas.",
+    "texto": "La didáctica de las artes suele apoyarse en las ciencias de la educación. El MASPA propone otro anclaje: la semiótica de las prácticas, que viene del campo del lenguaje y la comunicación.\n\nLeer una clase de arte como una práctica que produce sentido permite describir lo que pasa en la sala sin separarlo de su materia: los cuerpos, los tiempos, las herramientas y los materiales. El modelo organiza esa observación con los planos de inmanencia de Jacques Fontanille, desde el signo hasta la forma de vida, y ofrece instrumentos para que cada docente analice su propia práctica.",
+    "imagenes": [],
+    "conecta": [
+      "1a",
+      "1b",
+      "7"
+    ],
+    "etiquetas": [
+      "semiótica",
+      "didáctica de las artes",
+      "práctica docente"
+    ],
+    "visual": "planos",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Model for the Semiotic Self-Analysis of Teaching Practice in the Arts (MASPA)",
+      "resumen": "A model for arts teachers to observe and analyse their own lessons with tools from the semiotics of practices.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Modelo de Autoanálise Semiótica da Prática Docente em Artes (MASPA)",
+      "resumen": "Um modelo para que professores de artes observem e analisem as próprias aulas com ferramentas da semiótica das práticas.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "1a",
+    "titulo": "Los planos de inmanencia en la clase de artes",
+    "tipo": "escrito",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "",
+    "estado": "idea",
+    "resumen": "Cómo leer una clase de artes visuales en seis niveles, del trazo de un estudiante a la manera de ser docente.",
+    "texto": "Cada plano se integra en el siguiente. Un signo, como un trazo o un gesto, forma parte de un texto, como una estampa o una guía. Ese texto existe en un objeto o soporte, que a su vez participa de una escena práctica: la clase mientras ocurre. Las escenas se acomodan entre sí en estrategias, y las estrategias sedimentan formas de vida.\n\nEsta ficha reúne el borrador de un artículo sobre ese recorrido aplicado a la enseñanza de las artes visuales.",
+    "imagenes": [],
+    "conecta": [
+      "1"
+    ],
+    "etiquetas": [
+      "semiótica",
+      "Fontanille"
+    ],
+    "visual": "planos",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Planes of immanence in the art lesson",
+      "resumen": "How to read a visual arts lesson on six levels, from a student's stroke to a way of being a teacher.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Os planos de imanência na aula de artes",
+      "resumen": "Como ler uma aula de artes visuais em seis níveis, do traço de um estudante ao modo de ser professor.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "1b",
+    "titulo": "Una didáctica de las artes anclada en el lenguaje",
+    "tipo": "escrito",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "",
+    "estado": "idea",
+    "resumen": "Por qué la formación de profesores de artes gana cuando su didáctica se apoya en la semiótica y no solo en las ciencias de la educación.",
+    "texto": "La semiótica de las prácticas no reemplaza a las ciencias de la educación: le da a la didáctica de las artes una base propia, que no pierde la materialidad de lo que ocurre en la sala. No es una reflexión idealista sobre la clase, sino una descripción de cómo se produce sentido en ella.\n\nEsta ficha reúne ideas para un texto y para un curso de formación de profesores.",
+    "imagenes": [],
+    "conecta": [
+      "1",
+      "4"
+    ],
+    "etiquetas": [
+      "formación de profesores",
+      "didáctica de las artes"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "An arts didactics anchored in language",
+      "resumen": "Why arts teacher education gains when its didactics rests on semiotics and not only on the educational sciences.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Uma didática das artes ancorada na linguagem",
+      "resumen": "Por que a formação de professores de artes ganha quando sua didática se apoia na semiótica e não só nas ciências da educação.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "2",
+    "titulo": "Economía política de la educación artística",
+    "tipo": "investigacion",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Chile",
+    "estado": "en curso",
+    "resumen": "La educación artística no es un ecosistema armonioso: tiene actores con poder desigual. Esta línea busca medir esa distribución.",
+    "texto": "A la educación artística chilena se la suele describir como un ecosistema donde escuelas, programas, fondos y agentes culturales cooperan. Es una imagen amable que esconde lo importante: algunos actores concentran recursos y visibilidad, mientras docentes y artistas sostienen el trabajo diario con contratos cortos, pocas horas y casi ningún registro.\n\nEsta línea estudia quién financia, quién decide y quién enseña, con datos públicos. Sus casos concretos viven en el Observatorio.",
+    "imagenes": [],
+    "conecta": [
+      "2a",
+      "2b",
+      "2c",
+      "2d",
+      "3"
+    ],
+    "etiquetas": [
+      "economía política",
+      "política educativa"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Political economy of arts education",
+      "resumen": "Arts education is not a harmonious ecosystem: its actors hold unequal power. This line of research sets out to measure that distribution.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Economia política da educação artística",
+      "resumen": "A educação artística não é um ecossistema harmonioso: seus atores têm poder desigual. Esta linha busca medir essa distribuição.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "2a",
+    "titulo": "Dónde se enseña arte en Chile",
+    "tipo": "observatorio",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Chile",
+    "estado": "en curso",
+    "resumen": "Un buscador de establecimientos por RBD para estudiar en qué condiciones se enseñan las artes.",
+    "texto": "El punto de partida del observatorio es un buscador de establecimientos por su Rol Base de Datos (RBD), armado con datos abiertos del Ministerio de Educación.",
+    "imagenes": [],
+    "conecta": [
+      "2",
+      "2b"
+    ],
+    "etiquetas": [
+      "datos abiertos",
+      "RBD"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "¿Cuántos establecimientos imparten artes, con qué dependencia, en qué territorios y con qué matrícula?",
+    "metodo": "Buscador por RBD y cruce de bases públicas.",
+    "fuentes": "Datos abiertos del Ministerio de Educación.",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Where art is taught in Chile",
+      "resumen": "A search tool for schools by their RBD code, to study the conditions in which the arts are taught.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Onde se ensina arte no Chile",
+      "resumen": "Um buscador de escolas pelo código RBD para estudar em que condições as artes são ensinadas.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "2b",
+    "titulo": "Datos que faltan",
+    "tipo": "observatorio",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Chile",
+    "estado": "en curso",
+    "resumen": "Un inventario de lo que nadie registra sobre la educación artística.",
+    "texto": "Los vacíos de información también son datos: muestran qué se considera importante y qué no.",
+    "imagenes": [],
+    "conecta": [
+      "2",
+      "2a"
+    ],
+    "etiquetas": [
+      "datos abiertos",
+      "transparencia"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "¿Qué información sobre la educación artística no se registra en ninguna parte?",
+    "metodo": "Inventario de vacíos: horas reales de artes, contratos de docentes de artes, presupuesto por liceo artístico.",
+    "fuentes": "Revisión de bases públicas y solicitudes de transparencia.",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Missing data",
+      "resumen": "An inventory of what nobody records about arts education.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Dados que faltam",
+      "resumen": "Um inventário do que ninguém registra sobre a educação artística.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "2c",
+    "titulo": "Mapa de actores",
+    "tipo": "observatorio",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Chile",
+    "estado": "en curso",
+    "resumen": "Quién financia, quién administra, quién contrata y quién enseña arte.",
+    "texto": "Un esquema para discutir en talleres con docentes: cada equipo puede dibujar su propio territorio y sus relaciones.",
+    "imagenes": [],
+    "conecta": [
+      "2",
+      "7"
+    ],
+    "etiquetas": [
+      "cartografía crítica",
+      "mapeo colectivo"
+    ],
+    "visual": "actores",
+    "url": "",
+    "pregunta": "¿Quién financia, quién decide, quién enseña y quién queda fuera?",
+    "metodo": "Cartografía crítica, primero en esquema y luego en talleres de mapeo con docentes.",
+    "fuentes": "Normativa, programas públicos y trabajo de campo.",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Map of actors",
+      "resumen": "Who funds, who administers, who hires and who teaches art.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Mapa de atores",
+      "resumen": "Quem financia, quem administra, quem contrata e quem ensina arte.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "2d",
+    "titulo": "Contrainforme de la Política Nacional de Educación Artística",
+    "tipo": "observatorio",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Chile",
+    "estado": "idea",
+    "resumen": "Un contraste entre lo que la política prometió y lo que ocurrió.",
+    "texto": "",
+    "imagenes": [],
+    "conecta": [
+      "2"
+    ],
+    "etiquetas": [
+      "política educativa",
+      "evaluación"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "¿Qué cumplió la política nacional de educación artística y para quién?",
+    "metodo": "Contraste entre metas declaradas, presupuesto ejecutado y datos de establecimientos.",
+    "fuentes": "Documentos de política, leyes de presupuestos y datos del Mineduc y del Ministerio de las Culturas.",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Counter-report on Chile's National Arts Education Policy",
+      "resumen": "A comparison between what the policy promised and what happened.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Contrarrelatório da Política Nacional de Educação Artística",
+      "resumen": "Um contraste entre o que a política prometeu e o que aconteceu.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "3",
+    "titulo": "Historia de la educación artística en Chile a contrapelo",
+    "tipo": "investigacion",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Chile",
+    "estado": "en curso",
+    "resumen": "Leer la historia de la enseñanza de las artes desde quienes no aparecen en la historia oficial.",
+    "texto": "Siguiendo a Walter Benjamin, cepillar la historia a contrapelo significa leerla desde sus restos y sus derrotas. Esta línea revisa la historia de la educación artística en Chile desde un enfoque materialista y decolonial.",
+    "imagenes": [],
+    "conecta": [
+      "2"
+    ],
+    "etiquetas": [
+      "historia",
+      "Benjamin",
+      "decolonial"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "History of arts education in Chile against the grain",
+      "resumen": "Reading the history of arts teaching from those who are missing from the official account.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "História da educação artística no Chile a contrapelo",
+      "resumen": "Ler a história do ensino das artes a partir de quem não aparece na história oficial.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "4",
+    "titulo": "Formación de profesores de artes",
+    "tipo": "docencia",
+    "publicado": true,
+    "anio": "",
+    "lugar": "Pontificia Universidad Católica de Valparaíso",
+    "estado": "",
+    "resumen": "Participación en el programa de formación de profesores de artes.",
+    "texto": "",
+    "imagenes": [],
+    "conecta": [
+      "1b"
+    ],
+    "etiquetas": [
+      "formación de profesores"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Arts teacher education",
+      "resumen": "Participation in the arts teacher education programme.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Formação de professores de artes",
+      "resumen": "Participação no programa de formação de professores de artes.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "5",
+    "titulo": "Artes visuales en enseñanza media",
+    "tipo": "docencia",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Santiago",
+    "estado": "",
+    "resumen": "Clases de artes visuales en liceos artísticos de Santiago, de primero a cuarto medio.",
+    "texto": "",
+    "imagenes": [],
+    "conecta": [
+      "1"
+    ],
+    "etiquetas": [
+      "enseñanza media"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Visual arts in secondary education",
+      "resumen": "Visual arts teaching in arts high schools in Santiago, from first to fourth year.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Artes visuais no ensino médio",
+      "resumen": "Aulas de artes visuais em liceus artísticos de Santiago, do primeiro ao quarto ano.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "6",
+    "titulo": "Encargado de convivencia escolar",
+    "tipo": "docencia",
+    "publicado": true,
+    "anio": "2021–2024",
+    "lugar": "SLEP Iquique, Tarapacá",
+    "estado": "",
+    "resumen": "Gestión de la convivencia escolar en establecimientos públicos de la región de Tarapacá.",
+    "texto": "",
+    "imagenes": [],
+    "conecta": [],
+    "etiquetas": [
+      "convivencia escolar",
+      "gestión"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "School coexistence coordinator",
+      "resumen": "Managing school coexistence in public schools in the Tarapacá region.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Coordenador de convivência escolar",
+      "resumen": "Gestão da convivência escolar em escolas públicas da região de Tarapacá.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "7",
+    "titulo": "Asesoría a liceos artísticos y centros culturales",
+    "tipo": "asesoria",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "",
+    "estado": "",
+    "resumen": "Diagnóstico, planes de mejora, formación docente, museografía y mediación.",
+    "texto": "Trabajo con liceos artísticos, centros culturales e instituciones de formación en artes. Cada asesoría parte de datos públicos sobre la institución y su territorio, y de una lectura de sus prácticas reales.\n\nPuedo ayudar en el diagnóstico del proyecto artístico, en el diseño de programas y evaluación, en talleres de didáctica de las artes y análisis de prácticas, y en contenidos y recorridos para exposiciones.\n\nEscríbeme contando qué institución es y qué necesitan revisar. Respondo con una propuesta breve y un presupuesto.",
+    "imagenes": [],
+    "conecta": [
+      "1",
+      "2",
+      "2c"
+    ],
+    "etiquetas": [
+      "asesoría",
+      "diagnóstico",
+      "museografía"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Consulting for arts high schools and cultural centres",
+      "resumen": "Diagnosis, improvement plans, teacher training, exhibition design and mediation.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Assessoria a liceus artísticos e centros culturais",
+      "resumen": "Diagnóstico, planos de melhoria, formação docente, museografia e mediação.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "8",
+    "titulo": "Sonríe",
+    "tipo": "herramienta",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "",
+    "estado": "",
+    "resumen": "Separador de tintas gratuito para serigrafía y grabado: sube una imagen y descarga los fotolitos por color.",
+    "texto": "",
+    "imagenes": [],
+    "conecta": [],
+    "etiquetas": [
+      "herramienta libre",
+      "serigrafía"
+    ],
+    "visual": "ninguno",
+    "url": "https://rlayi.github.io/sonrie/",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Sonríe",
+      "resumen": "A free colour-separation tool for screen printing and printmaking: upload an image and download one film per colour.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Sonríe",
+      "resumen": "Separador de cores gratuito para serigrafia e gravura: envie uma imagem e baixe um fotolito por cor.",
+      "texto": ""
+    }
+  },
+  {
+    "id": "9",
+    "titulo": "Semana de la Educación Artística 2026",
+    "tipo": "proyecto",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Santiago",
+    "estado": "",
+    "resumen": "Organización de la Semana de la Educación Artística y su muestra.",
+    "texto": "",
+    "imagenes": [],
+    "conecta": [
+      "5"
+    ],
+    "etiquetas": [
+      "SEA",
+      "exposición"
+    ],
+    "visual": "ninguno",
+    "url": "",
+    "pregunta": "",
+    "metodo": "",
+    "fuentes": "",
+    "actualizado": "2026-12-20",
+    "publicacion": {
+      "autores": "",
+      "medio": "",
+      "volumen": "",
+      "numero": "",
+      "paginas": "",
+      "doi": "",
+      "enlace": ""
+    },
+    "color": "auto",
+    "en": {
+      "titulo": "Arts Education Week 2026",
+      "resumen": "Organising the Arts Education Week and its exhibition.",
+      "texto": ""
+    },
+    "pt": {
+      "titulo": "Semana da Educação Artística 2026",
+      "resumen": "Organização da Semana da Educação Artística e da sua mostra.",
+      "texto": ""
+    }
+  }
+]
