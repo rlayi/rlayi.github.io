@@ -75,7 +75,8 @@
         "tema": "The lesson as a practice that produces meaning",
         "pregunta": "What does an art lesson say beyond what was planned?"
       }
-    ]
+    ],
+    "oficina": "I work with arts high schools, cultural centres and arts training institutions. Each consultancy starts from public data on the institution and its territory, and from a reading of its actual practices.\n\nI can help with diagnosing an arts project, designing programmes and assessment, workshops on arts didactics and practice analysis, and content and routes for exhibitions.\n\nTell me which institution it is and what you need to review. I reply with a short proposal and a quote."
   },
   "pt": {
     "linea": "Educador de artes visuais e pesquisador em educação artística",
@@ -101,6 +102,8 @@
         "tema": "A aula como prática que produz sentido",
         "pregunta": "O que diz uma aula de arte além do que foi planejado?"
       }
-    ]
-  }
+    ],
+    "oficina": "Acompanho liceus artísticos, centros culturais e instituições de formação em artes. Cada assessoria parte de dados públicos sobre a instituição e seu território, e de uma leitura de suas práticas reais.\n\nPosso ajudar no diagnóstico do projeto artístico, no desenho de programas e avaliação, em oficinas de didática das artes e análise de práticas, e em conteúdos e percursos para exposições.\n\nConte-me qual é a instituição e o que precisam revisar. Respondo com uma proposta breve e um orçamento."
+  },
+  "oficina": "Acompaño a liceos artísticos, centros culturales e instituciones de formación en artes. Cada asesoría parte de datos públicos sobre la institución y su territorio, y de una lectura de sus prácticas reales.\n\nPuedo ayudar en el diagnóstico del proyecto artístico, en el diseño de programas y evaluación, en talleres de didáctica de las artes y análisis de prácticas, y en contenidos y recorridos para exposiciones.\n\nCuéntame qué institución es y qué necesitan revisar. Respondo con una propuesta breve y un presupuesto."
 }

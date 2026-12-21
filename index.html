@@ -74,9 +74,9 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
   <nav class="ancho" aria-label="Secciones" id="nav">
     <a class="mini" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 590 595" aria-hidden="true" id="logo-mini"></svg></a>
     <a href="#fichas" data-t="fichas">Fichas</a>
+    <a href="#taller" data-t="taller">Taller</a>
+    <a href="#oficina" data-t="oficina">Oficina</a>
     <a href="#observatorio" data-t="observatorio">Observatorio</a>
-    <a href="#mapa" data-t="mapa">Mapa</a>
-    <a href="#cv" data-t="cv">Currículum</a>
     <a href="#sobre-mi" data-t="sobre">Sobre mí</a>
     <div class="idiomas" role="group" aria-label="Idioma" data-idiomas></div>
   </nav>
@@ -234,7 +234,7 @@ const AJUSTES = {
 
 /* ---------- Textos de la interfaz en tres idiomas ---------- */
 const I18N = {
-  es: { fichas: 'Fichas', observatorio: 'Observatorio', mapa: 'Mapa', cv: 'Currículum', sobre: 'Sobre mí', inicio: 'Inicio', entrar: 'Entrar',
+  es: { taller: 'Taller', oficina: 'Oficina', tallerIntro: 'Cursos, talleres, recursos y ensayos de materiales para llevar al aula. Todo lo que aparece aquí se puede usar y compartir libremente.', cursos: 'Cursos y talleres', recursos: 'Recursos y herramientas', materialidades: 'Materialidades', vacioSec: 'Esta sección se está armando.', oficinaTitulo: 'Oficina', escribeme: 'Escríbeme', asesoriasHechas: 'Asesorías realizadas', verMapa: 'Ver mapa de fichas', masSobre: 'Currículum y mapa', fichas: 'Fichas', observatorio: 'Observatorio', mapa: 'Mapa', cv: 'Currículum', sobre: 'Sobre mí', inicio: 'Inicio', entrar: 'Entrar',
     todo: 'Todo', escritos: 'Escritos', investigacion: 'Investigación', practica: 'Práctica', buscar: 'Buscar', buscarEn: 'Buscar en las fichas', filtrarSigno: 'Filtrar por signo', sinResultados: 'No hay fichas con esa búsqueda.',
     pdf: 'Imprimir o guardar en PDF', todas: 'Todas las fichas', noExiste: 'No existe una ficha con el código', despub: 'Puede que se haya despublicado.',
     tipo: 'Tipo', anio: 'Año', lugar: 'Lugar', estado: 'Estado', actualizada: 'Actualizada', pregunta: 'Pregunta', metodo: 'Método', fuentes: 'Fuentes', invest: 'Investigación', referencia: 'Referencia', conecta: 'Conecta con', citan: 'La citan', etiquetas: 'Etiquetas', citar: 'Cómo citar esta ficha', abrir: 'Abrir', soloEs: 'Este texto está disponible solo en español.',
@@ -244,7 +244,7 @@ const I18N = {
     descargarCv: 'Descargar el PDF completo', formacion: 'Formación', publicaciones: 'Publicaciones y manuscritos', sinPubs: 'Aún no hay escritos enviados o publicados. Aparecen aquí cuando una ficha de tipo escrito pasa a estado "en preparación" o más.', lineas: 'Líneas de investigación', docencia: 'Docencia y gestión', asesorias: 'Asesorías', proyectos: 'Proyectos y herramientas',
     temas: 'Temas que problematizo', verCv: 'Ver currículum', contacto: 'Contacto',
     prep: 'Manuscrito en preparación', enviado: 'Manuscrito enviado para publicación', prensa: 'en prensa', sf: 's. f.', ficha: 'Ficha', cargaError: 'No se pudieron cargar las fichas. Revisa que existan los archivos contenido/fichas.json y contenido/perfil.json y que no tengan errores.', locale: 'es-CL' },
-  en: { fichas: 'Cards', observatorio: 'Observatory', mapa: 'Map', cv: 'CV', sobre: 'About', inicio: 'Home', entrar: 'Enter',
+  en: { taller: 'Workshop', oficina: 'Office', tallerIntro: 'Courses, workshops, resources and material studies to take into the classroom. Everything here can be used and shared freely.', cursos: 'Courses and workshops', recursos: 'Resources and tools', materialidades: 'Material studies', vacioSec: 'This section is being put together.', oficinaTitulo: 'Office', escribeme: 'Write to me', asesoriasHechas: 'Past consulting work', verMapa: 'See map of cards', masSobre: 'CV and map', fichas: 'Cards', observatorio: 'Observatory', mapa: 'Map', cv: 'CV', sobre: 'About', inicio: 'Home', entrar: 'Enter',
     todo: 'All', escritos: 'Writing', investigacion: 'Research', practica: 'Practice', buscar: 'Search', buscarEn: 'Search the cards', filtrarSigno: 'Filter by sign', sinResultados: 'No cards match that search.',
     pdf: 'Print or save as PDF', todas: 'All cards', noExiste: 'There is no card with the code', despub: 'It may have been unpublished.',
     tipo: 'Type', anio: 'Year', lugar: 'Place', estado: 'Status', actualizada: 'Updated', pregunta: 'Question', metodo: 'Method', fuentes: 'Sources', invest: 'Research', referencia: 'Reference', conecta: 'Connects to', citan: 'Cited by', etiquetas: 'Tags', citar: 'How to cite this card', abrir: 'Open', soloEs: 'This text is only available in Spanish.',
@@ -254,7 +254,7 @@ const I18N = {
     descargarCv: 'Download the full PDF', formacion: 'Education', publicaciones: 'Publications and manuscripts', sinPubs: 'No writing has been submitted or published yet. Pieces appear here once a writing card reaches "in preparation" or beyond.', lineas: 'Research lines', docencia: 'Teaching and management', asesorias: 'Consulting', proyectos: 'Projects and tools',
     temas: 'Issues I question', verCv: 'See CV', contacto: 'Contact',
     prep: 'Manuscript in preparation', enviado: 'Manuscript submitted for publication', prensa: 'in press', sf: 'n.d.', ficha: 'Card', cargaError: 'The cards could not be loaded.', locale: 'en-GB' },
-  pt: { fichas: 'Fichas', observatorio: 'Observatório', mapa: 'Mapa', cv: 'Currículo', sobre: 'Sobre mim', inicio: 'Início', entrar: 'Entrar',
+  pt: { taller: 'Oficina', oficina: 'Escritório', tallerIntro: 'Cursos, oficinas, recursos e ensaios de materiais para levar à sala de aula. Tudo o que aparece aqui pode ser usado e compartilhado livremente.', cursos: 'Cursos e oficinas', recursos: 'Recursos e ferramentas', materialidades: 'Materialidades', vacioSec: 'Esta seção está sendo montada.', oficinaTitulo: 'Escritório', escribeme: 'Escreva-me', asesoriasHechas: 'Assessorias realizadas', verMapa: 'Ver mapa de fichas', masSobre: 'Currículo e mapa', fichas: 'Fichas', observatorio: 'Observatório', mapa: 'Mapa', cv: 'Currículo', sobre: 'Sobre mim', inicio: 'Início', entrar: 'Entrar',
     todo: 'Tudo', escritos: 'Escritos', investigacion: 'Pesquisa', practica: 'Prática', buscar: 'Buscar', buscarEn: 'Buscar nas fichas', filtrarSigno: 'Filtrar por signo', sinResultados: 'Nenhuma ficha corresponde a essa busca.',
     pdf: 'Imprimir ou salvar em PDF', todas: 'Todas as fichas', noExiste: 'Não existe uma ficha com o código', despub: 'Talvez tenha sido despublicada.',
     tipo: 'Tipo', anio: 'Ano', lugar: 'Lugar', estado: 'Estado', actualizada: 'Atualizada', pregunta: 'Pergunta', metodo: 'Método', fuentes: 'Fontes', invest: 'Pesquisa', referencia: 'Referência', conecta: 'Conecta com', citan: 'Citada por', etiquetas: 'Etiquetas', citar: 'Como citar esta ficha', abrir: 'Abrir', soloEs: 'Este texto está disponível apenas em espanhol.',
@@ -268,14 +268,15 @@ const I18N = {
 const TIPOS_N = {
   escrito: { es: 'Escrito', en: 'Writing', pt: 'Escrito' }, investigacion: { es: 'Investigación', en: 'Research', pt: 'Pesquisa' },
   observatorio: { es: 'Observatorio', en: 'Observatory', pt: 'Observatório' }, docencia: { es: 'Docencia y gestión', en: 'Teaching and management', pt: 'Docência e gestão' },
-  asesoria: { es: 'Asesoría', en: 'Consulting', pt: 'Assessoria' }, herramienta: { es: 'Herramienta', en: 'Tool', pt: 'Ferramenta' }, proyecto: { es: 'Proyecto', en: 'Project', pt: 'Projeto' }
+  asesoria: { es: 'Asesoría', en: 'Consulting', pt: 'Assessoria' }, herramienta: { es: 'Herramienta', en: 'Tool', pt: 'Ferramenta' }, proyecto: { es: 'Proyecto', en: 'Project', pt: 'Projeto' },
+  taller: { es: 'Curso o taller', en: 'Course or workshop', pt: 'Curso ou oficina' }, recurso: { es: 'Recurso', en: 'Resource', pt: 'Recurso' }, materialidad: { es: 'Ensayo de materiales', en: 'Material study', pt: 'Ensaio de materiais' }
 };
 const ESTADOS_N = {
   'idea': { en: 'idea', pt: 'ideia' }, 'en curso': { en: 'in progress', pt: 'em andamento' }, 'en preparación': { en: 'in preparation', pt: 'em preparação' },
   'enviado': { en: 'submitted', pt: 'submetido' }, 'en revisión': { en: 'under review', pt: 'em revisão' }, 'aceptado': { en: 'accepted', pt: 'aceito' },
   'publicado': { en: 'published', pt: 'publicado' }, 'terminado': { en: 'finished', pt: 'concluído' }
 };
-const SIGNO = { escrito: 'punto', investigacion: 'linea', observatorio: 'triangulo', docencia: 'plano', asesoria: 'plano', herramienta: 'plano', proyecto: 'plano' };
+const SIGNO = { escrito: 'punto', investigacion: 'linea', observatorio: 'triangulo', docencia: 'plano', asesoria: 'plano', herramienta: 'plano', proyecto: 'plano', taller: 'plano', recurso: 'plano', materialidad: 'plano' };
 const COLORES = { magenta: ['#E5007D', '#FFFFFF'], cian: ['#009FE3', '#000000'], amarillo: ['#FFCC00', '#000000'], gris: ['#979A9B', '#000000'] };
 const EDITORIAL = ['en preparación', 'enviado', 'en revisión', 'aceptado', 'publicado'];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -374,11 +375,11 @@ function marco() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(a => a.textContent = t(a.dataset.t));
   document.querySelector('#nav .mini').setAttribute('aria-label', t('inicio'));
-  document.getElementById('nav-portada').innerHTML = `<a href="#fichas">${t('fichas')}</a>, <a href="#observatorio">${t('observatorio')}</a>, <a href="#sobre-mi">${t('sobre')}</a>`;
+  document.getElementById('nav-portada').innerHTML = ['fichas', 'taller', 'oficina', 'observatorio', 'sobre-mi'].map(k => `<a href="#${k}">${t(k === 'sobre-mi' ? 'sobre' : k)}</a>`).join(', ');
   document.getElementById('linea').textContent = perf('linea') || '';
   document.querySelectorAll('[data-idiomas]').forEach(c => { c.innerHTML = ['es', 'en', 'pt'].map(l => `<button data-l="${l}" aria-pressed="${lang === l}" lang="${l}">${l.toUpperCase()}</button>`).join(''); });
   const correos = [perfil.correo, perfil.correo2].filter(Boolean);
-  document.getElementById('pie').innerHTML = `<span>${esc(perfil.nombre)}, ${esc(perfil.ciudad)}</span><span>${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join(' / ')}</span>`;
+  document.getElementById('pie').innerHTML = `<span>${esc(perfil.nombre)}, ${esc(perfil.ciudad)}</span><span><a href="#cv">${t('cv')}</a>, <a href="#mapa">${t('mapaTitulo')}</a></span><span>${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join(' / ')}</span>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-l]');
@@ -473,13 +474,39 @@ function observatorio() {
   actores(document.getElementById('visual-obs'));
 }
 
+/* ---------- Taller: cursos, recursos y materialidades ---------- */
+function seccionFichas(titulo, s, lista) {
+  return `<h2 class="titular" style="font-size:clamp(24px,2.4vw,32px);margin:30px 0 0;padding-bottom:5px;border-bottom:var(--regla);display:flex;align-items:center;gap:9px">${signo(s, 18)}${titulo}</h2>
+    ${lista.length ? `<div class="grilla" style="border-top:0">${lista.map(tarjeta).join('')}</div>` : `<p class="aviso" style="margin:10px 0 0">${t('vacioSec')}</p>`}`;
+}
+function taller() {
+  const de = (...tipos) => fichas.filter(f => tipos.includes(f.tipo));
+  app.innerHTML = `<div class="sobre">${herramientas()}
+    <div class="cab"><h1>${t('taller')}</h1><p class="lectura" style="margin:0;align-self:end">${t('tallerIntro')}</p></div>
+    ${seccionFichas(t('cursos'), 'plano', de('taller'))}
+    ${seccionFichas(t('recursos'), 'plano', de('recurso', 'herramienta'))}
+    ${seccionFichas(t('materialidades'), 'plano', de('materialidad'))}
+  </div>`;
+}
+
+/* ---------- Oficina: asesoría ---------- */
+function oficina() {
+  const correos = [perfil.correo, perfil.correo2].filter(Boolean);
+  const hechas = fichas.filter(f => f.tipo === 'asesoria');
+  app.innerHTML = `<div class="sobre">${herramientas()}
+    <div class="cab"><h1>${t('oficinaTitulo')}</h1><div class="lectura">${parrafos(perf('oficina'))}
+      <p><strong>${t('escribeme')}</strong></p><p class="correos">${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join('')}</p></div></div>
+    ${seccionFichas(t('asesoriasHechas'), 'plano', hechas)}
+  </div>`;
+}
+
 /* ---------- Sobre mí ---------- */
 function sobreMi() {
   const temasEs = perfil.temas || [], temasL = (lang !== 'es' && perfil[lang] && perfil[lang].temas) || [];
   const correos = [perfil.correo, perfil.correo2].filter(Boolean);
   app.innerHTML = `<div class="sobre">${herramientas()}
     <div class="cab"><h1>${t('sobre')}</h1><div class="lectura">${parrafos(perf('presentacion'))}
-      <p class="correos">${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join('')}${esc(perfil.ciudad)}</p><p><a class="boton" href="#cv">${t('verCv')}</a></p></div></div>
+      <p class="correos">${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join('')}${esc(perfil.ciudad)}</p><p style="display:flex;flex-wrap:wrap;gap:8px"><a class="boton" href="#cv">${t('verCv')}</a><a class="boton" href="#mapa">${t('verMapa')}</a></p></div></div>
     <h2 class="titular" style="font-size:clamp(24px,2.4vw,32px);margin:30px 0 0;padding-bottom:5px;border-bottom:var(--regla)">${t('temas')}</h2>
     <ul class="temas">${temasEs.map((x, i) => { const tr = temasL[i] || {}; return `<li>${signo(x.signo, 52)}<h2>${esc(tr.tema || x.tema)}</h2><p>${esc(tr.pregunta || x.pregunta)}</p></li>`; }).join('')}</ul>
   </div>`;
@@ -500,7 +527,9 @@ function curriculum() {
     ${bloque('triangulo', t('observatorio'), fichas.filter(f => f.tipo === 'observatorio'))}
     ${bloque('plano', t('docencia'), fichas.filter(f => f.tipo === 'docencia'))}
     ${bloque('plano', t('asesorias'), fichas.filter(f => f.tipo === 'asesoria'))}
-    ${bloque('plano', t('proyectos'), fichas.filter(f => f.tipo === 'proyecto' || f.tipo === 'herramienta'))}
+    ${bloque('plano', t('cursos'), fichas.filter(f => f.tipo === 'taller'))}
+    ${bloque('plano', t('materialidades'), fichas.filter(f => f.tipo === 'materialidad'))}
+    ${bloque('plano', t('proyectos'), fichas.filter(f => ['proyecto', 'herramienta', 'recurso'].includes(f.tipo)))}
   </div>`;
 }
 
@@ -641,7 +670,8 @@ function actores(cont) {
 /* ---------- Rutas ---------- */
 function enrutar(mismoLugar) {
   const h = decodeURIComponent((location.hash || '#inicio').slice(1));
-  document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const activa = h === 'cv' || h === 'mapa' ? 'sobre-mi' : h;
+  document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + activa ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const y = scrollY;
   if (h === 'inicio' || h === 'fichas' || h === '') { inicio(h === 'fichas' && mismoLugar !== true); if (mismoLugar === true) scrollTo(0, y); return; }
   portada.hidden = true;
@@ -650,6 +680,8 @@ function enrutar(mismoLugar) {
   else if (h === 'mapa') mapa();
   else if (h === 'cv') curriculum();
   else if (h === 'sobre-mi') sobreMi();
+  else if (h === 'taller') taller();
+  else if (h === 'oficina') oficina();
   else { portada.hidden = false; inicio(); }
   scrollTo(0, mismoLugar === true ? y : 0);
 }

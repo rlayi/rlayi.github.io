@@ -31,9 +31,12 @@ content:
             - { value: escrito, label: Escrito }
             - { value: observatorio, label: Observatorio }
             - { value: docencia, label: Docencia y gestión }
-            - { value: asesoria, label: Asesoría }
+            - { value: asesoria, label: Asesoría (aparece en Oficina) }
             - { value: herramienta, label: Herramienta }
             - { value: proyecto, label: Proyecto }
+            - { value: taller, label: Curso o taller (aparece en Taller) }
+            - { value: recurso, label: Recurso (aparece en Taller) }
+            - { value: materialidad, label: Ensayo de materiales (aparece en Taller) }
       - name: color
         label: Color de la ficha
         type: select
@@ -162,6 +165,7 @@ content:
                 - { value: triangulo, label: Triángulo }
           - { name: tema, label: Tema, type: string }
           - { name: pregunta, label: Pregunta que lo problematiza, type: text }
+      - { name: oficina, label: Texto de la Oficina (asesoría), type: text }
       - { name: autor_apa, label: "Tu nombre en formato APA (por ejemplo: Layi, R.)", type: string }
       - { name: correo, label: Correo de contacto, type: string }
       - { name: correo2, label: Segundo correo, type: string }
@@ -173,6 +177,7 @@ content:
         fields:
           - { name: linea, label: Una línea sobre ti, type: string }
           - { name: presentacion, label: Presentación, type: text }
+          - { name: oficina, label: Texto de la Oficina, type: text }
           - name: temas
             label: Temas (en el mismo orden que en español)
             type: object
@@ -186,6 +191,7 @@ content:
         fields:
           - { name: linea, label: Una línea sobre ti, type: string }
           - { name: presentacion, label: Presentación, type: text }
+          - { name: oficina, label: Texto de la Oficina, type: text }
           - name: temas
             label: Temas (en el mismo orden que en español)
             type: object
