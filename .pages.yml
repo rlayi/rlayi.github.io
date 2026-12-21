@@ -1,0 +1,203 @@
+# Configuración de Pages CMS (https://pagescms.org)
+# Define qué se puede editar desde el formulario. No necesitas tocar este archivo para publicar.
+
+media:
+  input: fotos
+  output: /fotos
+
+content:
+  - name: fichas
+    label: Fichas
+    type: file
+    path: contenido/fichas.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: Código de la ficha (solo letras y números, por ejemplo 1, 1a, 2b)
+        type: string
+        required: true
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: tipo
+        label: Tipo
+        type: select
+        required: true
+        options:
+          values:
+            - { value: investigacion, label: Investigación }
+            - { value: escrito, label: Escrito }
+            - { value: observatorio, label: Observatorio }
+            - { value: docencia, label: Docencia y gestión }
+            - { value: asesoria, label: Asesoría }
+            - { value: herramienta, label: Herramienta }
+            - { value: proyecto, label: Proyecto }
+      - name: color
+        label: Color de la ficha
+        type: select
+        default: auto
+        options:
+          values:
+            - { value: auto, label: Automático }
+            - { value: magenta, label: Magenta }
+            - { value: cian, label: Cian }
+            - { value: amarillo, label: Amarillo }
+            - { value: gris, label: Gris }
+      - name: publicado
+        label: Publicado (desmárcalo para ocultar la ficha sin borrarla)
+        type: boolean
+        default: true
+      - name: anio
+        label: Año o período (por ejemplo 2026 o 2021–2024)
+        type: string
+      - name: lugar
+        label: Lugar o institución
+        type: string
+      - name: estado
+        label: Estado
+        type: select
+        options:
+          values:
+            - { value: "", label: Sin estado }
+            - { value: idea, label: Idea }
+            - { value: en curso, label: En curso }
+            - { value: en preparación, label: En preparación }
+            - { value: enviado, label: Enviado a revista }
+            - { value: en revisión, label: En revisión }
+            - { value: aceptado, label: Aceptado }
+            - { value: publicado, label: Publicado }
+            - { value: terminado, label: Terminado }
+      - name: resumen
+        label: Resumen (una o dos líneas, aparece en la portada)
+        type: text
+      - name: texto
+        label: Texto completo (separa párrafos con una línea en blanco)
+        type: text
+      - name: imagenes
+        label: Imágenes
+        type: image
+        list: true
+      - name: conecta
+        label: Conecta con (códigos de otras fichas)
+        type: string
+        list: true
+      - name: etiquetas
+        label: Etiquetas
+        type: string
+        list: true
+      - name: visual
+        label: Visualización
+        type: select
+        default: ninguno
+        options:
+          values:
+            - { value: ninguno, label: Ninguna }
+            - { value: planos, label: Planos de inmanencia }
+            - { value: actores, label: Mapa de actores }
+      - name: url
+        label: Enlace externo (si la ficha lleva a otro sitio)
+        type: string
+      - name: pregunta
+        label: Pregunta de investigación (Observatorio)
+        type: text
+      - name: metodo
+        label: Método (Observatorio)
+        type: text
+      - name: fuentes
+        label: Fuentes (Observatorio)
+        type: text
+      - name: actualizado
+        label: Última actualización
+        type: date
+      - name: en
+        label: Inglés (opcional; si queda vacío se muestra el español)
+        type: object
+        fields:
+          - { name: titulo, label: Title, type: string }
+          - { name: resumen, label: Summary, type: text }
+          - { name: texto, label: Full text, type: text }
+      - name: pt
+        label: Portugués (opcional; si queda vacío se muestra el español)
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: resumen, label: Resumo, type: text }
+          - { name: texto, label: Texto completo, type: text }
+      - name: publicacion
+        label: Datos de publicación (para el currículum en formato APA)
+        type: object
+        fields:
+          - { name: autores, label: "Autores, en formato APA (por ejemplo: Layi, R., y Pérez, A.). Vacío si eres el único autor", type: string }
+          - { name: medio, label: Revista, libro o congreso, type: string }
+          - { name: volumen, label: Volumen, type: string }
+          - { name: numero, label: Número, type: string }
+          - { name: paginas, label: Páginas, type: string }
+          - { name: doi, label: DOI (solo el código, por ejemplo 10.1234/abcd), type: string }
+          - { name: enlace, label: Enlace a la publicación, type: string }
+
+  - name: perfil
+    label: Perfil y currículum
+    type: file
+    path: contenido/perfil.json
+    format: json
+    fields:
+      - { name: nombre, label: Nombre, type: string }
+      - { name: linea, label: Una línea sobre ti, type: string }
+      - { name: presentacion, label: Presentación (separa párrafos con una línea en blanco), type: text }
+      - name: temas
+        label: Temas que trabajo (aparecen en Sobre mí)
+        type: object
+        list: true
+        fields:
+          - name: signo
+            label: Signo
+            type: select
+            options:
+              values:
+                - { value: punto, label: Punto }
+                - { value: linea, label: Línea }
+                - { value: plano, label: Plano }
+                - { value: triangulo, label: Triángulo }
+          - { name: tema, label: Tema, type: string }
+          - { name: pregunta, label: Pregunta que lo problematiza, type: text }
+      - { name: autor_apa, label: "Tu nombre en formato APA (por ejemplo: Layi, R.)", type: string }
+      - { name: correo, label: Correo de contacto, type: string }
+      - { name: correo2, label: Segundo correo, type: string }
+      - { name: ciudad, label: Ciudad, type: string }
+      - { name: cv_pdf, label: Currículum en PDF, type: file }
+      - name: en
+        label: Inglés
+        type: object
+        fields:
+          - { name: linea, label: Una línea sobre ti, type: string }
+          - { name: presentacion, label: Presentación, type: text }
+          - name: temas
+            label: Temas (en el mismo orden que en español)
+            type: object
+            list: true
+            fields:
+              - { name: tema, label: Tema, type: string }
+              - { name: pregunta, label: Pregunta, type: text }
+      - name: pt
+        label: Portugués
+        type: object
+        fields:
+          - { name: linea, label: Una línea sobre ti, type: string }
+          - { name: presentacion, label: Presentación, type: text }
+          - name: temas
+            label: Temas (en el mismo orden que en español)
+            type: object
+            list: true
+            fields:
+              - { name: tema, label: Tema, type: string }
+              - { name: pregunta, label: Pregunta, type: text }
+      - name: formacion
+        label: Formación
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título o grado, type: string }
+          - { name: institucion, label: Institución, type: string }
+          - { name: anio, label: Año, type: string }
