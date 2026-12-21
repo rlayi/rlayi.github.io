@@ -1,194 +1,672 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Roberto Layi — artista-educador · grabador · docente</title>
-<meta name="description" content="Roberto Layi — artista-educador, grabador y docente. Dibujo, Grabado, Tecnología y Taller de Ecología. Investigación en educación artística, diseño y publicaciones.">
-<meta name="theme-color" content="#ffd401">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roberto Layi · educación artística</title>
+<meta name="claude:search" content="Sitio personal de un educador de artes visuales e investigador, organizado como un fichero de tipo Zettelkasten con estética Bauhaus: punto, línea, plano y un triángulo amarillo de señalética. Portada amarilla con un logotipo modular animado, fichas de colores magenta, cian, amarillo y gris, observatorio de educación artística, mapa de fichas, currículum y selector de idioma español, inglés y portugués.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23FFCC00'/%3E%3Cpath d='M2 2h6v6z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --yellow:#ffd401;
-    --ink:#111;
-    --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    --mono:"Space Mono","SFMono-Regular",Consolas,"Courier New",monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{background:#141414;color:#111;font-family:var(--sans);min-height:100vh;min-height:100dvh}
-
-  /* ---------- fondo (foto) ---------- */
-  .bg{position:fixed;inset:0;z-index:-1;background-color:#1a1a1a;
-    background-image:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.10)),url("assets/bg.jpg");
-    background-size:cover;background-position:center}
-
-  /* ============ panel izquierdo (navegación) ============ */
-  .side{position:fixed;top:0;left:0;bottom:0;z-index:5;width:min(34%,440px);
-    background:var(--yellow);display:flex;flex-direction:column;
-    padding:calc(1.5rem + env(safe-area-inset-top)) 1.3rem calc(1.1rem + env(safe-area-inset-bottom));
-    overflow-y:auto;scrollbar-width:none}
-  .side::-webkit-scrollbar{display:none}
-  .side h1{font-weight:900;font-size:clamp(2.5rem,5.6vw,4.2rem);line-height:.9;letter-spacing:-.02em;color:rgba(0,0,0,.85)}
-  .tagline{font-family:var(--mono);font-size:.7rem;color:rgba(0,0,0,.55);margin-top:.7rem}
-  hr{background:rgba(0,0,0,.18);border:0;height:1px;margin:.9rem 0}
-  .cta-row{display:flex;gap:.6rem}
-  .btn{font-family:var(--mono);font-size:.76rem;font-weight:700;color:rgba(0,0,0,.85);
-    border:.12rem solid rgba(0,0,0,.7);border-radius:.6rem;padding:.5rem .7rem;text-decoration:none;text-align:center;flex:1}
-  .btn:active{opacity:.7}
-  .btn.solid{background:#111;color:var(--yellow);border-color:#111}
-
-  .nav{margin-top:.2rem}
-  .nav .group{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.5);margin:1rem 0 .2rem}
-  .nav-link{display:flex;align-items:baseline;gap:.7rem;width:100%;background:none;border:0;
-    border-bottom:1px solid rgba(0,0,0,.14);padding:.6rem .1rem;cursor:pointer;text-align:left;color:inherit;font-family:var(--sans)}
-  .nav-link .lab{font-size:.88rem;font-weight:700;color:rgba(0,0,0,.85);flex:1}
-  .nav-link .m{font-family:var(--mono);font-size:.62rem;color:rgba(0,0,0,.5);flex:0 0 auto}
-  .nav-link:hover .lab{color:#000}
-  .nav-link.on{background:rgba(0,0,0,.06);border-left:.22rem solid #111;padding-left:.6rem}
-  .nav-link.on .lab{color:#000}
-  .caption{font-family:var(--mono);font-size:.66rem;color:rgba(0,0,0,.55);margin-top:auto;padding-top:1rem;line-height:1.55}
-
-  /* ---------- redes ---------- */
-  .socials{position:fixed;left:calc(min(34%,440px) + 1rem);bottom:1rem;z-index:6;display:flex;gap:.45rem;
-    background:var(--yellow);border:.1rem solid rgba(0,0,0,.15);border-radius:.6rem;padding:.5rem .4rem}
-  .socials a{display:flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;color:#111}
-  .socials a:active{opacity:.7}
-  .socials svg{width:1.05rem;height:1.05rem}
-
-  /* ============ contenido (derecha) ============ */
-  .main{position:fixed;top:0;right:0;bottom:0;left:min(34%,440px);z-index:4;
-    overflow-y:auto;scrollbar-width:none;padding:calc(3rem + env(safe-area-inset-top)) 2rem calc(4rem + env(safe-area-inset-bottom))}
-  .main::-webkit-scrollbar{display:none}
-  .card{width:min(660px,100%);background:rgba(12,12,12,.72);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,.12);border-radius:1rem;color:#fff;
-    padding:clamp(1.6rem,3.5vw,2.8rem);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-  .card .meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
-  .card h2{font-weight:900;font-size:clamp(2.2rem,5vw,3.6rem);line-height:.95;letter-spacing:-.02em;margin:.5rem 0 1.2rem}
-  .card p{font-size:1.06rem;line-height:1.62;color:rgba(255,255,255,.9);max-width:52ch}
-  .card .openlink{display:inline-flex;margin-top:1.5rem;font-family:var(--mono);font-size:.8rem;font-weight:700;
-    color:#111;background:var(--yellow);border-radius:.6rem;padding:.7rem 1.1rem;text-decoration:none}
-  .card .openlink:active{opacity:.85}
-  .card.swap{animation:swapin .28s ease}
-  @keyframes swapin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-  /* ---------- móvil ---------- */
-  @media (max-width:900px){
-    .side{position:relative;top:0;left:0;bottom:auto;width:100%;min-height:0;height:auto;
-      padding:calc(1.2rem + env(safe-area-inset-top)) 1rem .8rem}
-    .side h1{font-size:clamp(2.3rem,11vw,3.4rem)}
-    .nav{display:flex;flex-direction:column;max-height:none}
-    .nav .group{margin:.9rem 0 .2rem}
-    .main{position:relative;top:0;left:0;right:auto;bottom:auto;width:100%;padding:1rem 1rem calc(4rem + env(safe-area-inset-bottom))}
-    .socials{left:auto;right:.9rem;bottom:calc(.9rem + env(safe-area-inset-bottom))}
-    .caption{display:none}
-  }
+/* Sistema: punto, línea y plano (Kandinsky, Bauhaus). Gris y negro del logotipo, amarillo de señalética, y magenta y cian para las fichas. Esquinas rectas, líneas finas. */
+:root{color-scheme:light dark;--papel:light-dark(#FFFFFF,#0E0E0E);--tinta:light-dark(#000000,#F2F2F2);--gris:#979A9B;--gris-claro:light-dark(#ECEDED,#232424);--texto2:light-dark(#4D5052,#B9BCBD);--amarillo:#FFCC00;--rojo:#E2001A;--regla:1px solid var(--tinta)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 15px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit;color:inherit;border-radius:0}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-weight:800;letter-spacing:.005em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ancho{max-width:1440px;margin:0 auto;padding:0 clamp(12px,2.5vw,28px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg"></div>
 
-<!-- ===== panel izquierdo (navegación) ===== -->
-<aside class="side">
-  <h1>Roberto<br>Layi</h1>
-  <div class="tagline">Artista-educador · grabador · docente — Santiago, Chile</div>
-  <hr>
-  <div class="cta-row">
-    <a class="btn solid" href="https://rlayi.github.io/ecep-2026/" target="_blank" rel="noopener">ECEP 2026 →</a>
-    <a class="btn" href="https://github.com/rlayi" target="_blank" rel="noopener">GitHub</a>
+<style>
+/* Portada */
+.portada{background:var(--amarillo);color:#000;min-height:100svh;display:grid}
+.portada .ancho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:20px 40px;padding-top:clamp(14px,2vw,24px);padding-bottom:clamp(18px,2.6vw,30px);width:100%}
+.portada .idiomas{grid-column:1/-1;justify-self:end}
+.portada h1{grid-column:1;grid-row:2;align-self:end;font-size:clamp(58px,9.6vw,156px);line-height:.84;margin:0}
+.portada .logo{grid-column:2;grid-row:2/4;align-self:center;justify-self:end;width:min(100%,52vh);touch-action:pan-y}
+.portada .logo svg{display:block;width:100%;height:auto;overflow:visible}
+.portada .bajo{grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px;border-top:2px solid #000;padding-top:10px}
+.portada .bajo p{margin:0;font-size:clamp(14px,1.2vw,17px);max-width:34ch;line-height:1.35}
+.portada nav{font-size:clamp(16px,1.35vw,19px);font-style:italic}
+.portada nav a{text-underline-offset:4px}
+@media(max-width:760px){.portada .ancho{grid-template-columns:1fr;grid-template-rows:auto auto auto auto}.portada .logo{grid-column:1;grid-row:2;justify-self:start;width:min(62vw,280px)}.portada h1{grid-row:3}.portada .bajo{grid-row:4}}
+.idiomas{display:flex;gap:2px;font-size:13px}
+.idiomas button{border:0;background:none;padding:6px 8px;min-height:32px;cursor:pointer;font-weight:500}
+.idiomas button[aria-pressed=true]{background:#000;color:#fff}
+</style>
+<section class="portada" id="portada" aria-label="Presentación">
+  <div class="ancho">
+    <div class="idiomas" role="group" aria-label="Idioma" data-idiomas></div>
+    <h1 id="nombre">Roberto Layi</h1>
+    <div class="logo"><svg id="logo" viewBox="0 0 590 595" role="img" aria-label="Logotipo de Roberto Layi: las letras L A Y I hechas de bloques grises, con un punto, un cuadrado y un triángulo negros."></svg></div>
+    <div class="bajo">
+      <p id="linea"></p>
+      <nav aria-label="Entrar" id="nav-portada"></nav>
+    </div>
   </div>
-  <hr>
-  <nav class="nav" id="nav"></nav>
-  <div class="caption">Trabajo la matriz, la huella y el archivo como formas de memoria.<br>roberto.layi@gmail.com · © 2026</div>
-</aside>
+</section>
 
-<!-- ===== contenido (derecha) ===== -->
-<main class="main" id="main">
-  <article class="card" id="card">
-    <div class="meta" id="c-meta"></div>
-    <h2 id="c-title"></h2>
-    <p id="c-text"></p>
-    <a class="openlink" id="c-link" href="#" target="_blank" rel="noopener" style="display:none">Abrir →</a>
-  </article>
-</main>
+<style>
+/* Cabecera en grilla con reglas verticales, a la manera de Mercati Culturali Pordenone. */
+.cabecera{position:sticky;top:0;z-index:10;background:var(--papel)}
+.cabecera .ancho{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr)) auto;border-bottom:var(--regla)}
+.cabecera a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:clamp(16px,1.45vw,21px);border-right:var(--regla);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cabecera a:first-child{padding-left:0}
+.cabecera a:hover,.cabecera a[aria-current]{background:var(--tinta);color:var(--papel)}
+.cabecera .mini{width:42px;padding-right:12px;color:var(--rojo)}
+.cabecera .mini:hover,.cabecera .mini[aria-current]{background:none;color:var(--rojo)}
+.cabecera .mini svg{width:26px;height:auto;display:block}
+.cabecera .idiomas{align-items:center;padding-left:8px}
+.cabecera .idiomas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+@media(max-width:760px){.cabecera .ancho{display:flex;overflow-x:auto;scrollbar-width:none}.cabecera a{flex:none;font-size:17px;overflow:visible}.cabecera .idiomas{flex:none}}
+</style>
+<header class="cabecera">
+  <nav class="ancho" aria-label="Secciones" id="nav">
+    <a class="mini" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 590 595" aria-hidden="true" id="logo-mini"></svg></a>
+    <a href="#fichas" data-t="fichas">Fichas</a>
+    <a href="#observatorio" data-t="observatorio">Observatorio</a>
+    <a href="#mapa" data-t="mapa">Mapa</a>
+    <a href="#cv" data-t="cv">Currículum</a>
+    <a href="#sobre-mi" data-t="sobre">Sobre mí</a>
+    <div class="idiomas" role="group" aria-label="Idioma" data-idiomas></div>
+  </nav>
+</header>
 
-<div class="socials" aria-label="Redes">
-  <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
-  </a>
-  <a href="https://github.com/rlayi" target="_blank" rel="noopener" title="GitHub">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.13 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-  </a>
-  <a href="mailto:roberto.layi@gmail.com" title="Correo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-  </a>
-</div>
+<main class="ancho" id="app"><p style="padding:40px 0">Cargando fichas…</p></main>
 
+<style>
+/* Herramientas comunes */
+.herr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding-top:14px}
+.pdf{border:1px solid var(--tinta);background:none;padding:4px 10px;min-height:32px;cursor:pointer;font-size:13px}
+.pdf:hover{background:var(--amarillo);color:#000;border-color:#000}
+.signo{display:inline-block;flex:none;vertical-align:middle}
+.boton{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:500;border:0;cursor:pointer;font-size:14px}
+.boton:hover{background:var(--amarillo);color:#000}
+.nota{font-size:13px;color:var(--texto2);margin:8px 0 0}
+.aviso{font-size:13px;color:var(--texto2);font-style:italic}
+</style>
+
+<style>
+/* Fichas: cada una con su color, como los avisos de Mercati */
+.barra-fichas{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,16rem);align-items:stretch;border-bottom:var(--regla);margin-top:clamp(18px,3vw,32px)}
+.barra-fichas h2{font-size:clamp(32px,4vw,48px);line-height:.9;margin:0;padding:0 18px 6px 0;border-right:var(--regla)}
+.filtros{display:flex;flex-wrap:wrap;align-items:end;padding:0 0 0 10px}
+.filtros button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;background:none;cursor:pointer;font-size:14px}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.filtros button:hover:not([aria-pressed=true]){background:var(--gris-claro)}
+.buscar{border:0;border-left:var(--regla);background:none;padding:0 12px;min-height:40px;font-size:16px;align-self:end}
+.buscar::placeholder{color:var(--texto2)}
+@media(max-width:760px){.barra-fichas{grid-template-columns:1fr}.barra-fichas h2{border-right:0;border-bottom:var(--regla);padding-bottom:8px}.filtros{padding:0}.buscar{border-left:0;border-top:var(--regla)}}
+#fichas-sec{scroll-margin-top:56px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));border-left:var(--regla)}
+.ficha{display:flex;flex-direction:column;text-decoration:none;border-right:var(--regla);border-bottom:var(--regla)}
+.ficha .img{aspect-ratio:4/3;background:var(--gris-claro);overflow:hidden;border-bottom:var(--regla)}
+.ficha .img img,.ficha .img svg{display:block;width:100%;height:100%;object-fit:cover}
+.ficha .pie{padding:10px 12px 14px 14px;flex:1;border-left:8px solid var(--fc)}
+.ficha:hover .pie{background:var(--fc);color:var(--fct)}
+.ficha:hover .pie p{color:var(--fct)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-bottom:6px}
+.cod{font-weight:600;font-variant-numeric:tabular-nums}
+.tipo{display:inline-flex;align-items:center;gap:6px}
+.ficha h3{font-size:clamp(20px,1.6vw,24px);line-height:1;margin:0 0 7px;font-weight:700}
+.ficha p{margin:0;font-size:14px;line-height:1.45;color:var(--texto2)}
+.ficha .meta{margin-top:8px;font-size:13px}
+.vacio{padding:20px 14px;grid-column:1/-1;border-right:var(--regla);border-bottom:var(--regla)}
+</style>
+
+<style>
+/* Página de ficha */
+.ficha-pag .fila{font-size:14px;border-bottom:var(--regla);padding:10px 0 8px;margin:0}
+.ficha-pag h1{font-size:clamp(36px,5vw,76px);line-height:.88;margin:16px 0 20px;max-width:18ch;font-weight:800}
+.tabla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:var(--regla);border-left:var(--regla);margin:0 0 24px}
+.tabla div{padding:7px 10px 9px;border-right:var(--regla);border-bottom:var(--regla)}
+.tabla dt{font-size:12px;color:var(--texto2)}
+.tabla dd{margin:2px 0 0;font-size:14px}
+.dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(24px,4vw,52px);align-items:start}
+@media(max-width:900px){.dos{grid-template-columns:1fr}}
+.lectura{font-size:16px;line-height:1.65;max-width:62ch}
+.lectura p{margin:0 0 1em}
+.imagen-grande{border:var(--regla);border-left:10px solid var(--fc);margin-bottom:24px;background:var(--gris-claro)}
+.imagen-grande img,.imagen-grande svg{display:block;width:100%;max-height:62vh;object-fit:cover}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:-10px 0 24px}
+.fotos img{width:100%;display:block;border:var(--regla)}
+.bloque{border-top:var(--regla);margin-bottom:22px}
+.bloque h2{font-size:20px;margin:7px 0 5px;font-weight:700}
+.bloque dl{margin:0}.bloque dt{font-size:12px;color:var(--texto2);margin-top:9px}.bloque dd{margin:2px 0 0;font-size:14px}
+.enlaces{list-style:none;margin:0;padding:0}
+.enlaces a{display:grid;grid-template-columns:20px 3rem minmax(0,1fr);gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--gris);text-decoration:none;font-size:14px}
+.enlaces a:hover{background:var(--amarillo);color:#000}
+.apa{margin:0;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere;font-size:14px}
+.visual{margin:0 0 26px}
+</style>
+
+<style>
+/* Observatorio: señalética amarilla */
+.obs-banda{background:var(--amarillo);color:#000;margin:14px calc(-1 * clamp(12px,2.5vw,28px)) 0;padding:clamp(20px,3vw,36px) clamp(12px,2.5vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px clamp(18px,3.5vw,40px);align-items:end;border-bottom:2px solid #000}
+.obs-banda h1{font-size:clamp(36px,4.8vw,72px);line-height:.88;margin:0}
+.obs-banda p{margin:0;font-size:15px;max-width:52ch}
+@media(max-width:900px){.obs-banda{grid-template-columns:auto 1fr}.obs-banda p{grid-column:1/-1}}
+.casos{border-top:var(--regla);margin-bottom:48px}
+.caso{display:grid;grid-template-columns:10px minmax(0,1fr);border-bottom:var(--regla)}
+.caso .barra{background:var(--amarillo)}
+.caso.apagado .barra{background:var(--gris)}
+.caso .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 24px;padding:12px 0 14px 14px}
+@media(max-width:900px){.caso .dentro{grid-template-columns:1fr}}
+.caso h2{font-size:clamp(24px,2.3vw,32px);line-height:.94;margin:0 0 8px}
+.caso h2 a{text-decoration:none}.caso h2 a:hover{text-decoration:underline}
+.caso .tabla{margin:0}
+.caso .tabla .entera{grid-column:1/-1}
+#actores,#mapa-svg{display:block;width:100%;border:var(--regla);touch-action:none;background:var(--papel)}
+#actores{height:clamp(420px,60vh,600px)}
+#mapa-svg{height:clamp(480px,72vh,760px)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;margin:10px 0 0;padding:0;list-style:none}
+.leyenda li{display:inline-flex;align-items:center;gap:7px}
+#relacion,#plano-texto{min-height:3em;margin:10px 0 0;max-width:72ch;font-size:14px}
+</style>
+
+<style>
+/* Currículum y Sobre mí */
+.cv{max-width:860px}
+.cv h1,.sobre h1,.ficha-pag h1.grande{font-size:clamp(40px,5.4vw,76px);line-height:.88;margin:16px 0 0}
+.cv .sub{margin:8px 0 0;font-size:16px}
+.cv h2{font-size:22px;font-weight:700;margin:32px 0 0;padding-bottom:4px;border-bottom:var(--regla);display:flex;align-items:center;gap:9px}
+.cv ol{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:4px 16px;padding:7px 0;border-bottom:1px solid var(--gris);font-size:14px}
+.cv li .an{font-variant-numeric:tabular-nums;color:var(--texto2)}
+.cv li.apa{display:block;padding-left:2em;text-indent:-2em}
+@media(max-width:560px){.cv li{grid-template-columns:1fr}}
+.sobre .cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,52px);border-bottom:var(--regla);padding-bottom:24px}
+@media(max-width:900px){.sobre .cab{grid-template-columns:1fr}}
+.temas{list-style:none;margin:0;padding:0}
+.temas li{display:grid;grid-template-columns:clamp(40px,5vw,72px) minmax(0,1fr) minmax(0,1fr);gap:8px clamp(14px,2.6vw,36px);align-items:center;padding:14px 0;border-bottom:var(--regla)}
+.temas h2{font-size:clamp(24px,2.6vw,38px);line-height:.92;margin:0}
+.temas p{margin:0;font-size:16px;line-height:1.45}
+@media(max-width:760px){.temas li{grid-template-columns:40px minmax(0,1fr)}.temas p{grid-column:2}}
+.correos a{display:block}
+footer.pie-sitio{border-top:var(--regla);margin-top:56px;padding:12px 0 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px}
+/* Impresión compacta */
+@media print{
+  @page{margin:14mm}
+  .portada,.cabecera,.herr,.filtros,.buscar,.acciones,.leyenda,#relacion,footer.pie-sitio{display:none!important}
+  body{font-size:9.5pt;background:#fff;color:#000}
+  .ancho{padding:0;max-width:none}
+  h1,.ficha-pag h1,.cv h1,.sobre h1,.obs-banda h1{font-size:26pt!important;margin:0 0 8pt!important}
+  .obs-banda{margin:0;padding:8pt;border:1pt solid #000}
+  .grilla{grid-template-columns:repeat(3,1fr)}
+  .ficha{break-inside:avoid}.ficha .img{aspect-ratio:3/1}.ficha h3{font-size:12pt}
+  .imagen-grande svg,.imagen-grande img{max-height:45mm}
+  #actores,#mapa-svg{height:110mm}
+  .lectura{font-size:10pt}.temas h2{font-size:15pt}.temas p{font-size:10pt}
+  a{text-decoration:none}
+}
+</style>
+
+<div class="ancho"><footer class="pie-sitio" id="pie"></footer></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
-const FOLDERS = [
-  { id:'sobre-mi',      g:'Práctica',     label:'Sobre mí',          meta:'Bio',                    text:'Artista-educador y grabador. Enseño Artes Visuales — Dibujo, Grabado, Tecnología y Taller de Ecología — en el Colegio Bicentenario Artístico Salvador, y soy tutor en la Escuela de Pedagogía de la PUCV. Trabajo la matriz, la huella y el archivo como formas de memoria.' },
-  { id:'grabado',       g:'Práctica',     label:'Grabado',           meta:'Obra',                   text:'Xilografía, linograbado y grabado en metal. La matriz como huella y como archivo.' },
-  { id:'serigrafia',    g:'Práctica',     label:'Serigrafía',        meta:'Taller',                 text:'Impresión por capas de color y separación de tintas.' },
-  { id:'dibujo',        g:'Práctica',     label:'Dibujo',            meta:'Cuadernos',              text:'Cuadernos, apuntes y dibujos de observación. El trazo como pensamiento.' },
-  { id:'diseno',        g:'Práctica',     label:'Diseño',            meta:'Muebles · arquitectura', text:'Diseño y construcción de mobiliario e intervenciones de arquitectura (Casa Layi).' },
-  { id:'ecep-2026',     g:'En línea',     label:'ECEP 2026',         meta:'App · estudio',          text:'Resumen interactivo y flashcards del temario de Artes Visuales (Enseñanza Media). Preparación para la prueba ECEP.', link:'https://rlayi.github.io/ecep-2026/' },
-  { id:'sonrie',        g:'En línea',     label:'Sonríe',            meta:'App · en línea',         text:'Separador de tintas gratuito para serigrafía y grabado: convierte una imagen en fotolitos por color, listos para imprimir.', link:'https://rlayi.github.io/sonrie/' },
-  { id:'salidamug',     g:'En línea',     label:'salidamug',         meta:'Bitácoras · en línea',   text:'Bitácoras digitales de la salida pedagógica MUG + Museo a Cielo Abierto (2°–4° Medio).', link:'https://rlayi.github.io/salidamug/' },
-  { id:'github',        g:'En línea',     label:'GitHub',            meta:'Código abierto',         text:'Herramientas, repositorios y proyectos en código abierto.', link:'https://github.com/rlayi' },
-  { id:'investigacion', g:'Investigación', label:'Investigación',    meta:'Educación artística',   text:'Historia de la educación artística leída a contrapelo; materialidad de la práctica artística; perspectivas decoloniales.' },
-  { id:'a-contrapelo',  g:'Investigación', label:'A contrapelo',     meta:'Investigación',         text:'Lo que el relato oficial de la educación artística dejó fuera.' },
-  { id:'publicaciones', g:'Investigación', label:'Publicaciones',    meta:'Textos',                text:'Artículos, ensayos y columnas sobre arte, educación y política.' },
-  { id:'docencia',      g:'Docencia',      label:'Docencia',         meta:'CBAS · 2026',           text:'Dibujo (1°–2° Medio), Grabado (3°–4° Medio), Tecnología (7° Básico) y Taller de Ecología (7°–8° Básico). Tutoría de práctica profesional en la PUCV.' },
-  { id:'cv',            g:'Contacto',      label:'CV',               meta:'PDF',                   text:'Currículum completo disponible a solicitud.' },
-  { id:'contacto',      g:'Contacto',      label:'Contacto',         meta:'Escribir',              text:'roberto.layi@gmail.com · Santiago, Chile', link:'mailto:roberto.layi@gmail.com' }
-];
-const byId = Object.fromEntries(FOLDERS.map(f => [f.id, f]));
-
-/* render navegación */
-const nav = document.getElementById('nav');
-const groups = [...new Set(FOLDERS.map(f => f.g))];
-nav.innerHTML = groups.map(gr => {
-  const items = FOLDERS.filter(f => f.g === gr).map(f =>
-    `<button class="nav-link" data-id="${f.id}"><span class="lab">${f.label}</span><span class="m">${f.meta}</span></button>`).join('');
-  return `<div class="group">${gr}</div>${items}`;
-}).join('');
-
-/* mostrar contenido */
-const card = document.getElementById('card');
-const cMeta = document.getElementById('c-meta');
-const cTitle = document.getElementById('c-title');
-const cText = document.getElementById('c-text');
-const cLink = document.getElementById('c-link');
-const main = document.getElementById('main');
-
-function show(id){
-  const f = byId[id];
-  if(!f) return;
-  document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('on', b.dataset.id === id));
-  cMeta.textContent = f.meta;
-  cTitle.textContent = f.label;
-  cText.textContent = f.text;
-  if(f.link){
-    cLink.href = f.link;
-    cLink.style.display = 'inline-flex';
-    if(f.link.startsWith('mailto:')) cLink.removeAttribute('target');
-    else cLink.setAttribute('target','_blank');
-  } else {
-    cLink.style.display = 'none';
+{
+/* ==========================================================
+   AJUSTES: cambia estos números para modificar el aspecto.
+   Guarda el archivo y en uno o dos minutos se ve en el sitio.
+   ========================================================== */
+const AJUSTES = {
+  mapa: {
+    opacidad: 0.6,       // transparencia de las figuras del mapa de fichas: 1 = sólidas, 0.2 = muy leves
+    tamano: 1,           // tamaño de las figuras: 1 = normal, 0.7 = más chicas, 1.4 = más grandes
+    grosorLinea: 1,      // grosor de las líneas entre fichas
+    opacidadLinea: 0.45  // transparencia de las líneas: 1 = negras, 0.2 = casi invisibles
+  },
+  logo: {
+    empuje: 170          // distancia a la que el cursor empuja las piezas del logo; 0 = no se mueven
   }
-  card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
-  main.scrollTop = 0;
+};
+
+/* ---------- Textos de la interfaz en tres idiomas ---------- */
+const I18N = {
+  es: { fichas: 'Fichas', observatorio: 'Observatorio', mapa: 'Mapa', cv: 'Currículum', sobre: 'Sobre mí', inicio: 'Inicio', entrar: 'Entrar',
+    todo: 'Todo', escritos: 'Escritos', investigacion: 'Investigación', practica: 'Práctica', buscar: 'Buscar', buscarEn: 'Buscar en las fichas', filtrarSigno: 'Filtrar por signo', sinResultados: 'No hay fichas con esa búsqueda.',
+    pdf: 'Imprimir o guardar en PDF', todas: 'Todas las fichas', noExiste: 'No existe una ficha con el código', despub: 'Puede que se haya despublicado.',
+    tipo: 'Tipo', anio: 'Año', lugar: 'Lugar', estado: 'Estado', actualizada: 'Actualizada', pregunta: 'Pregunta', metodo: 'Método', fuentes: 'Fuentes', invest: 'Investigación', referencia: 'Referencia', conecta: 'Conecta con', citan: 'La citan', etiquetas: 'Etiquetas', citar: 'Cómo citar esta ficha', abrir: 'Abrir', soloEs: 'Este texto está disponible solo en español.',
+    obsTitulo: 'Observatorio de educación artística', obsIntro: 'Investigaciones sobre quién hace posible la educación artística en Chile y en qué condiciones. Cada caso muestra su pregunta, su método, sus fuentes y su estado, para que cualquiera pueda revisar de dónde sale cada afirmación.', todosCasos: 'Todos los casos', filtrarEstado: 'Filtrar por estado', sinEstado: 'sin estado',
+    mapaActores: 'Mapa de actores', lEstado: 'Estado', lInst: 'Instituciones, privados y fondos', lPersonas: 'Personas', relIni: 'Pasa el cursor o toca un actor para ver con quién se relaciona.', esquema: 'Esquema preliminar para discutir en taller. Muestra relaciones, no magnitudes.',
+    mapaTitulo: 'Mapa de fichas', mapaIntro: 'Cada figura es una ficha y cada línea, una conexión entre ideas. El tamaño crece con las conexiones. Toca una figura para abrir su ficha, o arrástrala para ordenar el mapa.',
+    descargarCv: 'Descargar el PDF completo', formacion: 'Formación', publicaciones: 'Publicaciones y manuscritos', sinPubs: 'Aún no hay escritos enviados o publicados. Aparecen aquí cuando una ficha de tipo escrito pasa a estado "en preparación" o más.', lineas: 'Líneas de investigación', docencia: 'Docencia y gestión', asesorias: 'Asesorías', proyectos: 'Proyectos y herramientas',
+    temas: 'Temas que problematizo', verCv: 'Ver currículum', contacto: 'Contacto',
+    prep: 'Manuscrito en preparación', enviado: 'Manuscrito enviado para publicación', prensa: 'en prensa', sf: 's. f.', ficha: 'Ficha', cargaError: 'No se pudieron cargar las fichas. Revisa que existan los archivos contenido/fichas.json y contenido/perfil.json y que no tengan errores.', locale: 'es-CL' },
+  en: { fichas: 'Cards', observatorio: 'Observatory', mapa: 'Map', cv: 'CV', sobre: 'About', inicio: 'Home', entrar: 'Enter',
+    todo: 'All', escritos: 'Writing', investigacion: 'Research', practica: 'Practice', buscar: 'Search', buscarEn: 'Search the cards', filtrarSigno: 'Filter by sign', sinResultados: 'No cards match that search.',
+    pdf: 'Print or save as PDF', todas: 'All cards', noExiste: 'There is no card with the code', despub: 'It may have been unpublished.',
+    tipo: 'Type', anio: 'Year', lugar: 'Place', estado: 'Status', actualizada: 'Updated', pregunta: 'Question', metodo: 'Method', fuentes: 'Sources', invest: 'Research', referencia: 'Reference', conecta: 'Connects to', citan: 'Cited by', etiquetas: 'Tags', citar: 'How to cite this card', abrir: 'Open', soloEs: 'This text is only available in Spanish.',
+    obsTitulo: 'Arts Education Observatory', obsIntro: 'Research on who makes arts education possible in Chile and under what conditions. Each case shows its question, method, sources and status, so anyone can check where each claim comes from.', todosCasos: 'All cases', filtrarEstado: 'Filter by status', sinEstado: 'no status',
+    mapaActores: 'Map of actors', lEstado: 'State', lInst: 'Institutions, private bodies and funds', lPersonas: 'People', relIni: 'Hover over or tap an actor to see its relationships.', esquema: 'Preliminary diagram for workshop discussion. It shows relationships, not magnitudes.',
+    mapaTitulo: 'Map of cards', mapaIntro: 'Each shape is a card and each line a connection between ideas. Shapes grow with their connections. Tap a shape to open its card, or drag it to rearrange the map.',
+    descargarCv: 'Download the full PDF', formacion: 'Education', publicaciones: 'Publications and manuscripts', sinPubs: 'No writing has been submitted or published yet. Pieces appear here once a writing card reaches "in preparation" or beyond.', lineas: 'Research lines', docencia: 'Teaching and management', asesorias: 'Consulting', proyectos: 'Projects and tools',
+    temas: 'Issues I question', verCv: 'See CV', contacto: 'Contact',
+    prep: 'Manuscript in preparation', enviado: 'Manuscript submitted for publication', prensa: 'in press', sf: 'n.d.', ficha: 'Card', cargaError: 'The cards could not be loaded.', locale: 'en-GB' },
+  pt: { fichas: 'Fichas', observatorio: 'Observatório', mapa: 'Mapa', cv: 'Currículo', sobre: 'Sobre mim', inicio: 'Início', entrar: 'Entrar',
+    todo: 'Tudo', escritos: 'Escritos', investigacion: 'Pesquisa', practica: 'Prática', buscar: 'Buscar', buscarEn: 'Buscar nas fichas', filtrarSigno: 'Filtrar por signo', sinResultados: 'Nenhuma ficha corresponde a essa busca.',
+    pdf: 'Imprimir ou salvar em PDF', todas: 'Todas as fichas', noExiste: 'Não existe uma ficha com o código', despub: 'Talvez tenha sido despublicada.',
+    tipo: 'Tipo', anio: 'Ano', lugar: 'Lugar', estado: 'Estado', actualizada: 'Atualizada', pregunta: 'Pergunta', metodo: 'Método', fuentes: 'Fontes', invest: 'Pesquisa', referencia: 'Referência', conecta: 'Conecta com', citan: 'Citada por', etiquetas: 'Etiquetas', citar: 'Como citar esta ficha', abrir: 'Abrir', soloEs: 'Este texto está disponível apenas em espanhol.',
+    obsTitulo: 'Observatório de educação artística', obsIntro: 'Pesquisas sobre quem torna possível a educação artística no Chile e em que condições. Cada caso mostra sua pergunta, seu método, suas fontes e seu estado, para que qualquer pessoa possa verificar de onde vem cada afirmação.', todosCasos: 'Todos os casos', filtrarEstado: 'Filtrar por estado', sinEstado: 'sem estado',
+    mapaActores: 'Mapa de atores', lEstado: 'Estado', lInst: 'Instituições, privados e fundos', lPersonas: 'Pessoas', relIni: 'Passe o cursor ou toque em um ator para ver com quem se relaciona.', esquema: 'Esquema preliminar para discussão em oficina. Mostra relações, não magnitudes.',
+    mapaTitulo: 'Mapa de fichas', mapaIntro: 'Cada figura é uma ficha e cada linha, uma conexão entre ideias. O tamanho cresce com as conexões. Toque numa figura para abrir sua ficha, ou arraste-a para reorganizar o mapa.',
+    descargarCv: 'Baixar o PDF completo', formacion: 'Formação', publicaciones: 'Publicações e manuscritos', sinPubs: 'Ainda não há escritos submetidos ou publicados. Eles aparecem aqui quando uma ficha de escrito passa ao estado "em preparação" ou além.', lineas: 'Linhas de pesquisa', docencia: 'Docência e gestão', asesorias: 'Assessorias', proyectos: 'Projetos e ferramentas',
+    temas: 'Temas que problematizo', verCv: 'Ver currículo', contacto: 'Contato',
+    prep: 'Manuscrito em preparação', enviado: 'Manuscrito submetido para publicação', prensa: 'no prelo', sf: 's.d.', ficha: 'Ficha', cargaError: 'Não foi possível carregar as fichas.', locale: 'pt-BR' }
+};
+const TIPOS_N = {
+  escrito: { es: 'Escrito', en: 'Writing', pt: 'Escrito' }, investigacion: { es: 'Investigación', en: 'Research', pt: 'Pesquisa' },
+  observatorio: { es: 'Observatorio', en: 'Observatory', pt: 'Observatório' }, docencia: { es: 'Docencia y gestión', en: 'Teaching and management', pt: 'Docência e gestão' },
+  asesoria: { es: 'Asesoría', en: 'Consulting', pt: 'Assessoria' }, herramienta: { es: 'Herramienta', en: 'Tool', pt: 'Ferramenta' }, proyecto: { es: 'Proyecto', en: 'Project', pt: 'Projeto' }
+};
+const ESTADOS_N = {
+  'idea': { en: 'idea', pt: 'ideia' }, 'en curso': { en: 'in progress', pt: 'em andamento' }, 'en preparación': { en: 'in preparation', pt: 'em preparação' },
+  'enviado': { en: 'submitted', pt: 'submetido' }, 'en revisión': { en: 'under review', pt: 'em revisão' }, 'aceptado': { en: 'accepted', pt: 'aceito' },
+  'publicado': { en: 'published', pt: 'publicado' }, 'terminado': { en: 'finished', pt: 'concluído' }
+};
+const SIGNO = { escrito: 'punto', investigacion: 'linea', observatorio: 'triangulo', docencia: 'plano', asesoria: 'plano', herramienta: 'plano', proyecto: 'plano' };
+const COLORES = { magenta: ['#E5007D', '#FFFFFF'], cian: ['#009FE3', '#000000'], amarillo: ['#FFCC00', '#000000'], gris: ['#979A9B', '#000000'] };
+const EDITORIAL = ['en preparación', 'enviado', 'en revisión', 'aceptado', 'publicado'];
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app = document.getElementById('app'), portada = document.getElementById('portada');
+let fichas = [], perfil = {}, familia = 'todo', busqueda = '', filtroObs = 'todos';
+let lang = 'es';
+try { const g = localStorage.getItem('idioma'); if (I18N[g]) lang = g; } catch (e) {}
+const t = k => I18N[lang][k] ?? I18N.es[k] ?? k;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const parrafos = s => String(s || '').split(/\n\s*\n/).filter(p => p.trim()).map(p => `<p>${esc(p.trim()).replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>')}</p>`).join('');
+const ruta = p => String(p || '').replace(/^\//, '');
+const tipoDe = f => SIGNO[f.tipo] ? f.tipo : 'proyecto';
+const signoDe = f => SIGNO[tipoDe(f)];
+const nombreTipo = f => TIPOS_N[tipoDe(f)][lang];
+const estadoN = e => lang === 'es' || !ESTADOS_N[e] ? e : ESTADOS_N[e][lang];
+const campo = (f, k) => (lang !== 'es' && f[lang] && f[lang][k]) || f[k];
+const traducido = (f, k) => lang === 'es' || !!(f[lang] && f[lang][k]);
+const porId = id => fichas.find(f => String(f.id) === String(id));
+const fecha = d => { if (!d) return ''; const [a, m, dd] = String(d).split('-').map(Number); return dd ? new Date(a, m - 1, dd).toLocaleDateString(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' }) : esc(d); };
+const perf = k => (lang !== 'es' && perfil[lang] && perfil[lang][k]) || perfil[k];
+function hash(str) { let s = 0; for (const c of String(str)) s = (s * 31 + c.charCodeAt(0)) >>> 0; return s; }
+function colorDe(f) { const k = COLORES[f.color] ? f.color : Object.keys(COLORES)[hash(f.id) % 4]; return COLORES[k]; }
+const estiloColor = f => { const [c, tx] = colorDe(f); return `--fc:${c};--fct:${tx}`; };
+
+function signo(k, s = 16) {
+  const f = 'currentColor';
+  const fig = { punto: `<circle cx="5" cy="5" r="4.2" fill="${f}"/>`, linea: `<rect x="0" y="3.6" width="10" height="2.8" fill="${f}"/>`, plano: `<rect x=".8" y=".8" width="8.4" height="8.4" fill="${f}"/>`, triangulo: `<path d="M.6 .6H9.4V9.4Z" fill="#FFCC00" stroke="${f}" stroke-width=".8"/>` }[k] || '';
+  return `<svg class="signo" width="${s}" height="${s}" viewBox="0 0 10 10" aria-hidden="true">${fig}</svg>`;
 }
 
-nav.addEventListener('click', e => {
-  const b = e.target.closest('.nav-link');
-  if(b) show(b.dataset.id);
+/* Composición de punto, línea y plano para fichas sin foto, en el color de la ficha. */
+function composicion(f) {
+  let s = hash(String(f.id) + f.titulo);
+  const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const k = signoDe(f), W = 400, H = 300, m = 50, [col] = colorDe(f);
+  const px = Math.floor(r() * 5) * m + m, py = Math.floor(r() * 3) * m + m;
+  const plano = `<rect x="${Math.floor(r() * 4) * m}" y="${Math.floor(r() * 3) * m}" width="${m * (2 + Math.floor(r() * 3))}" height="${m * (2 + Math.floor(r() * 2))}" fill="${col}"/>`;
+  const linea = r() > 0.5 ? `<rect x="0" y="${Math.floor(r() * 5) * m + m - 6}" width="${W}" height="12" fill="#000"/>` : `<rect x="${Math.floor(r() * 7) * m + m - 6}" y="0" width="12" height="${H}" fill="#000"/>`;
+  const fig = { punto: `<circle cx="${px}" cy="${py}" r="${m * 0.7}" fill="#000"/>`, linea: `<rect x="${m}" y="${py - 14}" width="${W - 2 * m}" height="28" fill="#000"/>`, plano: `<rect x="${px - m}" y="${py - m}" width="${m * 2}" height="${m * 2}" fill="#000"/>`, triangulo: `<path d="M${px - m},${py - m}H${px + m}V${py + m}Z" fill="#FFCC00" stroke="#000" stroke-width="4"/>` }[k];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="var(--gris-claro)"/>${plano}${linea}${fig}</svg>`;
+}
+
+function tarjeta(f) {
+  const img = (f.imagenes || []).filter(Boolean)[0];
+  const meta = [f.anio, f.lugar].filter(Boolean).map(esc).join(', ');
+  return `<a class="ficha" href="#f-${esc(f.id)}" style="${estiloColor(f)}"><div class="img">${img ? `<img src="${esc(ruta(img))}" alt="" loading="lazy">` : composicion(f)}</div><div class="pie"><div class="fila"><span class="cod">${esc(f.id)}</span><span class="tipo">${signo(signoDe(f), 13)}${nombreTipo(f)}</span></div><h3>${esc(campo(f, 'titulo'))}</h3>${campo(f, 'resumen') ? `<p>${esc(campo(f, 'resumen'))}</p>` : ''}${meta ? `<p class="meta">${meta}</p>` : ''}</div></a>`;
+}
+const herramientas = (izq = '') => `<div class="herr"><span>${izq}</span><button class="pdf" data-pdf>${t('pdf')}</button></div>`;
+
+/* ---------- Logotipo ---------- */
+const G = '#979A9B', K = '#000';
+const PIEZAS = [
+  { d: 'M0 0H70V212H0Z', c: G }, { d: 'M0 212H70V282H0Z', c: K }, { d: 'M70 212H280V282H70Z', c: G },
+  { o: [245, 36, 35], c: K },
+  { d: 'M310 0H590V70H310Z', c: G }, { d: 'M310 70H380V282H310Z', c: G }, { d: 'M520 70H590V282H520Z', c: G }, { d: 'M380 142H520V212H380Z', c: G },
+  { d: 'M0 315H70V455H0Z', c: G }, { d: 'M210 315H280V455H210Z', c: G }, { d: 'M70 385H210V455H70Z', c: G }, { d: 'M140 455H210V595H140Z', c: G },
+  { o: [35, 562, 35], c: K },
+  { d: 'M310 315H590V385H310Z', c: G }, { d: 'M450 385H520V525H450Z', c: G }, { d: 'M310 525H520L590 595H310Z', c: G }, { d: 'M520 525H590V595Z', c: K }
+];
+function centro(p) { if (p.o) return [p.o[0], p.o[1]]; const n = p.d.match(/-?\d+/g).map(Number); const xs = [], ys = []; n.forEach((v, i) => (i % 2 ? ys : xs).push(v)); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; }
+function dibujarPiezas(svg, color) {
+  return svg.selectAll('g.pz').data(PIEZAS).join('g').attr('class', 'pz').each(function (p) {
+    const g = d3.select(this);
+    if (p.o) g.append('circle').attr('cx', p.o[0]).attr('cy', p.o[1]).attr('r', p.o[2]).attr('fill', color || p.c);
+    else g.append('path').attr('d', p.d).attr('fill', color || p.c).attr('stroke', color || p.c).attr('stroke-width', 1.2);
+  });
+}
+dibujarPiezas(d3.select('#logo-mini'), 'currentColor');
+function animarLogo() {
+  const svg = d3.select('#logo'), g = dibujarPiezas(svg);
+  const est = PIEZAS.map(p => ({ c: centro(p), x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0 }));
+  const poner = () => g.attr('transform', (p, i) => { const e = est[i]; return `translate(${e.x},${e.y}) rotate(${e.a},${e.c[0]},${e.c[1]})`; });
+  if (quieto) return;
+  est.forEach(e => { e.x0 = (Math.random() - 0.5) * 900; e.y0 = -500 - Math.random() * 600; e.a0 = (Math.random() - 0.5) * 220; e.x = e.x0; e.y = e.y0; e.a = e.a0; });
+  poner();
+  let inicio = null, puntero = null;
+  svg.on('pointermove', ev => { puntero = d3.pointer(ev); }).on('pointerleave', () => { puntero = null; });
+  const curva = d3.easeBackOut.overshoot(1.3);
+  d3.timer(ms => {
+    if (inicio === null) inicio = ms;
+    est.forEach((e, i) => {
+      const tt = Math.min(1, Math.max(0, (ms - inicio - i * 55) / 1300));
+      if (tt < 1) { const k = 1 - curva(tt); e.x = e.x0 * k; e.y = e.y0 * k; e.a = e.a0 * k; return; }
+      let tx = 0, ty = 0, ta = 0;
+      if (puntero) { const dx = e.c[0] - puntero[0], dy = e.c[1] - puntero[1], d = Math.hypot(dx, dy) || 1; const R = AJUSTES.logo.empuje; if (d < R) { const f = (R - d) * 0.55; tx = dx / d * f; ty = dy / d * f; ta = (dx > 0 ? 1 : -1) * f * 0.12; } }
+      e.vx = (e.vx + (tx - e.x) * 0.09) * 0.78; e.vy = (e.vy + (ty - e.y) * 0.09) * 0.78; e.va = (e.va + (ta - e.a) * 0.09) * 0.78;
+      e.x += e.vx; e.y += e.vy; e.a += e.va;
+    });
+    poner();
+  });
+}
+
+/* ---------- Partes fijas que cambian con el idioma ---------- */
+function marco() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(a => a.textContent = t(a.dataset.t));
+  document.querySelector('#nav .mini').setAttribute('aria-label', t('inicio'));
+  document.getElementById('nav-portada').innerHTML = `<a href="#fichas">${t('fichas')}</a>, <a href="#observatorio">${t('observatorio')}</a>, <a href="#sobre-mi">${t('sobre')}</a>`;
+  document.getElementById('linea').textContent = perf('linea') || '';
+  document.querySelectorAll('[data-idiomas]').forEach(c => { c.innerHTML = ['es', 'en', 'pt'].map(l => `<button data-l="${l}" aria-pressed="${lang === l}" lang="${l}">${l.toUpperCase()}</button>`).join(''); });
+  const correos = [perfil.correo, perfil.correo2].filter(Boolean);
+  document.getElementById('pie').innerHTML = `<span>${esc(perfil.nombre)}, ${esc(perfil.ciudad)}</span><span>${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join(' / ')}</span>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-l]');
+  if (b) { lang = b.dataset.l; try { localStorage.setItem('idioma', lang); } catch (x) {} marco(); enrutar(true); return; }
+  if (e.target.closest('[data-pdf]')) { try { print(); } catch (x) {} }
 });
 
-show('sobre-mi');
+/* ---------- Inicio: portada y fichas ---------- */
+const FAMILIAS = () => [['todo', t('todo'), null], ['punto', t('escritos'), 'punto'], ['linea', t('investigacion'), 'linea'], ['plano', t('practica'), 'plano'], ['triangulo', t('observatorio'), 'triangulo']];
+function inicio(irAFichas) {
+  portada.hidden = false;
+  const lista = fichas.filter(f => familia === 'todo' || signoDe(f) === familia)
+    .filter(f => !busqueda || [f.id, f.titulo, f.resumen, f.texto, f.lugar, f.en?.titulo, f.pt?.titulo, ...(f.etiquetas || [])].join(' ').toLowerCase().includes(busqueda.toLowerCase()));
+  app.innerHTML = `<section id="fichas-sec" aria-labelledby="t-fichas">
+    <div class="barra-fichas"><h2 id="t-fichas">${t('fichas')}</h2>
+      <div class="filtros" role="group" aria-label="${t('filtrarSigno')}">${FAMILIAS().map(([k, n, s]) => `<button data-f="${k}" aria-pressed="${familia === k}">${s ? signo(s, 13) : ''}${n}</button>`).join('')}</div>
+      <label class="sr" for="buscar">${t('buscarEn')}</label><input class="buscar" id="buscar" type="search" placeholder="${t('buscar')}" value="${esc(busqueda)}">
+    </div>
+    ${herramientas()}
+    <div class="grilla" style="margin-top:10px">${lista.map(tarjeta).join('') || `<p class="vacio">${t('sinResultados')}</p>`}</div>
+  </section>`;
+  app.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => { familia = b.dataset.f; inicio(); }));
+  const b = document.getElementById('buscar');
+  b.addEventListener('input', () => { busqueda = b.value; const pos = b.selectionStart; inicio(); const n = document.getElementById('buscar'); n.focus(); n.setSelectionRange(pos, pos); });
+  if (irAFichas) requestAnimationFrame(() => document.getElementById('fichas-sec').scrollIntoView());
+}
+
+/* ---------- Ficha ---------- */
+function apa(f) {
+  const p = f.publicacion || {}, a = esc(p.autores || perfil.autor_apa || perfil.nombre), ti = esc(f.titulo), an = esc(f.anio || t('sf'));
+  const medio = esc(p.medio), enlace = p.doi ? `https://doi.org/${esc(p.doi)}` : esc(p.enlace);
+  if (f.estado === 'publicado') return `${a} (${an}). ${ti}. ${medio ? `<i>${medio}</i>` : ''}${p.volumen ? `, <i>${esc(p.volumen)}</i>` : ''}${p.numero ? `(${esc(p.numero)})` : ''}${p.paginas ? `, ${esc(p.paginas)}` : ''}.${enlace ? ' ' + enlace : ''}`;
+  if (f.estado === 'aceptado') return `${a} (${t('prensa')}). ${ti}. ${medio ? `<i>${medio}</i>.` : ''}`;
+  if (f.estado === 'enviado' || f.estado === 'en revisión') return `${a} (${an}). <i>${ti}</i> [${t('enviado')}].`;
+  return `${a} (${an}). <i>${ti}</i> [${t('prep')}].`;
+}
+const filaEnlace = f => `<li><a href="#f-${esc(f.id)}">${signo(signoDe(f), 15)}<span class="cod">${esc(f.id)}</span><span>${esc(campo(f, 'titulo'))}</span></a></li>`;
+function vistaFicha(id) {
+  const f = porId(id);
+  if (!f) { app.innerHTML = `<div class="ficha-pag"><p style="padding-top:24px">${t('noExiste')} ${esc(id)}. ${t('despub')}</p><p><a href="#fichas">${t('todas')}</a></p></div>`; return; }
+  const salen = (f.conecta || []).map(porId).filter(Boolean);
+  const llegan = fichas.filter(x => (x.conecta || []).map(String).includes(String(f.id)) && !salen.includes(x));
+  const datos = [[t('tipo'), esc(nombreTipo(f))], [t('anio'), esc(f.anio)], [t('lugar'), esc(f.lugar)], [t('estado'), esc(estadoN(f.estado))], [t('actualizada'), fecha(f.actualizado)]].filter(d => d[1]);
+  const imgs = (f.imagenes || []).filter(Boolean), vis = f.visual && f.visual !== 'ninguno';
+  const obs = [[t('pregunta'), f.pregunta], [t('metodo'), f.metodo], [t('fuentes'), f.fuentes]].filter(d => d[1]);
+  const texto = campo(f, 'texto'), url = location.href.split('#')[0] + '#f-' + f.id;
+  const aviso = (texto && !traducido(f, 'texto')) || (obs.length && lang !== 'es') ? `<p class="aviso">${t('soloEs')}</p>` : '';
+  app.innerHTML = `<article class="ficha-pag" style="${estiloColor(f)}">
+    ${herramientas(`<a href="#fichas">${t('todas')}</a>`)}
+    <div class="fila" style="margin-top:8px"><span class="cod">${esc(f.id)}</span><span class="tipo">${signo(signoDe(f), 16)}${nombreTipo(f)}</span></div>
+    <h1>${esc(campo(f, 'titulo'))}</h1>
+    <dl class="tabla">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${vis ? '<div class="visual" id="visual"></div>' : `<div class="imagen-grande">${imgs[0] ? `<img src="${esc(ruta(imgs[0]))}" alt="">` : composicion(f)}</div>`}
+    ${imgs.length > (vis ? 0 : 1) ? `<div class="fotos">${imgs.slice(vis ? 0 : 1).map(i => `<img src="${esc(ruta(i))}" alt="" loading="lazy">`).join('')}</div>` : ''}
+    <div class="dos">
+      <div class="lectura">${aviso}${texto ? parrafos(texto) : `<p>${esc(campo(f, 'resumen'))}</p>`}${f.url ? `<p><a class="boton" href="${esc(f.url)}">${t('abrir')} ${esc(campo(f, 'titulo'))}</a></p>` : ''}</div>
+      <aside>
+        ${obs.length ? `<div class="bloque"><h2>${t('invest')}</h2><dl>${obs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
+        ${f.tipo === 'escrito' && EDITORIAL.includes(f.estado) ? `<div class="bloque"><h2>${t('referencia')}</h2><p class="apa">${apa(f)}</p></div>` : ''}
+        ${salen.length ? `<div class="bloque"><h2>${t('conecta')}</h2><ul class="enlaces">${salen.map(filaEnlace).join('')}</ul></div>` : ''}
+        ${llegan.length ? `<div class="bloque"><h2>${t('citan')}</h2><ul class="enlaces">${llegan.map(filaEnlace).join('')}</ul></div>` : ''}
+        ${(f.etiquetas || []).length ? `<div class="bloque"><h2>${t('etiquetas')}</h2><p style="margin:5px 0 0;font-size:14px">${f.etiquetas.map(esc).join(', ')}</p></div>` : ''}
+        <div class="bloque"><h2>${t('citar')}</h2><p class="apa">${esc(perfil.autor_apa || perfil.nombre)} (${esc(f.anio || t('sf'))}). <i>${esc(campo(f, 'titulo'))}</i> [${t('ficha')} ${esc(f.id)}]. ${esc(perfil.nombre)}. ${esc(url)}</p></div>
+      </aside>
+    </div>
+  </article>`;
+  if (f.visual === 'planos') planos(document.getElementById('visual'));
+  if (f.visual === 'actores') actores(document.getElementById('visual'));
+}
+
+/* ---------- Observatorio ---------- */
+function observatorio() {
+  const casos = fichas.filter(f => f.tipo === 'observatorio');
+  const estados = ['todos', ...new Set(casos.map(f => f.estado).filter(Boolean))];
+  const vis = casos.filter(f => filtroObs === 'todos' || f.estado === filtroObs);
+  const may = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  app.innerHTML = `${herramientas()}<div class="obs-banda">${signo('triangulo', 60)}<h1>${t('obsTitulo')}</h1><p>${t('obsIntro')}</p></div>
+    <div class="filtros" role="group" aria-label="${t('filtrarEstado')}" style="padding:12px 0">${estados.map(e => `<button data-e="${esc(e)}" aria-pressed="${filtroObs === e}">${e === 'todos' ? t('todosCasos') : esc(may(estadoN(e)))}</button>`).join('')}</div>
+    <div class="casos">${vis.map(f => `<article class="caso ${f.estado === 'en curso' ? '' : 'apagado'}"><div class="barra"></div><div class="dentro">
+      <div><p class="cod" style="margin:0 0 5px">${esc(f.id)}</p><h2><a href="#f-${esc(f.id)}">${esc(campo(f, 'titulo'))}</a></h2><p style="margin:0;color:var(--texto2);font-size:14px">${esc(campo(f, 'resumen'))}</p></div>
+      <dl class="tabla">
+        <div><dt>${t('estado')}</dt><dd>${esc(estadoN(f.estado) || t('sinEstado'))}</dd></div>
+        <div><dt>${t('actualizada')}</dt><dd>${fecha(f.actualizado)}</dd></div>
+        ${f.pregunta ? `<div class="entera"><dt>${t('pregunta')}</dt><dd>${esc(f.pregunta)}</dd></div>` : ''}
+        ${f.metodo ? `<div class="entera"><dt>${t('metodo')}</dt><dd>${esc(f.metodo)}</dd></div>` : ''}
+        ${f.fuentes ? `<div class="entera"><dt>${t('fuentes')}</dt><dd>${esc(f.fuentes)}</dd></div>` : ''}
+      </dl></div></article>`).join('')}</div>
+    ${lang !== 'es' ? `<p class="aviso" style="margin-top:-36px;margin-bottom:28px">${t('soloEs')}</p>` : ''}
+    <h2 class="titular" style="font-size:clamp(28px,3vw,42px);line-height:.9;margin:0 0 12px">${t('mapaActores')}</h2>
+    <div id="visual-obs"></div>`;
+  app.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => { filtroObs = b.dataset.e; observatorio(); }));
+  actores(document.getElementById('visual-obs'));
+}
+
+/* ---------- Sobre mí ---------- */
+function sobreMi() {
+  const temasEs = perfil.temas || [], temasL = (lang !== 'es' && perfil[lang] && perfil[lang].temas) || [];
+  const correos = [perfil.correo, perfil.correo2].filter(Boolean);
+  app.innerHTML = `<div class="sobre">${herramientas()}
+    <div class="cab"><h1>${t('sobre')}</h1><div class="lectura">${parrafos(perf('presentacion'))}
+      <p class="correos">${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join('')}${esc(perfil.ciudad)}</p><p><a class="boton" href="#cv">${t('verCv')}</a></p></div></div>
+    <h2 class="titular" style="font-size:clamp(24px,2.4vw,32px);margin:30px 0 0;padding-bottom:5px;border-bottom:var(--regla)">${t('temas')}</h2>
+    <ul class="temas">${temasEs.map((x, i) => { const tr = temasL[i] || {}; return `<li>${signo(x.signo, 52)}<h2>${esc(tr.tema || x.tema)}</h2><p>${esc(tr.pregunta || x.pregunta)}</p></li>`; }).join('')}</ul>
+  </div>`;
+}
+
+/* ---------- Currículum ---------- */
+function curriculum() {
+  const orden = (a, b) => String(b.anio || '').localeCompare(String(a.anio || ''));
+  const pubs = fichas.filter(f => f.tipo === 'escrito' && EDITORIAL.includes(f.estado)).sort((a, b) => EDITORIAL.indexOf(b.estado) - EDITORIAL.indexOf(a.estado) || orden(a, b));
+  const fila = f => `<li><span class="an">${esc(f.anio)}</span><span><a href="#f-${esc(f.id)}">${esc(campo(f, 'titulo'))}</a>${f.lugar ? `, ${esc(f.lugar)}` : ''}</span></li>`;
+  const bloque = (s, titulo, lista) => lista.length ? `<h2>${signo(s, 17)}${titulo}</h2><ol>${lista.sort(orden).map(fila).join('')}</ol>` : '';
+  const correos = [perfil.correo, perfil.correo2].filter(Boolean).map(esc).join(' / ');
+  app.innerHTML = `<div class="cv">${herramientas(perfil.cv_pdf ? `<a href="${esc(ruta(perfil.cv_pdf))}">${t('descargarCv')}</a>` : '')}
+    <h1>${esc(perfil.nombre)}</h1><p class="sub">${esc(perf('linea'))}${correos ? `<br>${correos}` : ''}</p>
+    ${(perfil.formacion || []).length ? `<h2>${t('formacion')}</h2><ol>${perfil.formacion.map(x => `<li><span class="an">${esc(x.anio)}</span><span>${esc(x.titulo)}${x.institucion ? `, ${esc(x.institucion)}` : ''}</span></li>`).join('')}</ol>` : ''}
+    <h2>${signo('punto', 17)}${t('publicaciones')}</h2>${pubs.length ? `<ol>${pubs.map(f => `<li class="apa">${apa(f)}</li>`).join('')}</ol>` : `<p style="color:var(--texto2);margin:8px 0 0;font-size:14px">${t('sinPubs')}</p>`}
+    ${bloque('linea', t('lineas'), fichas.filter(f => f.tipo === 'investigacion'))}
+    ${bloque('triangulo', t('observatorio'), fichas.filter(f => f.tipo === 'observatorio'))}
+    ${bloque('plano', t('docencia'), fichas.filter(f => f.tipo === 'docencia'))}
+    ${bloque('plano', t('asesorias'), fichas.filter(f => f.tipo === 'asesoria'))}
+    ${bloque('plano', t('proyectos'), fichas.filter(f => f.tipo === 'proyecto' || f.tipo === 'herramienta'))}
+  </div>`;
+}
+
+/* ---------- Mapa de fichas ---------- */
+function forma(k, r) {
+  if (k === 'punto') return d3.symbol(d3.symbolCircle, Math.PI * r * r)();
+  if (k === 'linea') return `M${-r * 1.6},${-r * 0.32}H${r * 1.6}V${r * 0.32}H${-r * 1.6}Z`;
+  if (k === 'triangulo') return `M${-r},${-r}H${r}V${r}Z`;
+  return `M${-r},${-r}H${r}V${r}H${-r}Z`;
+}
+function mapa() {
+  app.innerHTML = `<div class="ficha-pag">${herramientas()}<div class="dos" style="align-items:end;margin-bottom:16px"><h1 style="margin:10px 0 0">${t('mapaTitulo')}</h1><p class="lectura" style="margin:0;font-size:15px">${t('mapaIntro')}</p></div>
+    <svg id="mapa-svg" role="img" aria-label="${t('mapaTitulo')}"></svg>
+    <ul class="leyenda">${FAMILIAS().slice(1).map(([k, n, s]) => `<li>${signo(s, 15)}${n}</li>`).join('')}</ul></div>`;
+  const svg = d3.select('#mapa-svg'), w = svg.node().clientWidth, h = svg.node().clientHeight;
+  svg.attr('viewBox', `0 0 ${w} ${h}`);
+  const ret = svg.append('g').attr('stroke', 'var(--gris-claro)');
+  for (let x = 70; x < w; x += 70) ret.append('line').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', h);
+  for (let y = 70; y < h; y += 70) ret.append('line').attr('y1', y).attr('y2', y).attr('x1', 0).attr('x2', w);
+  const n = fichas.map(f => ({ id: String(f.id), f, k: signoDe(f) }));
+  const l = fichas.flatMap(f => (f.conecta || []).filter(c => porId(c)).map(c => ({ source: String(f.id), target: String(c) })));
+  const grado = d => l.filter(x => [x.source, x.target].some(y => (y.id || y) === d.id)).length;
+  n.forEach(d => d.r = (8 + grado(d) * 2.4) * AJUSTES.mapa.tamano);
+  const lineas = svg.append('g').selectAll('line').data(l).join('line').attr('stroke', 'currentColor').attr('stroke-width', AJUSTES.mapa.grosorLinea).attr('stroke-opacity', AJUSTES.mapa.opacidadLinea);
+  const g = svg.append('g').selectAll('a').data(n).join('a').attr('href', d => '#f-' + d.id).attr('aria-label', d => `${d.id}, ${campo(d.f, 'titulo')}`);
+  g.append('path').attr('d', d => forma(d.k, d.r)).attr('fill', d => d.k === 'triangulo' ? '#FFCC00' : d.k === 'plano' ? colorDe(d.f)[0] : 'currentColor').attr('stroke', d => d.k === 'triangulo' ? 'currentColor' : 'none').attr('stroke-width', 2).attr('fill-opacity', AJUSTES.mapa.opacidad).attr('stroke-opacity', AJUSTES.mapa.opacidad);
+  const et = g.append('text').attr('x', d => d.r * (d.k === 'linea' ? 1.6 : 1) + 8).attr('y', 4).attr('font-size', 12).attr('fill', 'currentColor');
+  et.append('tspan').attr('font-weight', 600).text(d => d.id + ' ');
+  et.append('tspan').text(d => { const s = campo(d.f, 'titulo'); return s.length > 32 ? s.slice(0, 30) + '…' : s; });
+  const cols = { punto: 0.22, linea: 0.42, plano: 0.62, triangulo: 0.8 };
+  const sim = d3.forceSimulation(n).force('link', d3.forceLink(l).id(d => d.id).distance(w < 600 ? 60 : 100).strength(0.4))
+    .force('charge', d3.forceManyBody().strength(w < 600 ? -170 : -340)).force('x', d3.forceX(d => w * (w < 600 ? 0.4 : cols[d.k])).strength(0.06)).force('y', d3.forceY(h / 2).strength(0.05))
+    .force('col', d3.forceCollide(d => d.r + 22)).on('tick', () => {
+      n.forEach(d => { d.x = Math.max(20, Math.min(w - (w < 600 ? 120 : 210), d.x)); d.y = Math.max(20, Math.min(h - 20, d.y)); });
+      lineas.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      g.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+  if (quieto) { sim.stop(); for (let i = 0; i < 300; i++) sim.tick(); sim.on('tick')(); }
+  g.call(d3.drag().clickDistance(4)
+    .on('start', (e, d) => { if (!e.active && !quieto) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
+    .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; if (quieto) { d.x = e.x; d.y = e.y; sim.on('tick')(); } })
+    .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+}
+
+/* ---------- Planos de inmanencia (Fontanille) ---------- */
+const PLANOS = {
+  es: [['Signos', 'Las unidades mínimas que alguien reconoce: un trazo, un color, un gesto que se repite en la sala.'], ['Textos-enunciados', 'Lo que se puede leer como un todo: el trabajo terminado, la guía, la rúbrica.'], ['Objetos y soportes', 'La materia donde el sentido queda inscrito: herramientas, papel, pantalla, mesa de trabajo.'], ['Escenas prácticas', 'La clase mientras ocurre: quién hace qué, con quién, con qué herramientas y en qué tiempo.'], ['Estrategias', 'Cómo se acomodan entre sí varias prácticas: el horario, la evaluación, las exigencias del establecimiento y del currículum.'], ['Formas de vida', 'Las maneras estables de ser docente que esas estrategias van sedimentando con los años.']],
+  en: [['Signs', 'The smallest units someone recognises: a stroke, a colour, a gesture repeated in the classroom.'], ['Texts-utterances', 'What can be read as a whole: the finished work, the worksheet, the rubric.'], ['Objects and supports', 'The matter in which meaning is inscribed: tools, paper, screen, work table.'], ['Practical scenes', 'The lesson as it happens: who does what, with whom, with which tools and in what time.'], ['Strategies', 'How several practices adjust to one another: the timetable, assessment, the demands of the school and the curriculum.'], ['Forms of life', 'The stable ways of being a teacher that those strategies sediment over the years.']],
+  pt: [['Signos', 'As unidades mínimas que alguém reconhece: um traço, uma cor, um gesto que se repete na sala.'], ['Textos-enunciados', 'O que pode ser lido como um todo: o trabalho terminado, o roteiro, a rubrica.'], ['Objetos e suportes', 'A matéria onde o sentido fica inscrito: ferramentas, papel, tela, mesa de trabalho.'], ['Cenas práticas', 'A aula enquanto acontece: quem faz o quê, com quem, com que ferramentas e em que tempo.'], ['Estratégias', 'Como várias práticas se ajustam entre si: o horário, a avaliação, as exigências da escola e do currículo.'], ['Formas de vida', 'Os modos estáveis de ser professor que essas estratégias vão sedimentando ao longo dos anos.']]
+};
+function planos(cont) {
+  const P = PLANOS[lang];
+  cont.innerHTML = `<svg id="planos-svg" style="display:block;width:100%" role="group" aria-label="${P.map(p => p[0]).join(', ')}"></svg><p id="plano-texto" aria-live="polite"></p>`;
+  const est = d3.select('#planos-svg'), txt = document.getElementById('plano-texto'), tono = d3.interpolateRgb('#D7D9D9', '#000');
+  let activo = 0, primera = true;
+  const mostrar = i => { activo = i; txt.innerHTML = `<strong>${P[i][0]}.</strong> ${P[i][1]}`; est.selectAll('g.pl path').attr('fill', (d, j) => j === i ? '#FFCC00' : tono(0.1 + j * 0.16)); est.selectAll('g.pl text').attr('fill', (d, j) => j === i || j < 3 ? '#000' : '#fff'); };
+  function dibujar() {
+    const w = est.node().clientWidth; if (!w) return;
+    const h = 38, gap = 3, H = P.length * (h + gap);
+    est.attr('viewBox', `0 0 ${w} ${H}`).attr('height', H).selectAll('*').remove();
+    const g = est.selectAll('g').data(P).join('g').attr('class', 'pl').attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => d[0]).style('cursor', 'pointer')
+      .on('click mouseenter focus', (e, d) => mostrar(P.indexOf(d)))
+      .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrar(P.indexOf(d)); } });
+    g.append('path').attr('d', (d, i) => { const y = H - (i + 1) * (h + gap), x = i * Math.min(26, w * 0.045); return `M${x},${y}H${w}V${y + h}H${x}Z`; })
+      .each(function (d, i) { if (primera && !quieto) d3.select(this).attr('transform', `translate(${-w},0)`).transition().delay(i * 140).duration(560).ease(d3.easeCubicOut).attr('transform', null); });
+    g.append('text').attr('x', (d, i) => i * Math.min(26, w * 0.045) + 12).attr('y', (d, i) => H - (i + 1) * (h + gap) + h / 2 + 6).attr('font-size', 18).attr('font-weight', 700).attr('font-family', '"Big Shoulders Display", sans-serif').text(d => d[0]);
+    primera = false; mostrar(activo);
+  }
+  dibujar(); new ResizeObserver(() => dibujar()).observe(cont);
+}
+
+/* ---------- Mapa de actores (Estado: plano, instituciones: punto, personas: triángulo) ---------- */
+const NODOS = [
+  { id: 'Mineduc', k: 0 }, { id: 'Ministerio de las Culturas', k: 0, en: 'Ministry of Cultures', pt: 'Ministério das Culturas' }, { id: 'SLEP y municipios', k: 0, en: 'Local education services and municipalities', pt: 'Serviços locais e municípios' },
+  { id: 'Sostenedores privados', k: 1, en: 'Private school operators', pt: 'Mantenedores privados' }, { id: 'Fondos concursables', k: 1, en: 'Competitive funds', pt: 'Fundos concursáveis' }, { id: 'Fundaciones', k: 1, en: 'Foundations', pt: 'Fundações' },
+  { id: 'Universidades formadoras', k: 1, en: 'Teacher-training universities', pt: 'Universidades formadoras' }, { id: 'Liceos artísticos', k: 1, en: 'Arts high schools', pt: 'Liceus artísticos' }, { id: 'Escuelas y liceos', k: 1, en: 'Schools', pt: 'Escolas' }, { id: 'Centros culturales', k: 1, en: 'Cultural centres', pt: 'Centros culturais' },
+  { id: 'Docentes de artes', k: 2, en: 'Arts teachers', pt: 'Professores de artes' }, { id: 'Artistas educadores', k: 2, en: 'Artist educators', pt: 'Artistas educadores' }, { id: 'Estudiantes', k: 2, en: 'Students', pt: 'Estudantes' }
+];
+const LAZOS = [
+  ['Mineduc', 'Escuelas y liceos', 'define el currículum y financia', 'sets the curriculum for and funds', 'define o currículo e financia'],
+  ['Mineduc', 'Liceos artísticos', 'reconoce y financia', 'recognises and funds', 'reconhece e financia'],
+  ['Mineduc', 'Ministerio de las Culturas', 'coordinan la política de educación artística con', 'coordinates arts education policy with', 'coordena a política de educação artística com'],
+  ['Ministerio de las Culturas', 'Fondos concursables', 'administra', 'manages', 'administra'],
+  ['Ministerio de las Culturas', 'Centros culturales', 'financia programas de', 'funds programmes of', 'financia programas de'],
+  ['Fondos concursables', 'Artistas educadores', 'financian proyectos por concurso de', 'fund competitive projects by', 'financiam projetos por concurso de'],
+  ['SLEP y municipios', 'Escuelas y liceos', 'administran', 'run', 'administram'], ['SLEP y municipios', 'Liceos artísticos', 'administran', 'run', 'administram'],
+  ['Sostenedores privados', 'Escuelas y liceos', 'administran', 'run', 'administram'], ['Sostenedores privados', 'Liceos artísticos', 'administran', 'run', 'administram'],
+  ['Escuelas y liceos', 'Docentes de artes', 'contratan', 'hire', 'contratam'], ['Liceos artísticos', 'Docentes de artes', 'contratan', 'hire', 'contratam'], ['Liceos artísticos', 'Artistas educadores', 'contratan', 'hire', 'contratam'],
+  ['Universidades formadoras', 'Docentes de artes', 'forman', 'train', 'formam'], ['Fundaciones', 'Liceos artísticos', 'financian o gestionan', 'fund or manage', 'financiam ou gerem'], ['Fundaciones', 'Centros culturales', 'financian o gestionan', 'fund or manage', 'financiam ou gerem'],
+  ['Docentes de artes', 'Estudiantes', 'enseñan a', 'teach', 'ensinam'], ['Artistas educadores', 'Estudiantes', 'enseñan a', 'teach', 'ensinam'], ['Centros culturales', 'Estudiantes', 'median para', 'mediate for', 'fazem mediação para']
+];
+const KA = ['plano', 'punto', 'triangulo'];
+function actores(cont) {
+  cont.innerHTML = `<svg id="actores" role="img" aria-label="${t('mapaActores')}"></svg>
+    <ul class="leyenda"><li>${signo('plano', 15)}${t('lEstado')}</li><li>${signo('punto', 15)}${t('lInst')}</li><li>${signo('triangulo', 15)}${t('lPersonas')}</li></ul>
+    <p id="relacion" aria-live="polite">${t('relIni')}</p><p class="nota">${t('esquema')}</p>`;
+  const red = d3.select('#actores'), rel = document.getElementById('relacion');
+  const nom = d => (lang !== 'es' && d[lang]) || d.id, li = lang === 'en' ? 3 : lang === 'pt' ? 4 : 2;
+  let sim;
+  function dibujar() {
+    const w = red.node().clientWidth, h = red.node().clientHeight; if (!w) return;
+    red.attr('viewBox', `0 0 ${w} ${h}`).selectAll('*').remove();
+    const n = NODOS.map(d => ({ ...d })), l = LAZOS.map(x => ({ source: x[0], target: x[1], r: x[li] }));
+    const angosto = w < 600;
+    const enlace = red.append('g').selectAll('path').data(l).join('path').attr('fill', 'none').attr('stroke', 'var(--gris)').attr('stroke-width', 1.1);
+    const g = red.append('g').selectAll('g').data(n).join('g').attr('tabindex', 0).attr('role', 'button').attr('aria-label', nom).style('cursor', 'grab');
+    g.append('path').attr('d', d => forma(KA[d.k], 12)).attr('fill', d => d.k === 2 ? '#FFCC00' : d.k === 1 ? '#E5007D' : 'currentColor').attr('stroke', 'currentColor').attr('stroke-width', d => d.k === 2 ? 2 : 0);
+    g.append('text').text(nom).attr('x', 20).attr('y', 5).attr('font-size', 13).attr('fill', 'currentColor');
+    const resaltar = d => {
+      const rr = l.filter(x => x.source.id === d.id || x.target.id === d.id);
+      enlace.attr('stroke', x => rr.includes(x) ? 'currentColor' : 'var(--gris-claro)').attr('stroke-width', x => rr.includes(x) ? 2.2 : 1);
+      g.style('opacity', x => x.id === d.id || rr.some(y => y.source.id === x.id || y.target.id === x.id) ? 1 : 0.28);
+      rel.textContent = rr.map(x => `${nom(x.source)} ${x.r} ${nom(x.target)}`).join('. ') + '.';
+    };
+    g.on('mouseenter focus click', (e, d) => resaltar(d)).on('mouseleave blur', () => { enlace.attr('stroke', 'var(--gris)').attr('stroke-width', 1.1); g.style('opacity', 1); });
+    if (sim) sim.stop();
+    sim = d3.forceSimulation(n)
+      .force('link', d3.forceLink(l).id(d => d.id).distance(angosto ? 60 : 110).strength(0.5))
+      .force('charge', d3.forceManyBody().strength(angosto ? -260 : -520))
+      .force('x', d3.forceX(d => w * [0.2, 0.47, 0.74][d.k]).strength(angosto ? 0.05 : 0.12))
+      .force('y', d3.forceY(h / 2).strength(0.08)).force('col', d3.forceCollide(36))
+      .on('tick', () => {
+        n.forEach(d => { d.x = Math.max(22, Math.min(w - (angosto ? 120 : 220), d.x)); d.y = Math.max(22, Math.min(h - 22, d.y)); });
+        enlace.attr('d', d => `M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`);
+        g.attr('transform', d => `translate(${d.x},${d.y})`);
+      });
+    if (quieto) { sim.stop(); for (let i = 0; i < 300; i++) sim.tick(); sim.on('tick')(); }
+    g.call(d3.drag()
+      .on('start', (e, d) => { if (!e.active && !quieto) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; if (quieto) { d.x = e.x; d.y = e.y; sim.on('tick')(); } })
+      .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+  }
+  dibujar();
+  let ancho = red.node().clientWidth;
+  new ResizeObserver(() => { const a = red.node().clientWidth; if (Math.abs(a - ancho) > 30) { ancho = a; dibujar(); } }).observe(red.node());
+}
+
+/* ---------- Rutas ---------- */
+function enrutar(mismoLugar) {
+  const h = decodeURIComponent((location.hash || '#inicio').slice(1));
+  document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const y = scrollY;
+  if (h === 'inicio' || h === 'fichas' || h === '') { inicio(h === 'fichas' && mismoLugar !== true); if (mismoLugar === true) scrollTo(0, y); return; }
+  portada.hidden = true;
+  if (h.startsWith('f-')) vistaFicha(h.slice(2));
+  else if (h === 'observatorio') observatorio();
+  else if (h === 'mapa') mapa();
+  else if (h === 'cv') curriculum();
+  else if (h === 'sobre-mi') sobreMi();
+  else { portada.hidden = false; inicio(); }
+  scrollTo(0, mismoLugar === true ? y : 0);
+}
+
+/* ---------- Carga ---------- */
+Promise.all([fetch('contenido/fichas.json').then(r => r.json()), fetch('contenido/perfil.json').then(r => r.json())])
+  .then(([f, p]) => {
+    fichas = (Array.isArray(f) ? f : f.fichas || []).filter(x => x && x.publicado !== false && x.id && x.titulo).map(x => ({ ...x, id: String(x.id).trim() }));
+    perfil = p || {};
+    document.getElementById('nombre').textContent = perfil.nombre || 'Roberto Layi';
+    marco();
+    addEventListener('hashchange', () => enrutar());
+    enrutar();
+    animarLogo();
+  })
+  .catch(() => { app.innerHTML = `<p style="padding:40px 0">${t('cargaError')}</p>`; });
+}
 </script>
 </body>
 </html>
