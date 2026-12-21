@@ -224,8 +224,15 @@ const AJUSTES = {
   mapa: {
     opacidad: 0.6,       // transparencia de las figuras del mapa de fichas: 1 = sólidas, 0.2 = muy leves
     tamano: 1,           // tamaño de las figuras: 1 = normal, 0.7 = más chicas, 1.4 = más grandes
-    grosorLinea: 1,      // grosor de las líneas entre fichas
-    opacidadLinea: 0.45  // transparencia de las líneas: 1 = negras, 0.2 = casi invisibles
+    grosorLinea: 0.8,    // grosor de las líneas entre fichas
+    colorLinea: '#979A9B', // color de las líneas entre fichas (gris del logo)
+    opacidadLinea: 0.9   // transparencia de las líneas: 1 = sólidas, 0.2 = casi invisibles
+  },
+  composicion: {
+    grosorLinea: 5,      // grosor de la línea que cruza las imágenes de las fichas sin foto
+    colorLinea: '#979A9B', // color de esa línea
+    grosorBarra: 16,     // grosor de la barra de las fichas de investigación
+    colorBarra: '#000000'  // color de esa barra
   },
   logo: {
     empuje: 170          // distancia a la que el cursor empuja las piezas del logo; 0 = no se mueven
@@ -315,8 +322,9 @@ function composicion(f) {
   const k = signoDe(f), W = 400, H = 300, m = 50, [col] = colorDe(f);
   const px = Math.floor(r() * 5) * m + m, py = Math.floor(r() * 3) * m + m;
   const plano = `<rect x="${Math.floor(r() * 4) * m}" y="${Math.floor(r() * 3) * m}" width="${m * (2 + Math.floor(r() * 3))}" height="${m * (2 + Math.floor(r() * 2))}" fill="${col}"/>`;
-  const linea = r() > 0.5 ? `<rect x="0" y="${Math.floor(r() * 5) * m + m - 6}" width="${W}" height="12" fill="#000"/>` : `<rect x="${Math.floor(r() * 7) * m + m - 6}" y="0" width="12" height="${H}" fill="#000"/>`;
-  const fig = { punto: `<circle cx="${px}" cy="${py}" r="${m * 0.7}" fill="#000"/>`, linea: `<rect x="${m}" y="${py - 14}" width="${W - 2 * m}" height="28" fill="#000"/>`, plano: `<rect x="${px - m}" y="${py - m}" width="${m * 2}" height="${m * 2}" fill="#000"/>`, triangulo: `<path d="M${px - m},${py - m}H${px + m}V${py + m}Z" fill="#FFCC00" stroke="#000" stroke-width="4"/>` }[k];
+  const C = AJUSTES.composicion, gl = C.grosorLinea, gb = C.grosorBarra;
+  const linea = r() > 0.5 ? `<rect x="0" y="${Math.floor(r() * 5) * m + m - gl / 2}" width="${W}" height="${gl}" fill="${C.colorLinea}"/>` : `<rect x="${Math.floor(r() * 7) * m + m - gl / 2}" y="0" width="${gl}" height="${H}" fill="${C.colorLinea}"/>`;
+  const fig = { punto: `<circle cx="${px}" cy="${py}" r="${m * 0.7}" fill="#000"/>`, linea: `<rect x="${m}" y="${py - gb / 2}" width="${W - 2 * m}" height="${gb}" fill="${C.colorBarra}"/>`, plano: `<rect x="${px - m}" y="${py - m}" width="${m * 2}" height="${m * 2}" fill="#000"/>`, triangulo: `<path d="M${px - m},${py - m}H${px + m}V${py + m}Z" fill="#FFCC00" stroke="#000" stroke-width="4"/>` }[k];
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="var(--gris-claro)"/>${plano}${linea}${fig}</svg>`;
 }
 
@@ -553,7 +561,7 @@ function mapa() {
   const l = fichas.flatMap(f => (f.conecta || []).filter(c => porId(c)).map(c => ({ source: String(f.id), target: String(c) })));
   const grado = d => l.filter(x => [x.source, x.target].some(y => (y.id || y) === d.id)).length;
   n.forEach(d => d.r = (8 + grado(d) * 2.4) * AJUSTES.mapa.tamano);
-  const lineas = svg.append('g').selectAll('line').data(l).join('line').attr('stroke', 'currentColor').attr('stroke-width', AJUSTES.mapa.grosorLinea).attr('stroke-opacity', AJUSTES.mapa.opacidadLinea);
+  const lineas = svg.append('g').selectAll('line').data(l).join('line').attr('stroke', AJUSTES.mapa.colorLinea).attr('stroke-width', AJUSTES.mapa.grosorLinea).attr('stroke-opacity', AJUSTES.mapa.opacidadLinea);
   const g = svg.append('g').selectAll('a').data(n).join('a').attr('href', d => '#f-' + d.id).attr('aria-label', d => `${d.id}, ${campo(d.f, 'titulo')}`);
   g.append('path').attr('d', d => forma(d.k, d.r)).attr('fill', d => d.k === 'triangulo' ? '#FFCC00' : d.k === 'plano' ? colorDe(d.f)[0] : 'currentColor').attr('stroke', d => d.k === 'triangulo' ? 'currentColor' : 'none').attr('stroke-width', 2).attr('fill-opacity', AJUSTES.mapa.opacidad).attr('stroke-opacity', AJUSTES.mapa.opacidad);
   const et = g.append('text').attr('x', d => d.r * (d.k === 'linea' ? 1.6 : 1) + 8).attr('y', 4).attr('font-size', 12).attr('fill', 'currentColor');
