@@ -141,8 +141,8 @@
     "anio": "2026",
     "lugar": "Chile",
     "estado": "en curso",
-    "resumen": "Un buscador de establecimientos por RBD para estudiar en qué condiciones se enseñan las artes.",
-    "texto": "El punto de partida del observatorio es un buscador de establecimientos por su Rol Base de Datos (RBD), armado con datos abiertos del Ministerio de Educación.",
+    "resumen": "Un mapa de lo que las bases públicas registran sobre la educación artística, y de los casilleros que nadie ha llenado.",
+    "texto": "El Estado tiene las coordenadas de casi todas las escuelas de Chile. No tiene, o no publica, en cuáles hay un taller de arte, quién lo sostiene ni con qué contrato.\n\nEste mapa junta veintiuna capas: escuelas, museos, bibliotecas, organizaciones comunitarias, horas de clase sin especialista. Donde no hay cifra, el casillero queda a la vista. Hay vacíos porque nadie contó, y otros porque todavía no los hemos buscado: el mapa los distingue.\n\nEs una versión 0.1. Si conoces un taller, una escuela o un registro que falta, escríbeme.",
     "imagenes": [
       "/fotos/foto8-screenshot-2026-12-26-at-11-51-08-am.jpg"
     ],
@@ -155,17 +155,18 @@
       "RBD"
     ],
     "visual": "ninguno",
-    "pregunta": "¿Cuántos establecimientos imparten artes, con qué dependencia, en qué territorios y con qué matrícula?",
-    "metodo": "Buscador por RBD y cruce de bases públicas.",
-    "fuentes": "Datos abiertos del Ministerio de Educación.",
+    "url": "https://robertolayi.art/mapa-ea/",
+    "pregunta": "¿Qué sabe el Estado sobre dónde y en qué condiciones se enseña arte, y qué deja sin contar?",
+    "metodo": "Cruce de registros públicos por región. Cada casillero indica si hay dato, si se buscó sin encontrarlo o si falta buscarlo.",
+    "fuentes": "Ministerio de Educación, Elige Educar, Ministerio de las Culturas, Registro de Museos de Chile, Data Cultura, OpenStreetMap.",
     "actualizado": "2026-12-20",
     "en": {
       "titulo": "Where art is taught in Chile",
-      "resumen": "A search tool for schools by their RBD code, to study the conditions in which the arts are taught."
+      "resumen": "A map of what public databases record about arts education, and of the boxes nobody has filled in."
     },
     "pt": {
       "titulo": "Onde se ensina arte no Chile",
-      "resumen": "Um buscador de escolas pelo código RBD para estudar em que condições as artes são ensinadas."
+      "resumen": "Um mapa do que as bases públicas registram sobre a educação artística, e das casas que ninguém preencheu."
     }
   },
   {
