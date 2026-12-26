@@ -143,6 +143,9 @@
     "estado": "en curso",
     "resumen": "Un buscador de establecimientos por RBD para estudiar en qué condiciones se enseñan las artes.",
     "texto": "El punto de partida del observatorio es un buscador de establecimientos por su Rol Base de Datos (RBD), armado con datos abiertos del Ministerio de Educación.",
+    "imagenes": [
+      "/fotos/foto8-screenshot-2026-12-26-at-11-51-08-am.jpg"
+    ],
     "conecta": [
       "2",
       "2b"
