@@ -215,6 +215,9 @@
     "estado": "en curso",
     "resumen": "Quién financia, quién administra, quién contrata y quién enseña arte.",
     "texto": "Un esquema para discutir en talleres con docentes: cada equipo puede dibujar su propio territorio y sus relaciones.",
+    "imagenes": [
+      "/fotos/foto9-f44ede50-c1f1-4f2d-9fd1-9cd226a34bad.jpg"
+    ],
     "conecta": [
       "2",
       "7"
@@ -247,6 +250,9 @@
     "lugar": "Chile",
     "estado": "idea",
     "resumen": "Un contraste entre lo que la política prometió y lo que ocurrió.",
+    "imagenes": [
+      "/fotos/foto26-img-3021.jpg"
+    ],
     "conecta": [
       "2"
     ],
