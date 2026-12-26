@@ -176,6 +176,9 @@
     "estado": "en curso",
     "resumen": "Un inventario de lo que nadie registra sobre la educación artística.",
     "texto": "Los vacíos de información también son datos: muestran qué se considera importante y qué no.",
+    "imagenes": [
+      "/fotos/foto6-screenshot-2026-12-26-at-11-41-42-am.jpg"
+    ],
     "conecta": [
       "2",
       "2a"
