@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23FFCC00'/%3E%3Cpath d='M2 2h6v6z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* Sistema: punto, línea y plano (Kandinsky, Bauhaus). Gris y negro del logotipo, amarillo de señalética, y magenta y cian para las fichas. Esquinas rectas, líneas finas. */
 :root{color-scheme:light dark;--papel:light-dark(#FFFFFF,#0E0E0E);--tinta:light-dark(#000000,#F2F2F2);--gris:#979A9B;--gris-claro:light-dark(#ECEDED,#232424);--texto2:light-dark(#4D5052,#B9BCBD);--amarillo:#FFCC00;--rojo:#E2001A;--regla:1px solid var(--tinta)}
@@ -19,7 +19,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font:400 15px/1.55 Arch
 a{color:inherit}
 button,input{font:inherit;color:inherit;border-radius:0}
 :focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
-h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-weight:800;letter-spacing:.005em}
+h1,h2,h3,.titular{font-family:"Saira Semi Condensed",Archivo,sans-serif;font-weight:600;letter-spacing:-.01em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ancho{max-width:1440px;margin:0 auto;padding:0 clamp(12px,2.5vw,28px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -31,8 +31,8 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 /* Portada */
 .portada{background:var(--amarillo);color:#000;min-height:100svh;display:grid}
 .portada .ancho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:20px 40px;padding-top:clamp(14px,2vw,24px);padding-bottom:clamp(18px,2.6vw,30px);width:100%}
-.portada .idiomas{grid-column:1/-1;justify-self:end}
-.portada h1{grid-column:1;grid-row:2;align-self:end;font-size:clamp(58px,9.6vw,156px);line-height:.84;margin:0}
+.portada .idiomas{grid-column:1/-1;justify-self:end;align-self:start}
+.portada h1{grid-column:1;grid-row:2;align-self:end;font-size:clamp(48px,7.9vw,128px);line-height:.92;margin:0}
 .portada .logo{grid-column:2;grid-row:2/4;align-self:center;justify-self:end;width:min(100%,52vh);touch-action:pan-y}
 .portada .logo svg{display:block;width:100%;height:auto;overflow:visible}
 .portada .bajo{grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px;border-top:2px solid #000;padding-top:10px}
@@ -60,7 +60,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 /* Cabecera en grilla con reglas verticales, a la manera de Mercati Culturali Pordenone. */
 .cabecera{position:sticky;top:0;z-index:10;background:var(--papel)}
 .cabecera .ancho{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr)) auto;border-bottom:var(--regla)}
-.cabecera a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:clamp(16px,1.45vw,21px);border-right:var(--regla);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cabecera a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-family:"Saira Semi Condensed",sans-serif;font-weight:600;font-size:clamp(14px,1.25vw,18px);border-right:var(--regla);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cabecera a:first-child{padding-left:0}
 .cabecera a:hover,.cabecera a[aria-current]{background:var(--tinta);color:var(--papel)}
 .cabecera .mini{width:42px;padding-right:12px;color:var(--rojo)}
@@ -86,7 +86,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 
 <style>
 /* Herramientas comunes */
-.herr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding-top:14px}
+.herr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:14px 0 10px}
 .pdf{border:1px solid var(--tinta);background:none;padding:4px 10px;min-height:32px;cursor:pointer;font-size:13px}
 .pdf:hover{background:var(--amarillo);color:#000;border-color:#000}
 .signo{display:inline-block;flex:none;vertical-align:middle}
@@ -99,7 +99,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 <style>
 /* Fichas: cada una con su color, como los avisos de Mercati */
 .barra-fichas{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,16rem);align-items:stretch;border-bottom:var(--regla);margin-top:clamp(18px,3vw,32px)}
-.barra-fichas h2{font-size:clamp(32px,4vw,48px);line-height:.9;margin:0;padding:0 18px 6px 0;border-right:var(--regla)}
+.barra-fichas h2{font-size:clamp(28px,3.4vw,42px);line-height:1.05;margin:0;padding:0 18px 6px 0;border-right:var(--regla)}
 .filtros{display:flex;flex-wrap:wrap;align-items:end;padding:0 0 0 10px}
 .filtros button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:0;background:none;cursor:pointer;font-size:14px}
 .filtros button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
@@ -118,7 +118,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 .fila{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-bottom:6px}
 .cod{font-weight:600;font-variant-numeric:tabular-nums}
 .tipo{display:inline-flex;align-items:center;gap:6px}
-.ficha h3{font-size:clamp(20px,1.6vw,24px);line-height:1;margin:0 0 7px;font-weight:700}
+.ficha h3{font-size:clamp(18px,1.4vw,21px);line-height:1.15;margin:0 0 7px;font-weight:600}
 .ficha p{margin:0;font-size:14px;line-height:1.45;color:var(--texto2)}
 .ficha .meta{margin-top:8px;font-size:13px}
 .vacio{padding:20px 14px;grid-column:1/-1;border-right:var(--regla);border-bottom:var(--regla)}
@@ -127,7 +127,8 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 <style>
 /* Página de ficha */
 .ficha-pag .fila{font-size:14px;border-bottom:var(--regla);padding:10px 0 8px;margin:0}
-.ficha-pag h1{font-size:clamp(36px,5vw,76px);line-height:.88;margin:16px 0 20px;max-width:18ch;font-weight:800}
+.ficha-pag h1{font-size:clamp(30px,3.7vw,54px);line-height:1.12;margin:22px 0 26px;font-weight:600;text-wrap:balance}
+.ficha-pag h1 .parte{display:block}
 .tabla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:var(--regla);border-left:var(--regla);margin:0 0 24px}
 .tabla div{padding:7px 10px 9px;border-right:var(--regla);border-bottom:var(--regla)}
 .tabla dt{font-size:12px;color:var(--texto2)}
@@ -138,10 +139,14 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 .lectura p{margin:0 0 1em}
 .imagen-grande{border:var(--regla);border-left:10px solid var(--fc);margin-bottom:24px;background:var(--gris-claro)}
 .imagen-grande img,.imagen-grande svg{display:block;width:100%;max-height:62vh;object-fit:cover}
+.imagen-grande img.vertical{width:auto;height:auto;max-width:100%;object-fit:contain}
+.imagen-grande:has(img.vertical){width:fit-content;max-width:100%}
+.lectura,.apa{overflow-wrap:anywhere}
+@media(max-width:760px){.cabecera nav a{padding:0 8px;font-size:14px}}
 .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:-10px 0 24px}
 .fotos img{width:100%;display:block;border:var(--regla)}
 .bloque{border-top:var(--regla);margin-bottom:22px}
-.bloque h2{font-size:20px;margin:7px 0 5px;font-weight:700}
+.bloque h2{font-size:18px;margin:7px 0 5px;font-weight:600}
 .bloque dl{margin:0}.bloque dt{font-size:12px;color:var(--texto2);margin-top:9px}.bloque dd{margin:2px 0 0;font-size:14px}
 .enlaces{list-style:none;margin:0;padding:0}
 .enlaces a{display:grid;grid-template-columns:20px 3rem minmax(0,1fr);gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--gris);text-decoration:none;font-size:14px}
@@ -153,7 +158,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 <style>
 /* Observatorio: señalética amarilla */
 .obs-banda{background:var(--amarillo);color:#000;margin:14px calc(-1 * clamp(12px,2.5vw,28px)) 0;padding:clamp(20px,3vw,36px) clamp(12px,2.5vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px clamp(18px,3.5vw,40px);align-items:end;border-bottom:2px solid #000}
-.obs-banda h1{font-size:clamp(36px,4.8vw,72px);line-height:.88;margin:0}
+.obs-banda h1{font-size:clamp(30px,3.9vw,58px);line-height:1.08;margin:0}
 .obs-banda p{margin:0;font-size:15px;max-width:52ch}
 @media(max-width:900px){.obs-banda{grid-template-columns:auto 1fr}.obs-banda p{grid-column:1/-1}}
 .casos{border-top:var(--regla);margin-bottom:48px}
@@ -162,7 +167,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 .caso.apagado .barra{background:var(--gris)}
 .caso .dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 24px;padding:12px 0 14px 14px}
 @media(max-width:900px){.caso .dentro{grid-template-columns:1fr}}
-.caso h2{font-size:clamp(24px,2.3vw,32px);line-height:.94;margin:0 0 8px}
+.caso h2{font-size:clamp(21px,1.9vw,27px);line-height:1.12;margin:0 0 8px}
 .caso h2 a{text-decoration:none}.caso h2 a:hover{text-decoration:underline}
 .caso .tabla{margin:0}
 .caso .tabla .entera{grid-column:1/-1}
@@ -177,9 +182,9 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 <style>
 /* Currículum y Sobre mí */
 .cv{max-width:860px}
-.cv h1,.sobre h1,.ficha-pag h1.grande{font-size:clamp(40px,5.4vw,76px);line-height:.88;margin:16px 0 0}
+.cv h1,.sobre h1,.ficha-pag h1.grande{font-size:clamp(32px,4.4vw,62px);line-height:1.08;margin:16px 0 0}
 .cv .sub{margin:8px 0 0;font-size:16px}
-.cv h2{font-size:22px;font-weight:700;margin:32px 0 0;padding-bottom:4px;border-bottom:var(--regla);display:flex;align-items:center;gap:9px}
+.cv h2{font-size:20px;font-weight:600;margin:32px 0 0;padding-bottom:4px;border-bottom:var(--regla);display:flex;align-items:center;gap:9px}
 .cv ol{list-style:none;margin:0;padding:0}
 .cv li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:4px 16px;padding:7px 0;border-bottom:1px solid var(--gris);font-size:14px}
 .cv li .an{font-variant-numeric:tabular-nums;color:var(--texto2)}
@@ -189,7 +194,7 @@ h1,h2,h3,.titular{font-family:"Big Shoulders Display",Archivo,sans-serif;font-we
 @media(max-width:900px){.sobre .cab{grid-template-columns:1fr}}
 .temas{list-style:none;margin:0;padding:0}
 .temas li{display:grid;grid-template-columns:clamp(40px,5vw,72px) minmax(0,1fr) minmax(0,1fr);gap:8px clamp(14px,2.6vw,36px);align-items:center;padding:14px 0;border-bottom:var(--regla)}
-.temas h2{font-size:clamp(24px,2.6vw,38px);line-height:.92;margin:0}
+.temas h2{font-size:clamp(21px,2.1vw,31px);line-height:1.1;margin:0}
 .temas p{margin:0;font-size:16px;line-height:1.45}
 @media(max-width:760px){.temas li{grid-template-columns:40px minmax(0,1fr)}.temas p{grid-column:2}}
 .correos a{display:block}
@@ -425,6 +430,8 @@ function apa(f) {
   return `${a} (${an}). <i>${ti}</i> [${t('prep')}].`;
 }
 const filaEnlace = f => `<li><a href="#f-${esc(f.id)}">${signo(signoDe(f), 15)}<span class="cod">${esc(f.id)}</span><span>${esc(campo(f, 'titulo'))}</span></a></li>`;
+// Un título con dos puntos se corta siempre después de ellos.
+const tituloPartido = s => { const i = String(s).indexOf(': '); return i < 0 ? esc(s) : `<span class="parte">${esc(s.slice(0, i + 1))}</span> <span class="parte">${esc(s.slice(i + 2))}</span>`; };
 function vistaFicha(id) {
   const f = porId(id);
   if (!f) { app.innerHTML = `<div class="ficha-pag"><p style="padding-top:24px">${t('noExiste')} ${esc(id)}. ${t('despub')}</p><p><a href="#fichas">${t('todas')}</a></p></div>`; return; }
@@ -438,9 +445,9 @@ function vistaFicha(id) {
   app.innerHTML = `<article class="ficha-pag" style="${estiloColor(f)}">
     ${herramientas(`<a href="#fichas">${t('todas')}</a>`)}
     <div class="fila" style="margin-top:8px"><span class="cod">${esc(f.id)}</span><span class="tipo">${signo(signoDe(f), 16)}${nombreTipo(f)}</span></div>
-    <h1>${esc(campo(f, 'titulo'))}</h1>
+    <h1>${tituloPartido(campo(f, 'titulo'))}</h1>
     <dl class="tabla">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${vis ? '<div class="visual" id="visual"></div>' : `<div class="imagen-grande">${imgs[0] ? `<img src="${esc(ruta(imgs[0]))}" alt="">` : composicion(f)}</div>`}
+    ${vis ? '<div class="visual" id="visual"></div>' : `<div class="imagen-grande">${imgs[0] ? `<img src="${esc(ruta(imgs[0]))}" alt="" onload="this.classList.toggle('vertical',this.naturalHeight>this.naturalWidth)">` : composicion(f)}</div>`}
     ${imgs.length > (vis ? 0 : 1) ? `<div class="fotos">${imgs.slice(vis ? 0 : 1).map(i => `<img src="${esc(ruta(i))}" alt="" loading="lazy">`).join('')}</div>` : ''}
     <div class="dos">
       <div class="lectura">${aviso}${texto ? parrafos(texto) : `<p>${esc(campo(f, 'resumen'))}</p>`}${f.url ? `<p><a class="boton" href="${esc(f.url)}">${t('abrir')} ${esc(campo(f, 'titulo'))}</a></p>` : ''}</div>
@@ -476,7 +483,7 @@ function observatorio() {
         ${f.fuentes ? `<div class="entera"><dt>${t('fuentes')}</dt><dd>${esc(f.fuentes)}</dd></div>` : ''}
       </dl></div></article>`).join('')}</div>
     ${lang !== 'es' ? `<p class="aviso" style="margin-top:-36px;margin-bottom:28px">${t('soloEs')}</p>` : ''}
-    <h2 class="titular" style="font-size:clamp(28px,3vw,42px);line-height:.9;margin:0 0 12px">${t('mapaActores')}</h2>
+    <h2 class="titular" style="font-size:clamp(24px,2.5vw,35px);line-height:1.08;margin:0 0 12px">${t('mapaActores')}</h2>
     <div id="visual-obs"></div>`;
   app.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => { filtroObs = b.dataset.e; observatorio(); }));
   actores(document.getElementById('visual-obs'));
@@ -526,11 +533,11 @@ function curriculum() {
   const pubs = fichas.filter(f => f.tipo === 'escrito' && EDITORIAL.includes(f.estado)).sort((a, b) => EDITORIAL.indexOf(b.estado) - EDITORIAL.indexOf(a.estado) || orden(a, b));
   const fila = f => `<li><span class="an">${esc(f.anio)}</span><span><a href="#f-${esc(f.id)}">${esc(campo(f, 'titulo'))}</a>${f.lugar ? `, ${esc(f.lugar)}` : ''}</span></li>`;
   const bloque = (s, titulo, lista) => lista.length ? `<h2>${signo(s, 17)}${titulo}</h2><ol>${lista.sort(orden).map(fila).join('')}</ol>` : '';
-  const correos = [perfil.correo, perfil.correo2].filter(Boolean).map(esc).join(' / ');
+  const correos = [perfil.correo, perfil.correo2].filter(Boolean).map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join(' / ');
   app.innerHTML = `<div class="cv">${herramientas(perfil.cv_pdf ? `<a href="${esc(ruta(perfil.cv_pdf))}">${t('descargarCv')}</a>` : '')}
     <h1>${esc(perfil.nombre)}</h1><p class="sub">${esc(perf('linea'))}${correos ? `<br>${correos}` : ''}</p>
     ${(perfil.formacion || []).length ? `<h2>${t('formacion')}</h2><ol>${perfil.formacion.map(x => `<li><span class="an">${esc(x.anio)}</span><span>${esc(x.titulo)}${x.institucion ? `, ${esc(x.institucion)}` : ''}</span></li>`).join('')}</ol>` : ''}
-    <h2>${signo('punto', 17)}${t('publicaciones')}</h2>${pubs.length ? `<ol>${pubs.map(f => `<li class="apa">${apa(f)}</li>`).join('')}</ol>` : `<p style="color:var(--texto2);margin:8px 0 0;font-size:14px">${t('sinPubs')}</p>`}
+    ${pubs.length ? `<h2>${signo('punto', 17)}${t('publicaciones')}</h2><ol>${pubs.map(f => `<li class="apa">${apa(f)}</li>`).join('')}</ol>` : ''}
     ${bloque('linea', t('lineas'), fichas.filter(f => f.tipo === 'investigacion'))}
     ${bloque('triangulo', t('observatorio'), fichas.filter(f => f.tipo === 'observatorio'))}
     ${bloque('plano', t('docencia'), fichas.filter(f => f.tipo === 'docencia'))}
@@ -603,7 +610,7 @@ function planos(cont) {
       .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrar(P.indexOf(d)); } });
     g.append('path').attr('d', (d, i) => { const y = H - (i + 1) * (h + gap), x = i * Math.min(26, w * 0.045); return `M${x},${y}H${w}V${y + h}H${x}Z`; })
       .each(function (d, i) { if (primera && !quieto) d3.select(this).attr('transform', `translate(${-w},0)`).transition().delay(i * 140).duration(560).ease(d3.easeCubicOut).attr('transform', null); });
-    g.append('text').attr('x', (d, i) => i * Math.min(26, w * 0.045) + 12).attr('y', (d, i) => H - (i + 1) * (h + gap) + h / 2 + 6).attr('font-size', 18).attr('font-weight', 700).attr('font-family', '"Big Shoulders Display", sans-serif').text(d => d[0]);
+    g.append('text').attr('x', (d, i) => i * Math.min(26, w * 0.045) + 12).attr('y', (d, i) => H - (i + 1) * (h + gap) + h / 2 + 6).attr('font-size', 18).attr('font-weight', 700).attr('font-family', '"Saira Semi Condensed", sans-serif').text(d => d[0]);
     primera = false; mostrar(activo);
   }
   dibujar(); new ResizeObserver(() => dibujar()).observe(cont);
