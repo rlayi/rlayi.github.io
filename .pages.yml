@@ -166,6 +166,8 @@ content:
           - { name: tema, label: Tema, type: string }
           - { name: pregunta, label: Pregunta que lo problematiza, type: text }
       - { name: oficina, label: Texto de la Oficina (asesoría), type: text }
+      - { name: observatorio_breve, label: Observatorio - presentación breve, type: text }
+      - { name: observatorio, label: Observatorio - lineamientos (desplegable), type: text }
       - { name: autor_apa, label: "Tu nombre en formato APA (por ejemplo: Layi, R.)", type: string }
       - { name: correo, label: Correo de contacto, type: string }
       - { name: correo2, label: Segundo correo, type: string }
