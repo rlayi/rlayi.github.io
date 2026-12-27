@@ -79,3 +79,11 @@ Cada página tiene un botón pequeño, **Imprimir o guardar en PDF**. En el cuad
 ## 12. Dominio propio (cuando quieras)
 
 Compra el dominio (por ejemplo `robertolayi.art`). En GitHub, **Settings → Pages → Custom domain**, escribe el dominio y guarda. Luego, en el panel del dominio, crea los registros DNS que indica la ayuda de GitHub Pages ("Managing a custom domain").
+
+## 13. Subir un documento en PDF
+
+En la ficha, usa el campo **Documento en PDF**. Al guardar aparece el botón "Descargar documento (PDF)". El archivo queda público, también en el historial de GitHub.
+
+## 14. Formulario de contacto
+
+Está en la Oficina y envía los mensajes por Formspree a tu correo. El enlace se cambia en **Perfil y currículum**. Si lo dejas vacío, el formulario abre el programa de correo de quien escribe.

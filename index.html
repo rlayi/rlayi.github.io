@@ -92,6 +92,11 @@ h1,h2,h3,.titular{font-family:"Saira Semi Condensed",Archivo,sans-serif;font-wei
 .signo{display:inline-block;flex:none;vertical-align:middle}
 .boton{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:500;border:0;cursor:pointer;font-size:14px}
 .boton:hover{background:var(--amarillo);color:#000}
+.contacto{border-top:var(--regla);padding:18px 0 36px}.contacto h2{margin:0 0 16px}.contacto form{max-width:680px;display:grid;gap:16px}
+.contacto .par{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.contacto .par{grid-template-columns:1fr}}
+.contacto label{display:grid;gap:5px;font-size:14px;font-weight:500}.contacto input,.contacto select,.contacto textarea{font:inherit;font-size:16px;font-weight:400;color:inherit;background:none;border:1px solid currentColor;border-radius:0;padding:9px 10px;min-height:44px;width:100%;box-sizing:border-box}
+.contacto :focus-visible{outline:3px solid var(--amarillo);outline-offset:1px}.contacto .nota,.contacto .res{margin:0;font-size:14px}.contacto .boton{justify-self:start}.contacto .trampa{position:absolute;left:-9999px;width:1px}
+@media print{.contacto{display:none}}
 .nota{font-size:13px;color:var(--texto2);margin:8px 0 0}
 .aviso{font-size:13px;color:var(--texto2);font-style:italic}
 </style>
@@ -248,7 +253,7 @@ const AJUSTES = {
 
 /* ---------- Textos de la interfaz en tres idiomas ---------- */
 const I18N = {
-  es: { taller: 'Taller', oficina: 'Oficina', tallerIntro: 'Cursos, talleres, recursos y ensayos de materiales para llevar al aula. Todo lo que aparece aquí se puede usar y compartir libremente.', cursos: 'Cursos y talleres', recursos: 'Recursos y herramientas', materialidades: 'Materialidades', vacioSec: 'Esta sección se está armando.', oficinaTitulo: 'Oficina', escribeme: 'Escríbeme', asesoriasHechas: 'Asesorías realizadas', verMapa: 'Ver mapa de fichas', masSobre: 'Currículum y mapa', fichas: 'Fichas', observatorio: 'Observatorio', mapa: 'Mapa', cv: 'Currículum', sobre: 'Sobre mí', inicio: 'Inicio', entrar: 'Entrar',
+  es: { documentoPdf: 'Descargar documento (PDF)', fTitulo: 'Formulario de contacto', fNombre: 'Nombre', fCorreo: 'Tu correo', fMotivo: 'Motivo', fMotivos: ['Observatorio', 'Asesoría', 'Cursos y talleres', 'Otro'], fMensaje: 'Mensaje', fEnviar: 'Enviar', fEnviando: 'Enviando…', fOk: 'Mensaje enviado. Te responderé por correo.', fError: 'No se pudo enviar. Escríbeme directamente al correo de esta página.', fMail: 'Se abrirá tu programa de correo con el mensaje listo para enviar.', fPriv: 'Uso estos datos solo para responderte. No incluyas nombres de estudiantes ni información delicada de otras personas.', taller: 'Taller', oficina: 'Oficina', tallerIntro: 'Cursos, talleres, recursos y ensayos de materiales para llevar al aula. Todo lo que aparece aquí se puede usar y compartir libremente.', cursos: 'Cursos y talleres', recursos: 'Recursos y herramientas', materialidades: 'Materialidades', vacioSec: 'Esta sección se está armando.', oficinaTitulo: 'Oficina', escribeme: 'Escríbeme', asesoriasHechas: 'Asesorías realizadas', verMapa: 'Ver mapa de fichas', masSobre: 'Currículum y mapa', fichas: 'Fichas', observatorio: 'Observatorio', mapa: 'Mapa', cv: 'Currículum', sobre: 'Sobre mí', inicio: 'Inicio', entrar: 'Entrar',
     todo: 'Todo', escritos: 'Escritos', investigacion: 'Investigación', practica: 'Práctica', buscar: 'Buscar', buscarEn: 'Buscar en las fichas', filtrarSigno: 'Filtrar por signo', sinResultados: 'No hay fichas con esa búsqueda.',
     pdf: 'Imprimir o guardar en PDF', todas: 'Todas las fichas', noExiste: 'No existe una ficha con el código', despub: 'Puede que se haya despublicado.',
     tipo: 'Tipo', anio: 'Año', lugar: 'Lugar', estado: 'Estado', actualizada: 'Actualizada', pregunta: 'Pregunta', metodo: 'Método', fuentes: 'Fuentes', invest: 'Investigación', referencia: 'Referencia', conecta: 'Conecta con', citan: 'La citan', etiquetas: 'Palabras clave', citar: 'Cómo citar esta ficha', abrir: 'Abrir', soloEs: 'Este texto está disponible solo en español.',
@@ -258,7 +263,7 @@ const I18N = {
     descargarCv: 'Descargar el PDF completo', formacion: 'Formación', publicaciones: 'Publicaciones y manuscritos', sinPubs: 'Aún no hay escritos enviados o publicados. Aparecen aquí cuando una ficha de tipo escrito pasa a estado "en preparación" o más.', lineas: 'Líneas de investigación', docencia: 'Docencia y gestión', asesorias: 'Asesorías', proyectos: 'Proyectos y herramientas',
     temas: 'Temas que problematizo', verCv: 'Ver currículum', contacto: 'Contacto',
     prep: 'Manuscrito en preparación', enviado: 'Manuscrito enviado para publicación', prensa: 'en prensa', sf: 's. f.', ficha: 'Ficha', cargaError: 'No se pudieron cargar las fichas. Revisa que existan los archivos contenido/fichas.json y contenido/perfil.json y que no tengan errores.', locale: 'es-CL' },
-  en: { taller: 'Workshop', oficina: 'Office', tallerIntro: 'Courses, workshops, resources and material studies to take into the classroom. Everything here can be used and shared freely.', cursos: 'Courses and workshops', recursos: 'Resources and tools', materialidades: 'Material studies', vacioSec: 'This section is being put together.', oficinaTitulo: 'Office', escribeme: 'Write to me', asesoriasHechas: 'Past consulting work', verMapa: 'See map of cards', masSobre: 'CV and map', fichas: 'Cards', observatorio: 'Observatory', mapa: 'Map', cv: 'CV', sobre: 'About', inicio: 'Home', entrar: 'Enter',
+  en: { documentoPdf: 'Download document (PDF)', fTitulo: 'Contact form', fNombre: 'Name', fCorreo: 'Your email', fMotivo: 'Subject', fMotivos: ['Observatory', 'Consulting', 'Courses and workshops', 'Other'], fMensaje: 'Message', fEnviar: 'Send', fEnviando: 'Sending…', fOk: 'Message sent. I will reply by email.', fError: 'It could not be sent. Please write to the email address on this page.', fMail: 'Your email program will open with the message ready to send.', fPriv: 'I use this information only to reply to you. Please do not include names of students or sensitive information about other people.', taller: 'Workshop', oficina: 'Office', tallerIntro: 'Courses, workshops, resources and material studies to take into the classroom. Everything here can be used and shared freely.', cursos: 'Courses and workshops', recursos: 'Resources and tools', materialidades: 'Material studies', vacioSec: 'This section is being put together.', oficinaTitulo: 'Office', escribeme: 'Write to me', asesoriasHechas: 'Past consulting work', verMapa: 'See map of cards', masSobre: 'CV and map', fichas: 'Cards', observatorio: 'Observatory', mapa: 'Map', cv: 'CV', sobre: 'About', inicio: 'Home', entrar: 'Enter',
     todo: 'All', escritos: 'Writing', investigacion: 'Research', practica: 'Practice', buscar: 'Search', buscarEn: 'Search the cards', filtrarSigno: 'Filter by sign', sinResultados: 'No cards match that search.',
     pdf: 'Print or save as PDF', todas: 'All cards', noExiste: 'There is no card with the code', despub: 'It may have been unpublished.',
     tipo: 'Type', anio: 'Year', lugar: 'Place', estado: 'Status', actualizada: 'Updated', pregunta: 'Question', metodo: 'Method', fuentes: 'Sources', invest: 'Research', referencia: 'Reference', conecta: 'Connects to', citan: 'Cited by', etiquetas: 'Keywords', citar: 'How to cite this card', abrir: 'Open', soloEs: 'This text is only available in Spanish.',
@@ -268,7 +273,7 @@ const I18N = {
     descargarCv: 'Download the full PDF', formacion: 'Education', publicaciones: 'Publications and manuscripts', sinPubs: 'No writing has been submitted or published yet. Pieces appear here once a writing card reaches "in preparation" or beyond.', lineas: 'Research lines', docencia: 'Teaching and management', asesorias: 'Consulting', proyectos: 'Projects and tools',
     temas: 'Issues I question', verCv: 'See CV', contacto: 'Contact',
     prep: 'Manuscript in preparation', enviado: 'Manuscript submitted for publication', prensa: 'in press', sf: 'n.d.', ficha: 'Card', cargaError: 'The cards could not be loaded.', locale: 'en-GB' },
-  pt: { taller: 'Oficina', oficina: 'Escritório', tallerIntro: 'Cursos, oficinas, recursos e ensaios de materiais para levar à sala de aula. Tudo o que aparece aqui pode ser usado e compartilhado livremente.', cursos: 'Cursos e oficinas', recursos: 'Recursos e ferramentas', materialidades: 'Materialidades', vacioSec: 'Esta seção está sendo montada.', oficinaTitulo: 'Escritório', escribeme: 'Escreva-me', asesoriasHechas: 'Assessorias realizadas', verMapa: 'Ver mapa de fichas', masSobre: 'Currículo e mapa', fichas: 'Fichas', observatorio: 'Observatório', mapa: 'Mapa', cv: 'Currículo', sobre: 'Sobre mim', inicio: 'Início', entrar: 'Entrar',
+  pt: { documentoPdf: 'Baixar documento (PDF)', fTitulo: 'Formulário de contato', fNombre: 'Nome', fCorreo: 'Seu e-mail', fMotivo: 'Assunto', fMotivos: ['Observatório', 'Assessoria', 'Cursos e oficinas', 'Outro'], fMensaje: 'Mensagem', fEnviar: 'Enviar', fEnviando: 'Enviando…', fOk: 'Mensagem enviada. Responderei por e-mail.', fError: 'Não foi possível enviar. Escreva diretamente para o e-mail desta página.', fMail: 'Seu programa de e-mail será aberto com a mensagem pronta para enviar.', fPriv: 'Uso estes dados apenas para responder a você. Não inclua nomes de estudantes nem informações delicadas de outras pessoas.', taller: 'Oficina', oficina: 'Escritório', tallerIntro: 'Cursos, oficinas, recursos e ensaios de materiais para levar à sala de aula. Tudo o que aparece aqui pode ser usado e compartilhado livremente.', cursos: 'Cursos e oficinas', recursos: 'Recursos e ferramentas', materialidades: 'Materialidades', vacioSec: 'Esta seção está sendo montada.', oficinaTitulo: 'Escritório', escribeme: 'Escreva-me', asesoriasHechas: 'Assessorias realizadas', verMapa: 'Ver mapa de fichas', masSobre: 'Currículo e mapa', fichas: 'Fichas', observatorio: 'Observatório', mapa: 'Mapa', cv: 'Currículo', sobre: 'Sobre mim', inicio: 'Início', entrar: 'Entrar',
     todo: 'Tudo', escritos: 'Escritos', investigacion: 'Pesquisa', practica: 'Prática', buscar: 'Buscar', buscarEn: 'Buscar nas fichas', filtrarSigno: 'Filtrar por signo', sinResultados: 'Nenhuma ficha corresponde a essa busca.',
     pdf: 'Imprimir ou salvar em PDF', todas: 'Todas as fichas', noExiste: 'Não existe uma ficha com o código', despub: 'Talvez tenha sido despublicada.',
     tipo: 'Tipo', anio: 'Ano', lugar: 'Lugar', estado: 'Estado', actualizada: 'Atualizada', pregunta: 'Pergunta', metodo: 'Método', fuentes: 'Fontes', invest: 'Pesquisa', referencia: 'Referência', conecta: 'Conecta com', citan: 'Citada por', etiquetas: 'Palavras-chave', citar: 'Como citar esta ficha', abrir: 'Abrir', soloEs: 'Este texto está disponível apenas em espanhol.',
@@ -452,7 +457,7 @@ function vistaFicha(id) {
     ${vis ? '<div class="visual" id="visual"></div>' : `<div class="imagen-grande">${imgs[0] ? `<img src="${esc(ruta(imgs[0]))}" alt="" onload="this.classList.toggle('vertical',this.naturalHeight>this.naturalWidth)">` : composicion(f)}</div>`}
     ${imgs.length > (vis ? 0 : 1) ? `<div class="fotos">${imgs.slice(vis ? 0 : 1).map(i => `<img src="${esc(ruta(i))}" alt="" loading="lazy">`).join('')}</div>` : ''}
     <div class="dos">
-      <div class="lectura">${aviso}${texto ? parrafos(texto) : `<p>${esc(campo(f, 'resumen'))}</p>`}${f.url ? `<p><a class="boton" href="${esc(f.url)}">${t('abrir')} ${esc(campo(f, 'titulo'))}</a></p>` : ''}</div>
+      <div class="lectura">${aviso}${texto ? parrafos(texto) : `<p>${esc(campo(f, 'resumen'))}</p>`}${f.url ? `<p><a class="boton" href="${esc(f.url)}">${t('abrir')} ${esc(campo(f, 'titulo'))}</a></p>` : ''}${f.documento ? `<p><a class="boton" href="${esc(ruta(f.documento))}" target="_blank" rel="noopener">${t('documentoPdf')}</a></p>` : ''}</div>
       <aside>
         ${obs.length ? `<div class="bloque"><h2>${t('invest')}</h2><dl>${obs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
         ${f.tipo === 'escrito' && EDITORIAL.includes(f.estado) ? `<div class="bloque"><h2>${t('referencia')}</h2><p class="apa">${apa(f)}</p></div>` : ''}
@@ -508,14 +513,40 @@ function taller() {
 }
 
 /* ---------- Oficina: asesoría ---------- */
+// Con un enlace de formulario en el perfil, el mensaje se envía solo. Sin él, abre el programa de correo.
+async function enviarContacto(e) {
+  e.preventDefault();
+  const fo = e.target, d = new FormData(fo), res = fo.querySelector('.res'), b = fo.querySelector('button');
+  if (d.get('_gotcha')) return;
+  if (!/^https:\/\//.test(perfil.formulario || '')) {
+    location.href = `mailto:${perfil.correo}?subject=${encodeURIComponent(`[${d.get('motivo')}] ${d.get('nombre')}`)}&body=${encodeURIComponent(`${d.get('mensaje')}\n\n${d.get('nombre')}\n${d.get('email')}`)}`;
+    return;
+  }
+  b.disabled = true; res.textContent = t('fEnviando');
+  try {
+    const x = await fetch(perfil.formulario, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+    if (!x.ok) throw 0;
+    fo.reset(); res.textContent = t('fOk');
+  } catch (x) { res.textContent = t('fError'); }
+  b.disabled = false;
+}
 function oficina() {
   const correos = [perfil.correo, perfil.correo2].filter(Boolean);
   const hechas = fichas.filter(f => f.tipo === 'asesoria');
   app.innerHTML = `<div class="sobre">${herramientas()}
     <div class="cab"><h1>${t('oficinaTitulo')}</h1><div class="lectura">${parrafos(perf('oficina'))}
       <p><strong>${t('escribeme')}</strong></p><p class="correos">${correos.map(c => `<a href="mailto:${esc(c)}">${esc(c)}</a>`).join('')}</p></div></div>
+    <section class="contacto" id="contacto"><h2>${t('fTitulo')}</h2>
+      <form><div class="par"><label>${t('fNombre')}<input name="nombre" required maxlength="120" autocomplete="name"></label>
+        <label>${t('fCorreo')}<input name="email" type="email" required maxlength="160" autocomplete="email"></label></div>
+        <label>${t('fMotivo')}<select name="motivo">${t('fMotivos').map(m => `<option>${esc(m)}</option>`).join('')}</select></label>
+        <label>${t('fMensaje')}<textarea name="mensaje" rows="7" required maxlength="5000"></textarea></label>
+        <input class="trampa" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="nota">${t('fPriv')}${perfil.formulario ? '' : ' ' + t('fMail')}</p>
+        <button class="boton">${t('fEnviar')}</button><p class="res" role="status"></p></form></section>
     ${seccionFichas(t('asesoriasHechas'), 'plano', hechas)}
   </div>`;
+  app.querySelector('.contacto form').addEventListener('submit', enviarContacto);
 }
 
 /* ---------- Sobre mí ---------- */
