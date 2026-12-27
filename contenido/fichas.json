@@ -7,8 +7,8 @@
     "publicado": true,
     "anio": "2026",
     "estado": "en curso",
-    "resumen": "Un modelo para que docentes de artes observen y analicen sus propias clases con herramientas de la semiótica de las prácticas.",
-    "texto": "La didáctica de las artes suele apoyarse en las ciencias de la educación. El MASPA propone otro anclaje: la semiótica de las prácticas, que viene del campo del lenguaje y la comunicación.\n\nLeer una clase de arte como una práctica que produce sentido permite describir lo que pasa en la sala sin separarlo de su materia: los cuerpos, los tiempos, las herramientas y los materiales. El modelo organiza esa observación con los planos de inmanencia de Jacques Fontanille, desde el signo hasta la forma de vida, y ofrece instrumentos para que cada docente analice su propia práctica.",
+    "resumen": "Una clase de arte desaparece cuando termina. El MASPA propone seis preguntas para que quien la hizo pueda volver a leerla.",
+    "texto": "Cuando termina una clase de arte quedan los trabajos, la planificación y a veces una anotación en el libro. La clase misma desaparece. Quien la hizo puede decir si resultó, pero le cuesta más explicar cómo produjo sentido, con qué gestos, con qué materiales y con cuáles silencios. El MASPA nace de esa dificultad.\n\nLa didáctica de las artes suele apoyarse en las ciencias de la educación, que le han dado palabras para planificar y evaluar. Este modelo prueba otro anclaje, la semiótica de las prácticas. Jacques Fontanille (s. f.) propone estudiar las prácticas como cursos de acción abiertos y fluctuantes, que construyen su sentido en el orden que las acciones van tomando (pp. 1-2). Leída así, una clase es más que el camino hacia un producto. El dibujo entregado dice poco de la vacilación, la ayuda o el apuro que lo hicieron posible.\n\nEl modelo toma de Fontanille seis planos de análisis y le hace a cada uno una pregunta en primera persona. Qué gestos repito sin darme cuenta. Qué idea del arte viene escondida en mis consignas. Qué permiten y qué impiden los materiales y la sala. Qué papeles reparto mientras la clase ocurre. Con qué criterio cambio de rumbo. Qué manera de ser artista y profesor termino enseñando.\n\nLa última pregunta es la más incómoda, porque la costumbre esconde justo lo que más convendría mirar. Nadie se ve la nuca. Por eso el autoanálisis necesita a otro, sea un colega, un grupo de estudio o un registro que contradiga el recuerdo. Hecho en solitario, corre el riesgo de convertirse en un espejo favorecedor.\n\nTambién tiene un límite que prefiero dejar a la vista. Una clase sin materiales puede leerse con mucha finura y seguir sin materiales. El MASPA describe cómo la escasez entra en la sala y se vuelve gesto, consigna o improvisación, pero para saber quién la decidió hace falta mirar presupuestos y contratos. De eso se ocupa otra línea de este fichero, la economía política de la educación artística.\n\nQueda una advertencia sobre su uso. En manos de una jefatura que busca poner puntaje, estas seis preguntas serían otra planilla de vigilancia. Sirven cuando quien enseña decide mirar su práctica, sabe quién más leerá el registro y puede guardárselo.\n\n*Referencia*\n\nFontanille, J. (s. f.). L’analyse du cours d’action : des pratiques et des corps. *Nouveaux Actes Sémiotiques*, Prépublications.",
     "imagenes": [
       "/fotos/foto2-img-7834.jpg"
     ],
@@ -16,15 +16,19 @@
       "1a",
       "1b",
       "7",
-      "6a"
+      "6a",
+      "2"
     ],
     "etiquetas": [
       "semiótica",
+      "Fontanille",
+      "autoanálisis",
+      "práctica docente",
       "didáctica de las artes",
-      "práctica docente"
+      "formación de profesores"
     ],
     "visual": "planos",
-    "actualizado": "2026-12-20",
+    "actualizado": "2026-12-27",
     "en": {
       "titulo": "Model for the Semiotic Self-Analysis of Teaching Practice in the Arts (MASPA)",
       "resumen": "A model for arts teachers to observe and analyse their own lessons with tools from the semiotics of practices."
@@ -41,21 +45,27 @@
     "color": "auto",
     "publicado": true,
     "anio": "2026",
-    "estado": "idea",
-    "resumen": "Cómo leer una clase de artes visuales en seis niveles, del trazo de un estudiante a la manera de ser docente.",
-    "texto": "Cada plano se integra en el siguiente. Un signo, como un trazo o un gesto, forma parte de un texto, como una estampa o una guía. Ese texto existe en un objeto o soporte, que a su vez participa de una escena práctica: la clase mientras ocurre. Las escenas se acomodan entre sí en estrategias, y las estrategias sedimentan formas de vida.\n\nEsta ficha reúne el borrador de un artículo sobre ese recorrido aplicado a la enseñanza de las artes visuales.",
+    "estado": "terminado",
+    "resumen": "Faltó la tinta china y dibujamos con agua. Seis planos para leer una clase de la que casi no quedó nada.",
+    "texto": "En una clase mía los estudiantes no trajeron tinta china y los hice dibujar con agua. El trazo se secó y quedaron unas fotografías. Ya conté esa clase en la ficha 6a, a propósito del conflicto. Vuelvo a ella porque deja una pregunta porfiada. Dónde estaba el sentido, si de lo dibujado no quedó casi nada.\n\nLa palabra inmanencia suena a encierro. En la semiótica nombra una disciplina de trabajo, la de buscar el sentido en el objeto que se estudia antes de salir a pedirle explicaciones a la biografía del autor o al contexto. Fontanille la defiende por lo que permitió, ya que «sin el principio de inmanencia, no habría teoría narrativa» (citado en Zinna, 2014, p. 20). Durante años, eso significó quedarse dentro del texto. Fontanille mueve la cerca y distingue seis planos, cada uno con su propia manera de producir sentido. Lo que en un plano era materia, en el siguiente recibe forma (Prado, 2010, p. 108).\n\nEn el primero están los signos. Un trazo de agua ya es una figura, porque moja, oscurece y dibuja un borde. Tiene además una rareza, que es incluir su propia desaparición.\n\nEn el segundo, los trazos se reúnen y forman un texto que alguien puede leer como dibujo. La consigna también es un texto. Pedir que dibujen con agua cambia la pregunta con que cada uno mira su hoja, porque ya no tiene sentido cuidar el resultado.\n\nEn el tercero aparecen los objetos, con su cuerpo y su espesor. La superficie absorbe a su ritmo y el agua no obedece como la tinta. La tinta también está en este plano, aunque nadie la haya llevado. Un material ausente organiza una clase tanto como uno presente.\n\nEl cuarto es la escena práctica, la clase mientras ocurre. Fontanille (s. f.) la describe como una negociación entre la programación, que se atiene a un modelo previo, y el ajuste, que se acomoda a lo que va pasando (p. 9). Lo programado decía tinta. El agua fue el ajuste, y la decisión fue mía. Lo anoto porque sería más bonito atribuírsela a la espontaneidad del curso, y sería falso.\n\nEn el quinto, el de las estrategias, la clase se acomoda con otras prácticas que la rodean. Hay una lista de materiales que cada familia resuelve como puede, un horario que no espera y una institución que pide evidencias. Las fotografías pertenecen también a este plano. Guardaron el trazo y, de paso, demostraron que hubo clase.\n\nEl sexto es la forma de vida. Fontanille (2017) sostiene que los cursos de acción y de vida encuentran su sentido en el modo en que persisten a pesar de las fragilidades y las amenazas (p. 74). Seguir la clase sin tinta puede leerse como dignidad del oficio. También puede leerse como la vieja costumbre del profesor chileno de arreglárselas, que le sale barata a todos menos a él. No quiero elegir entre las dos lecturas, porque las dos estaban en la sala.\n\nMirada solo en el primer plano, aquella fue una clase de trazos fallidos. En el segundo fue un ejercicio sobre lo efímero, y contada así hasta suena elegante. Hay que llegar al quinto para que reaparezca la tinta que faltaba. Ese es el uso que me interesa darles a los planos. Impiden que una lectura hermosa tape a otra que incomoda.\n\nTampoco lo explican todo. Los planos muestran cómo la falta de tinta se volvió consigna, gesto y fotografía. Quién debía poner la tinta es una pregunta que la semiótica ayuda a formular y que se contesta en otra parte.\n\n*Referencias*\n\nFontanille, J. (s. f.). L’analyse du cours d’action : des pratiques et des corps. *Nouveaux Actes Sémiotiques*, Prépublications.\n\nFontanille, J. (2017). Práticas e formas de vida: a semiótica de Greimas posta à prova pela antropologia contemporânea. *Estudos Semióticos*, *13*(2), 66-76. https://doi.org/10.11606/issn.1980-4016.esse.2017.141609\n\nPrado, M. G. S. (2010). Jacques Fontanille, Práticas semióticas: imanência e pertinência, eficiência e otimização [Reseña]. *Estudos Semióticos*, *6*(1), 107-113.\n\nZinna, A. (2014). La inmanencia: línea de fuga semiótica. *Tópicos del Seminario*, (31), 19-47.",
     "imagenes": [
       "/fotos/foto1-screenshot-2026-12-26-at-10-53-18-am-1.jpg"
     ],
     "conecta": [
-      "1"
+      "1",
+      "2",
+      "6a"
     ],
     "etiquetas": [
       "semiótica",
-      "Fontanille"
+      "Fontanille",
+      "planos de inmanencia",
+      "práctica docente",
+      "materialidad",
+      "precariedad"
     ],
     "visual": "planos",
-    "actualizado": "2026-12-20",
+    "actualizado": "2026-12-27",
     "en": {
       "titulo": "Planes of immanence in the art lesson",
       "resumen": "How to read a visual arts lesson on six levels, from a student's stroke to a way of being a teacher."
@@ -72,22 +82,28 @@
     "color": "auto",
     "publicado": true,
     "anio": "2026",
-    "estado": "idea",
-    "resumen": "Por qué la formación de profesores de artes gana cuando su didáctica se apoya en la semiótica y no solo en las ciencias de la educación.",
-    "texto": "La semiótica de las prácticas no reemplaza a las ciencias de la educación: le da a la didáctica de las artes una base propia, que no pierde la materialidad de lo que ocurre en la sala. No es una reflexión idealista sobre la clase, sino una descripción de cómo se produce sentido en ella.\n\nEsta ficha reúne ideas para un texto y para un curso de formación de profesores.",
+    "estado": "terminado",
+    "resumen": "Camnitzer escribió que el espectador es una frase. En la sala, el profesor escribe a sus estudiantes todos los días. Una didáctica del arte puede empezar por leer esas frases.",
+    "texto": "En 1966 Luis Camnitzer puso unas letras de plástico sobre un panel y formó dos frases. *Esto es un espejo. Usted es una frase escrita.* No hay espejo ni hay imagen, y sin embargo quien lee queda adentro de la obra, convertido en aquello que está leyendo.\n\nEn una sala de clases pasa algo parecido y casi nunca nos detenemos en ello. «Tú no tienes mano para el dibujo» es una frase escrita sobre alguien, y hay adultos que la siguen obedeciendo. Paolo Fabbri (1981) lo dijo de un modo más seco. El discurso didáctico construye a su destinatario, y lo construye como alguien «desprovisto del poder, del querer, del saber» que hacen falta para recibir lo que se le va a enseñar. Antes de aprender, el estudiante ya fue descrito como carencia. Fabbri llamó a ese terreno campo de maniobras.\n\nLa formación de profesores de artes habla mucho de estrategias, indicadores y evaluación, y poco de las palabras con que se hace una clase. Una didáctica anclada en el lenguaje comenzaría por ahí, por la consigna, la corrección al pasar, el título de la unidad, el verbo de la rúbrica. Lenguaje no quiere decir solamente palabras. Para la semiótica también significan el gesto de tomar la mano de otro para guiar un trazo, la distancia entre las mesas y la elección de un papel. El anclaje sirve para mirar todo eso junto, con la misma atención con que se mira una obra.\n\nEl arte conceptual latinoamericano ya había hecho ese camino. Camnitzer no busca su origen en Joseph Kosuth. Lo encuentra en Simón Rodríguez, el maestro de Bolívar, que componía la página de manera que se viera cómo estaba pensando (Camnitzer, 2022). Un pedagogo del siglo XIX que usa la tipografía para enseñar a pensar es una genealogía bastante más nuestra. Carolina Olmedo Carrasco (2017) muestra que en *Didáctica de la liberación* ese conceptualismo aparece ligado a una pedagogía social y a la lucha contra la dependencia cultural de la región. Ahí la palabra no reemplaza a la imagen por elegancia. La usa quien necesita que algo se entienda, circule y mueva a otro.\n\nEn un texto preparado para la Semana de la Educación Artística en Chile, Camnitzer (2016) separa la apreciación del arte, que considera un acto de consumo, de lo que llama pensar arte. Pide ubicar qué problema estaba resolviendo una obra y ver después cómo lo resolvería uno. Recuerda además que Freire también partía por preguntar qué se ve en un cuadro, y que enseguida preguntaba por el salario de los campesinos. La mediación que se queda en la primera pregunta se cree neutral. Le falta la segunda.\n\nLlevado a la sala, esto pide pocas cosas. Entregar un problema donde antes se entregaba una técnica con su modelo terminado. Poner una obra sobre la mesa y preguntar qué quería resolver, para quién y qué dejó fuera, y pedir otra solución con los materiales que haya. Tomar la rúbrica como un texto y leerla con el curso, para ver qué estudiante imagina. Quien se forma como profesor puede hacer el mismo ejercicio con sus propias consignas, grabarlas, transcribirlas y preguntarse a quién le están hablando.\n\nCon Camnitzer tengo, eso sí, un desacuerdo. Entrevistado en Chile, afirmó que el obstáculo para una educación artística que resista no es económico, que es de actitud, y consideró más importante luchar por la gratuidad que por más presupuesto para la infraestructura del taller (Raggi, 2017). Entiendo la provocación, dirigida a universidades que usan la pobreza como excusa. En un liceo suena distinto. Con pura actitud no se entinta una matriz. Tampoco comparto del todo su elogio del ingenio de la pobreza, que tan bien le queda a una institución que prefiere aplaudir al profesor ingenioso antes que comprar los materiales.\n\nEse desacuerdo le fija un límite a la propuesta. Un anclaje en el lenguaje que olvide la prensa, el agua y las horas de contrato terminaría en una didáctica muy conversada y con las manos limpias. La semiótica de las prácticas me interesa porque obliga a volver al material. La frase que el profesor dice, la mesa donde se dice y el sueldo de quien la dice forman parte de la misma escena.\n\nQueda la obra de 1966 como tarea para cualquier curso de didáctica. Escribir la frase que uno cree ser frente a sus estudiantes. Después, con más cuidado, la que ellos leen.\n\n*Referencias*\n\nCamnitzer, L. (1966). *This is a mirror. You are a written sentence* [Poliestireno formado al vacío sobre panel sintético]. Daros Latinamerica Collection, Zúrich.\n\nCamnitzer, L. (2016). *Texto preparado por Luis Camnitzer para la IV Semana de la Educación Artística – Chile 2016*.\n\nCamnitzer, L. (2022, 6 de julio). Art and education are enriched if they assume responsibilities [Entrevista de M. Braceli]. *La Escuela*. https://laescuela.art/en/campus/library/conversations/luis-camnitzer-art-and-education-are-enriched-if-they-assume-responsibilities\n\nFabbri, P. (1981). Campo de maniobras didácticas. *Video-Forum*, (12). https://www.paolofabbri.it/saggi/maniobras_didacticas/\n\nOlmedo Carrasco, C. (2017). Didácticas de la liberación: El artista latinoamericano, su colonialidad y proyecto emancipatorio en el pensamiento de Luis Camnitzer. *Alzaprima*, (10), 10-23.\n\nRaggi, A. (2017, 5 de noviembre). Luis Camnitzer: «El arte bien entendido es un campo de subversión y de resistencia» [Entrevista del equipo editorial de *Punto de Fuga*]. *Mitote*. https://mitote.org/2017/11/05/luis-camnitzer-el-arte-bien-entendido-es-un-campo-de-subversion-y-de-resistencia/",
     "imagenes": [
       "/fotos/foto3-img-6893.jpg"
     ],
     "conecta": [
       "1",
-      "4"
+      "4",
+      "2"
     ],
     "etiquetas": [
+      "semiótica",
+      "lenguaje",
+      "arte conceptual",
+      "Camnitzer",
+      "didáctica de las artes",
       "formación de profesores",
-      "didáctica de las artes"
+      "materialidad"
     ],
     "visual": "ninguno",
-    "actualizado": "2026-12-20",
+    "actualizado": "2026-12-27",
     "en": {
       "titulo": "An arts didactics anchored in language",
       "resumen": "Why arts teacher education gains when its didactics rests on semiotics and not only on the educational sciences."
@@ -106,8 +122,8 @@
     "anio": "2026",
     "lugar": "Chile",
     "estado": "en curso",
-    "resumen": "La educación artística no es un ecosistema armonioso: tiene actores con poder desigual. Esta línea busca medir esa distribución.",
-    "texto": "A la educación artística chilena se la suele describir como un ecosistema donde escuelas, programas, fondos y agentes culturales cooperan. Es una imagen amable que esconde lo importante: algunos actores concentran recursos y visibilidad, mientras docentes y artistas sostienen el trabajo diario con contratos cortos, pocas horas y casi ningún registro.\n\nEsta línea estudia quién financia, quién decide y quién enseña, con datos públicos. Sus casos concretos viven en el Observatorio.",
+    "resumen": "La política la llama ecosistema. Yo pregunto quién paga, quién decide, quién enseña y quién pone la diferencia.",
+    "texto": "La Política de Educación Artística describe el sector como un ecosistema, formado por instituciones y por las personas que participan en ellas (Ministerio de las Culturas, las Artes y el Patrimonio y Ministerio de Educación, 2024). La palabra es amable y hace su trabajo. En un ecosistema nadie firma el presupuesto. Hay especies, equilibrios y tal vez una sequía, pero a nadie se le ocurre preguntarle al bosque quién quedó a honorarios.\n\nLa economía política hace esa pregunta. En 1934 Walter Benjamin propuso que, antes de averiguar qué actitud tiene una obra frente a las relaciones de producción de su época, había que preguntar «cuál es su posición dentro de ellas» (2004). Traslado la pregunta a la sala. Interesa lo que un profesor de arte piensa del sistema, y antes interesa desde qué lugar enseña, con cuántas horas, en cuántos colegios, con qué contrato y con materiales comprados por quién.\n\nAlgunas respuestas ya son públicas. En 2024 faltaban 12.194 horas semanales de docentes con especialidad en artes y música, el 29,9 % de las que se requerían. En matemática la falta era de 13,1 % y en lenguaje de 6,4 %. El estudio deja fuera a los colegios particulares pagados y advierte que no investiga las causas (Ministerio de Educación, Centro de Estudios, y Elige Educar, 2025). En 3° y 4° medio, artes quedó como una de cuatro asignaturas entre las que se reparten dos horas semanales del plan común electivo (Ministerio de Educación, 2019). Un estudiante puede terminar su escolaridad sin volver a pisar un taller.\n\nOtras respuestas faltan, y la falta también informa. Las estadísticas culturales cuentan a quienes trabajan en actividades de la cultura, y la enseñanza escolar se clasifica en educación. Las estadísticas de educación cuentan docentes. Quien es artista en la tarde y profesor en la mañana aparece a medias en ambas. Lo mismo ocurre con una cultora que enseña a tejer. Si la especialidad equivale a un título, su saber queda registrado como una hora sin especialista. Quijano (2000) mostró que la colonialidad clasifica a las personas y a lo que saben. Una planilla puede seguir haciéndolo con toda cortesía.\n\nMi hipótesis es que hay una brecha entre el prestigio que el discurso oficial le da a la educación artística y lo que se invierte en ella, y que esa diferencia la absorbe el trabajo. Se la llama esencial, integral, un derecho, y el elogio reemplaza al recurso. Lo que falta lo pone alguien con su tiempo o con su plata. Digo hipótesis porque todavía no está probada. Se cae si los datos muestran que la inversión creció al ritmo del discurso, o si los docentes de arte tienen los mismos contratos, jornadas y número de colegios que el resto.\n\nTambién conviene elegir bien las palabras. Se habla mucho de la marginalidad del arte en la escuela, y en la escuela común es una buena descripción. En las escuelas artísticas veo otra cosa, que prefiero llamar explotación. Ahí el arte está en el centro, y por eso mismo se pide más ensayo, más muestra, más entrega y más sacrificio. La vocación hace de horas extraordinarias. Un caso no alcanza para afirmar una regla, pero puede leerse como síntoma.\n\nEsta línea trabaja con datos públicos, solicitudes de transparencia y la conversación con quienes enseñan. Sus casos están en el Observatorio, donde hay un mapa, un inventario de los datos que faltan y un contrainforme de la política nacional. Si trabajas en esto y algo de lo que escribo no calza con lo que vives, me sirve más tu corrección que tu acuerdo.\n\n*Referencias*\n\nBenjamin, W. (2004). *El autor como productor* (B. Echeverría, Trad.). Itaca. (Obra original de 1934)\n\nMinisterio de Educación de Chile. (2019). *Decreto exento 876: Aprueba planes de estudio de educación media, en cursos y asignaturas que indica*.\n\nMinisterio de Educación de Chile, Centro de Estudios, y Elige Educar. (2025). *Disponibilidad y necesidad de horas docentes en el sistema escolar chileno: Análisis según idoneidad y especialidad al año 2024*. https://eligeeducar.cl/content/uploads/2025/09/Informe-Deficit-Docente-2024.pdf\n\nMinisterio de las Culturas, las Artes y el Patrimonio y Ministerio de Educación. (2024). *Política de Educación Artística 2024-2029*. https://educacionycultura.cultura.gob.cl/wp-content/uploads/2024/11/01-politica-educacion-artistica.pdf\n\nQuijano, A. (2000). Colonialidad del poder, eurocentrismo y América Latina. En E. Lander (Ed.), *La colonialidad del saber: Eurocentrismo y ciencias sociales* (pp. 201-246). CLACSO.",
     "imagenes": [
       "/fotos/foto4-img-7190.jpg"
     ],
@@ -116,14 +132,19 @@
       "2b",
       "2c",
       "2d",
-      "3"
+      "3",
+      "1"
     ],
     "etiquetas": [
       "economía política",
-      "política educativa"
+      "política educativa",
+      "trabajo docente",
+      "precariedad",
+      "decolonial",
+      "datos abiertos"
     ],
     "visual": "ninguno",
-    "actualizado": "2026-12-20",
+    "actualizado": "2026-12-27",
     "en": {
       "titulo": "Political economy of arts education",
       "resumen": "Arts education is not a harmonious ecosystem: its actors hold unequal power. This line of research sets out to measure that distribution."
@@ -226,7 +247,8 @@
     ],
     "etiquetas": [
       "cartografía crítica",
-      "mapeo colectivo"
+      "mapeo colectivo",
+      "trabajo docente"
     ],
     "visual": "actores",
     "pregunta": "¿Quién financia, quién decide, quién enseña y quién queda fuera?",
@@ -351,7 +373,8 @@
       "6a"
     ],
     "etiquetas": [
-      "enseñanza media"
+      "enseñanza media",
+      "práctica docente"
     ],
     "visual": "ninguno",
     "actualizado": "2026-12-20",
@@ -407,7 +430,9 @@
     ],
     "etiquetas": [
       "convivencia escolar",
-      "didáctica de las artes"
+      "didáctica de las artes",
+      "materialidad",
+      "precariedad"
     ],
     "visual": "ninguno",
     "actualizado": "2026-12-26"
