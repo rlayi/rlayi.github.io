@@ -91,3 +91,7 @@ Está en la Oficina y envía los mensajes por Formspree a tu correo. El enlace s
 ## 15. Visitas
 
 Las visitas se ven en https://rlayi.goatcounter.com. El panel cuenta por separado cada ficha (`/f-3a`) y cada sección (`/taller`), sin cookies. Solo cuenta en robertolayi.art.
+
+## 16. Lo más reciente
+
+La portada muestra las tres fichas con **Fecha de publicación** más nueva. Pon esa fecha al publicar una ficha y no la cambies al corregir; para las correcciones está **Última actualización**. Si dos fichas tienen la misma fecha, va primero la que está más abajo en la lista.

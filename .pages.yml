@@ -115,6 +115,9 @@ content:
       - name: fuentes
         label: Fuentes (Observatorio)
         type: text
+      - name: fecha
+        label: Fecha de publicación (ordena «Lo más reciente»)
+        type: date
       - name: actualizado
         label: Última actualización
         type: date
