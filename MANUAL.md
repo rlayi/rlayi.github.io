@@ -87,3 +87,7 @@ En la ficha, usa el campo **Documento en PDF**. Al guardar aparece el botón "De
 ## 14. Formulario de contacto
 
 Está en la Oficina y envía los mensajes por Formspree a tu correo. El enlace se cambia en **Perfil y currículum**. Si lo dejas vacío, el formulario abre el programa de correo de quien escribe.
+
+## 15. Visitas
+
+Las visitas se ven en https://rlayi.goatcounter.com. El panel cuenta por separado cada ficha (`/f-3a`) y cada sección (`/taller`), sin cookies. Solo cuenta en robertolayi.art.

@@ -745,6 +745,26 @@ function enrutar(mismoLugar) {
   scrollTo(0, mismoLugar === true ? y : 0);
 }
 
+/* ---------- Visitas ---------- */
+// Cuenta cada ficha y cada sección en GoatCounter, sin cookies. Solo en el sitio publicado.
+window.goatcounter = { no_onload: true };
+function contarVisita() {
+  if (!window.goatcounter.count) return;
+  const h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+  const f = h.startsWith('f-') ? porId(h.slice(2)) : null;
+  window.goatcounter.count({ path: h === 'inicio' ? '/' : '/' + h, title: f ? `${f.id} ${f.titulo}` : h });
+}
+function activarContador() {
+  if (!/^(www\.)?robertolayi\.art$/.test(location.hostname)) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://rlayi.goatcounter.com/count';
+  s.onload = contarVisita;
+  document.head.append(s);
+  addEventListener('hashchange', contarVisita);
+}
+
 /* ---------- Carga ---------- */
 Promise.all([fetch('contenido/fichas.json').then(r => r.json()), fetch('contenido/perfil.json').then(r => r.json())])
   .then(([f, p]) => {
@@ -755,6 +775,7 @@ Promise.all([fetch('contenido/fichas.json').then(r => r.json()), fetch('contenid
     addEventListener('hashchange', () => enrutar());
     enrutar();
     animarLogo();
+    activarContador();
   })
   .catch(() => { app.innerHTML = `<p style="padding:40px 0">${t('cargaError')}</p>`; });
 }
