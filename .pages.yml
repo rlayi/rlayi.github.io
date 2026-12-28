@@ -34,6 +34,7 @@ content:
             - { value: asesoria, label: Asesoría (aparece en Oficina) }
             - { value: herramienta, label: Herramienta }
             - { value: proyecto, label: Proyecto }
+            - { value: obra, label: Obra (aparece en Taller) }
             - { value: taller, label: Curso o taller (aparece en Taller) }
             - { value: recurso, label: Recurso (aparece en Taller) }
             - { value: materialidad, label: Ensayo de materiales (aparece en Taller) }

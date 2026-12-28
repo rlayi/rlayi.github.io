@@ -91,7 +91,8 @@
     "conecta": [
       "1",
       "4",
-      "2"
+      "2",
+      "3a"
     ],
     "etiquetas": [
       "semiótica",
@@ -133,7 +134,8 @@
       "2c",
       "2d",
       "3",
-      "1"
+      "1",
+      "3a"
     ],
     "etiquetas": [
       "economía política",
@@ -325,7 +327,8 @@
       "/fotos/foto14-img-2562.jpg"
     ],
     "conecta": [
-      "2"
+      "2",
+      "3a"
     ],
     "etiquetas": [
       "historia",
@@ -341,6 +344,49 @@
     "pt": {
       "titulo": "História da educação artística no Chile a contrapelo",
       "resumen": "Ler a história do ensino das artes a partir de quem não aparece na história oficial."
+    }
+  },
+  {
+    "id": "3a",
+    "titulo": "Bloom's Boys v/s Serra's Boys (La canonización de los verbos)",
+    "tipo": "obra",
+    "color": "auto",
+    "publicado": true,
+    "anio": "2026",
+    "lugar": "Colegio Bicentenario Artístico Salvador",
+    "estado": "terminado",
+    "resumen": "Dos retratos hechos de verbos. Unos ordenan el currículum chileno desde los años sesenta, los otros salieron de un taller de escultura.",
+    "texto": "Dos caras cuelgan en un liceo artístico, al lado de un retrato enmarcado, como si fueran próceres. De cerca están hechas de palabras. Sobre Bloom corren los verbos de la planificación, en franjas de color. Sobre Serra, los de su lista. En la sala, el subtítulo lleva un hueco, *la c-----zación de los verbos*, y cada cual lo llena como puede.\n\nEn Chile, los Chicago Boys importaron una economía. Antes de que la aplicaran, de la misma universidad había llegado una pedagogía. Mario Leyton estudió allí con Ralph Tyler y Benjamin Bloom, participó en la reforma educacional de 1965 y fue el primer director del CPEIP, que en 1968 publicó en castellano la *Taxonomía de los objetivos educacionales*. Los economistas gobernaron con la dictadura. Los pedagogos trabajaron con Frei Montalva y siguieron con Allende. Los llamo primos por la casa de estudios y por la confianza en una técnica que se presenta sin historia.\n\nLos Bloom's Boys colonizaron el currículum con verbos jerárquicos. Recordar, comprender, aplicar, analizar, evaluar, crear. Seis niveles. Seis colores, que clasifican y disciplinan. En 1956 esas categorías eran sustantivos y la última era la evaluación. Los verbos, con crear en la cima, son de la revisión de 2001. Los recitamos como si hubieran estado siempre ahí.\n\nEl modelo viajó. El CPEIP formó a especialistas de otros países latinoamericanos y sirvió de ejemplo para instituciones parecidas. Bloom también trabajó para Israel, donde en 1964 presentó el proyecto de un instituto de currículum. La ley de educación de ese Estado pedía desde 1953 formar en el amor a la patria y en la lealtad al Estado y al pueblo judío. Leo en ese encuentro una técnica curricular puesta al servicio de un proyecto de colonización. La lectura es mía, y la dejo abierta a discusión.\n\nEn 1968, mientras el CPEIP publicaba a Bloom, Paulo Freire terminaba en Santiago el manuscrito de *Pedagogía del oprimido*. Dos pedagogías en la misma ciudad y bajo el mismo gobierno. Una clasificaba objetivos, la otra conversaba con campesinos. Ana Mae Barbosa llevaría después esa conversación a la enseñanza del arte, con la lectura de la imagen y su contexto. Diálogo, contextualización, experiencia estética. Resistencia.\n\nPor esos mismos años, Richard Serra escribió a lápiz, en dos hojas, una lista de verbos. Rodar, plegar, cortar, derramar. Entre ellos puso condiciones, de gravedad, de tiempo, de entropía. Son verbos que no miden y no suben ninguna escalera. Merodean la educación artística como un afuera posible.\n\nTampoco Serra es inocente. Su lista está en el MoMA, y convertida en ejercicio de taller también puede volverse receta. Por eso los dos retratos tienen el mismo tamaño y la misma letra roja. Todo verbo puede terminar canonizado.\n\nEntre ambos aparece el docente chileno, la docente chilena, que recita verbos sin preguntar quién los puso en ese orden. En la pieza de Serra, el papel adherido con cola hizo pliegues. Plegar está en la lista. En la planificación no habría dónde anotarlo.\n\n¿Cuántos de estos verbos seguimos enseñando como si fueran neutrales?\n\n*Ficha técnica*\n\nRoberto Layi, *Bloom's Boys v/s Serra's Boys (La canonización de los verbos)*, 2026. Impresión digital sobre papel bond, adherida con cola fría sobre bastidor de género negro, barniz. 40 x 60 cm cada pieza. Serie *Pedagogías de la domesticación*. Exhibida en el Colegio Bicentenario Artístico Salvador.\n\n*Referencias*\n\nCaiceo, J. (2013). Reforma educacional de 1965 en Chile: participación de Mario Leyton Soto. *Diálogos Educativos*, *13*(26).\n\nHolst, J. D. (2006). Paulo Freire in Chile, 1964–1969: Pedagogy of the oppressed in its sociopolitical economic context. *Harvard Educational Review*, *76*(2), 243-270.\n\nKrathwohl, D. R. (2002). A revision of Bloom's taxonomy: An overview. *Theory Into Practice*, *41*(4), 212-218.\n\nLeyton, M. (1968). *El dominio cognoscitivo. Manual I: Taxonomía de los objetivos educacionales*. CPEIP. https://hdl.handle.net/20.500.12365/103\n\nResnik, J. (2012). The transformation of education policy in Israel. En G. Steiner-Khamsi y F. Waldow (Eds.), *World Yearbook of Education 2012*. Routledge.\n\nSerra, R. (1967-1968). *Verb List* [Grafito sobre papel, 2 hojas]. The Museum of Modern Art, Nueva York.",
+    "imagenes": [
+      "/fotos/bloom-serra-1-muro.jpg",
+      "/fotos/bloom-serra-2-arco.jpg",
+      "/fotos/bloom-serra-3-bloom.jpg",
+      "/fotos/bloom-serra-4-serra.jpg"
+    ],
+    "conecta": [
+      "3",
+      "1b",
+      "2"
+    ],
+    "etiquetas": [
+      "historia",
+      "decolonial",
+      "lenguaje",
+      "arte conceptual",
+      "política educativa",
+      "currículum",
+      "Bloom",
+      "Serra"
+    ],
+    "visual": "ninguno",
+    "actualizado": "2026-12-28",
+    "en": {
+      "titulo": "Bloom's Boys v/s Serra's Boys (The canonisation of verbs)",
+      "resumen": "Two portraits made of verbs. Some have ordered the Chilean curriculum since the 1960s, the others came out of a sculptor's studio."
+    },
+    "pt": {
+      "titulo": "Bloom's Boys v/s Serra's Boys (A canonização dos verbos)",
+      "resumen": "Dois retratos feitos de verbos. Uns ordenam o currículo chileno desde os anos sessenta, os outros saíram de um ateliê de escultura."
     }
   },
   {

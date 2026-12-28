@@ -73,7 +73,7 @@ Cada página tiene un botón pequeño, **Imprimir o guardar en PDF**. En el cuad
 |---|---|
 | ● Punto | Escrito: artículos, ponencias, ensayos, borradores |
 | — Línea | Investigación: líneas de investigación |
-| ■ Plano | Docencia y gestión, asesoría, herramienta, proyecto |
+| ■ Plano | Docencia y gestión, asesoría, herramienta, proyecto, obra (aparece en Taller y en el currículum) |
 | ◣ Triángulo amarillo | Observatorio: casos con pregunta, método, fuentes y estado |
 
 ## 12. Dominio propio (cuando quieras)
