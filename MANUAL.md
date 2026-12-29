@@ -95,3 +95,7 @@ Las visitas se ven en https://rlayi.goatcounter.com. El panel cuenta por separad
 ## 16. Lo más reciente
 
 La portada muestra las tres fichas con **Fecha de publicación** más nueva. Pon esa fecha al publicar una ficha y no la cambies al corregir; para las correcciones está **Última actualización**. Si dos fichas tienen la misma fecha, va primero la que está más abajo en la lista.
+
+## 17. Imágenes dentro del texto y ampliadas
+
+Para poner una imagen en medio del texto, escribe en un párrafo aparte `[imagen 2]`. Aparece ahí la segunda imagen de la ficha, y deja de mostrarse arriba. Todas las imágenes de una ficha se agrandan al pulsarlas, así que conviene subirlas de unos 1600 píxeles en su lado más largo.
